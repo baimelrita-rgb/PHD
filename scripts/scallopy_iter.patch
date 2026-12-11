@@ -1,0 +1,15 @@
+diff --git a/etc/scallopy/src/collection.rs b/etc/scallopy/src/collection.rs
+index 9cc5323..2d32b5f 100644
+--- a/etc/scallopy/src/collection.rs
++++ b/etc/scallopy/src/collection.rs
+@@ -223,6 +223,10 @@ pub struct CollectionIterator {
+ 
+ #[pymethods]
+ impl CollectionIterator {
++  fn __iter__(slf: PyRef<Self>) -> PyRef<Self> {
++    slf
++  }
++
+   fn __next__(mut slf: PyRefMut<Self>) -> Option<Py<PyAny>> {
+     while slf.current_index < slf.collection.len() {
+       let i = slf.current_index;

@@ -1,0 +1,33 @@
+# Mapping from AIT-LDS V2 line labels to MITRE ATT&CK (Enterprise) tactics/techniques.
+# Umbrella labels that do not identify a step (attacker, foothold, attacker_http, escalate,
+# dnsteal-received/-dropped) are not mapped on their own; a line inherits the tactic of its
+# specific step label. If a line carries only umbrella labels it is "attack_other" (counted
+# as malicious for scenario-level detection, ignored for per-tactic scores).
+tactics:
+  - reconnaissance        # TA0043
+  - discovery             # TA0007
+  - initial_access        # TA0001
+  - execution             # TA0002 / persistence via web shell
+  - credential_access     # TA0006
+  - privilege_escalation  # TA0004
+  - exfiltration          # TA0010
+
+labels:
+  attacker_vpn:          {tactic: initial_access,       technique: T1133}      # External Remote Services (VPN foothold)
+  network_scan:          {tactic: discovery,            technique: T1046}      # Network Service Discovery (nmap)
+  service_scan:          {tactic: discovery,            technique: T1046}
+  dns_scan:              {tactic: discovery,            technique: T1018}      # Remote System Discovery (DNS zone)
+  traceroute:            {tactic: discovery,            technique: T1016}      # System Network Configuration Discovery
+  dirb:                  {tactic: reconnaissance,       technique: T1595.003}  # Active Scanning: Wordlist Scanning
+  wpscan:                {tactic: reconnaissance,       technique: T1595.002}  # Active Scanning: Vulnerability Scanning
+  webshell_upload:       {tactic: initial_access,       technique: T1190}      # Exploit Public-Facing Application
+  webshell_cmd:          {tactic: execution,            technique: T1505.003}  # Web Shell
+  crack_passwords:       {tactic: credential_access,    technique: T1110.002}  # Password Cracking
+  attacker_change_user:  {tactic: privilege_escalation, technique: T1078.003}  # Valid Accounts: Local
+  escalated_command:     {tactic: privilege_escalation, technique: T1548.003}  # Sudo
+  escalated_sudo_command: {tactic: privilege_escalation, technique: T1548.003}
+  escalated_sudo_session: {tactic: privilege_escalation, technique: T1548.003}
+  dnsteal:               {tactic: exfiltration,         technique: T1048.003}  # Exfil over unencrypted non-C2 protocol (DNS)
+  exfiltration-service:  {tactic: exfiltration,         technique: T1048.003}
+
+umbrella: [attacker, foothold, attacker_http, escalate, dnsteal-received, dnsteal-dropped]

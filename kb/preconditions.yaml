@@ -1,0 +1,19 @@
+# Tactic-level preconditions (KB v0).
+# A tactic observed at time t is *causally valid* only if at least one of its listed
+# precondition tactics was achieved at some time t' <= t (in the current bag or in the
+# history carried from earlier bags). Tactics with an empty list have no precondition.
+#
+# v0 is written by hand from the ATT&CK tactic definitions (https://attack.mitre.org/tactics/enterprise/);
+# the semi-automatic derivation from ATT&CK/CAPEC/Attack Flow (plan, phase 2) will replace it.
+# Every rule carries its rationale so that the robustness experiments can drop / corrupt
+# individual rules.
+
+preconditions:
+  reconnaissance: []          # TA0043: done before or without access
+  initial_access: []          # TA0001: the entry point of the chain
+  discovery: [initial_access] # TA0007: "figure out your environment" -> needs a foothold inside the network
+  execution: [initial_access] # TA0002: running attacker code on a victim system needs access to it
+  credential_access: [execution]                     # TA0006: dumping/cracking hashes needs code running on the host
+  privilege_escalation: [credential_access, execution] # TA0004: needs a session on the host (valid accounts or exploited process)
+  exfiltration: []            # TA0010: normally needs Collection; in AIT-LDS V2 the exfiltration campaign
+                              # predates the observation window, so no in-window precondition is required.
