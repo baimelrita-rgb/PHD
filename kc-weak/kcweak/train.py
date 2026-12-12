@@ -202,8 +202,15 @@ def main():
     torch.set_num_threads(max(1, os.cpu_count() // 2))
     data = load(args.data)
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    done = set()  # resumable: skip (method, tag, test, seed) already in --out
+    if os.path.exists(args.out):
+        for line in open(args.out):
+            q = json.loads(line)
+            done.add((q["method"], q.get("tag", ""), q["test"], q["seed"]))
     for test_tb in args.test:
         for seed in args.seeds:
+            if (args.method, args.tag, test_tb, seed) in done:
+                continue
             r = train_fold(args, data, test_tb, seed)
             r["tag"], r["args"] = args.tag, vars(args)
             with open(args.out, "a") as fh:
