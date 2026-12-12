@@ -13,6 +13,12 @@ from .parse import parse_testbed, template, SOURCES, TACTICS
 H = 64
 N_NUM = 6
 PER_SRC = 2 + N_NUM + H
+
+# Which monitored host each log source belongs to (the host-level rules reason over these).
+HOSTS = ["firewall", "vpn", "intranet", "share"]
+HOST_OF_SOURCE = {"dns": "firewall", "vpn": "vpn", "http_access": "intranet", "http_error": "intranet",
+                  "auth": "intranet", "audit_web": "intranet", "cpu": "intranet", "audit_share": "share"}
+SRC_HOST = [HOSTS.index(HOST_OF_SOURCE[s]) for s, _ in SOURCES]
 TOK = re.compile(r"[a-z_<>][a-z0-9_<>\-]*")
 
 
@@ -51,6 +57,7 @@ def windowize(events, win: float = 60.0):
     S = len(SOURCES)
     X = np.zeros((nw, S, PER_SRC), dtype=np.float32)
     Y = np.zeros((nw, len(TACTICS)), dtype=np.uint8)
+    YH = np.zeros((nw, len(HOSTS), len(TACTICS)), dtype=np.uint8)  # per-host fine labels (eval/history only)
     M = np.zeros(nw, dtype=np.uint8)
     ents = [[set() for _ in range(S)] for _ in range(nw)]
     cache: dict[str, np.ndarray] = {}
@@ -71,6 +78,7 @@ def windowize(events, win: float = 60.0):
             for i in range(len(TACTICS)):
                 if e.tactics >> i & 1:
                     Y[w, i] = 1
+                    YH[w, SRC_HOST[e.source], i] = 1
         if e.malicious:
             M[w] = 1
     cnt = X[:, :, 0:1].copy()
@@ -79,13 +87,14 @@ def windowize(events, win: float = 60.0):
     for w in range(nw):
         for s in range(S):
             X[w, s, 1] = math.log1p(len(ents[w][s]))
-    return X.reshape(nw, -1), Y, M, t0 + win * np.arange(nw)
+    return X.reshape(nw, -1), Y, YH, M, t0 + win * np.arange(nw)
 
 
 def build(tb_dir: str, out_path: str, win: float = 60.0):
     ev = parse_testbed(tb_dir)
-    X, Y, M, T = windowize(ev, win)
-    np.savez_compressed(out_path, X=X, Y=Y, M=M, T=T, tactics=np.array(TACTICS))
+    X, Y, YH, M, T = windowize(ev, win)
+    np.savez_compressed(out_path, X=X, Y=Y, YH=YH, M=M, T=T, tactics=np.array(TACTICS),
+                        hosts=np.array(HOSTS), src_host=np.array(SRC_HOST), per_src=PER_SRC)
     return len(ev), X.shape, Y.sum(0), int(M.sum())
 
 

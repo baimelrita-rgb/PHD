@@ -1,0 +1,19 @@
+# KB v1: tactic preconditions with a host scope.
+#   any:  the precondition may have been achieved on any monitored host
+#   same: the precondition must have been achieved on the same host as the evidence
+#
+# Host = the host whose logs carry the evidence (firewall DNS, VPN gateway, intranet server,
+# file share). Evidence of an action can surface on a different host than the one acted on
+# (web-shell commands also show up as DNS queries on the firewall), so "same" is used only
+# between tactics whose evidence lives on the victim host itself:
+#   web-shell execution -> password cracking (CPU of the same server) -> su/sudo on that server.
+
+preconditions:
+  reconnaissance: []
+  initial_access: []
+  discovery:            [{tactic: initial_access, scope: any}]   # TA0007 needs a foothold in the network
+  execution:            [{tactic: initial_access, scope: any}]   # TA0002 needs access to the target
+  credential_access:    [{tactic: execution, scope: same}]       # TA0006 cracking runs on a host where the attacker executes code
+  privilege_escalation: [{tactic: credential_access, scope: same},  # TA0004 su/sudo with credentials obtained on that host
+                         {tactic: execution, scope: same}]          #        or from a process the attacker runs there
+  exfiltration: []      # campaign predates the observation window in AIT-LDS V2

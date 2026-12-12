@@ -16,7 +16,8 @@ import torch.nn.functional as F
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 
 from .data import load, make_bags, Normalizer, TESTBEDS
-from .models import Encoder, NeSyHead, mil_pool, load_kb, logic_filter
+from .models import (Encoder, NeSyHead, mil_pool, load_kb, logic_filter,
+                     HostEncoder, NeSyHostHead, load_host_kb, host_logic_filter)
 
 warnings.filterwarnings("ignore")
 
@@ -31,20 +32,22 @@ def seq_probs(enc, X):
         return torch.sigmoid(enc(torch.from_numpy(X)[None]))[0].numpy()
 
 
-def run_logic(p, kb, Y, chunk, history):
-    """Apply the logic filter chunk by chunk with oracle or predicted history."""
-    W, T = p.shape
+def run_logic(p, kb, Y, chunk, history, host=False):
+    """Apply the logic filter chunk by chunk with oracle or predicted history.
+    host=True: p is (W, H, T), Y is the per-host label tensor, kb is the host KB."""
+    W, T = p.shape[0], p.shape[-1]
     v = np.zeros_like(p)
     cum_true = np.maximum.accumulate(Y, axis=0)
-    pred_best = np.zeros(T)
+    pred_best = np.zeros(p.shape[1:])
+    filt = host_logic_filter if host else logic_filter
     for s in range(0, W, chunk):
         if history == "oracle":
-            h = cum_true[s - 1] if s > 0 else np.zeros(T)
+            h = cum_true[s - 1] if s > 0 else np.zeros(p.shape[1:])
         elif history == "predicted":
             h = pred_best
         else:
-            h = np.zeros(T)
-        v[s:s + chunk] = logic_filter(p[s:s + chunk], kb, h)
+            h = np.zeros(p.shape[1:])
+        v[s:s + chunk] = filt(p[s:s + chunk], kb, h)
         pred_best = np.maximum(pred_best, v[s:s + chunk].max(0))
     return v
 
@@ -90,7 +93,12 @@ def train_fold(args, data, test_tb, seed):
     set_seed(seed)
     tactics = data[test_tb].tactics
     T = len(tactics)
-    kb = load_kb(tactics, drop=args.kb_drop, corrupt=[tuple(c.split(":")) for c in args.kb_corrupt])
+    corrupt = [tuple(c.split(":")) for c in args.kb_corrupt]
+    if args.hosts:
+        hkb = load_host_kb(tactics, drop=args.kb_drop, corrupt=corrupt)
+        kb = {t: [q for q, _ in ps] for t, ps in hkb.items()}  # tactic-level projection (violation rate)
+    else:
+        kb = load_kb(tactics, drop=args.kb_drop, corrupt=corrupt)
     train = {k: v for k, v in data.items() if k != test_tb}
     norm = Normalizer().fit([tb.X for tb in train.values()])
     Xn = {k: norm(v.X) for k, v in data.items()}
@@ -99,9 +107,17 @@ def train_fold(args, data, test_tb, seed):
     rng = np.random.default_rng(seed)
     seeded = set(rng.choice(len(bags), int(args.seed_frac * len(bags)), replace=False).tolist()) if args.seed_frac > 0 else set()
 
-    enc = Encoder(Xn[test_tb].shape[1], T, hid=args.hid)
+    if args.hosts:
+        tb0 = data[test_tb]
+        enc = HostEncoder(tb0.src_host, tb0.per_src, T, hid=args.hid)
+        NH = enc.H
+        head = NeSyHostHead(hkb, T, NH, args.bag_len, k=args.k, retain=args.retain) if args.method == "nesy" else None
+        Yfine = {k: v.YH for k, v in data.items()}
+    else:
+        enc = Encoder(Xn[test_tb].shape[1], T, hid=args.hid)
+        head = NeSyHead(kb, T, args.bag_len, k=args.k, retain=args.retain) if args.method == "nesy" else None
+        Yfine = {k: v.Y for k, v in data.items()}
     opt = torch.optim.AdamW(enc.parameters(), lr=args.lr, weight_decay=1e-4)
-    head = NeSyHead(kb, T, args.bag_len, k=args.k, retain=args.retain) if args.method == "nesy" else None
 
     pos_w = torch.tensor(args.pos_weight)
     t0 = time.time()
@@ -116,19 +132,23 @@ def train_fold(args, data, test_tb, seed):
             p = torch.sigmoid(logits)
             ylab = torch.from_numpy(np.stack([b.label for b in bb]))
             if args.method == "sup":
-                yw = torch.from_numpy(np.stack([data[b.tb].Y[b.start:b.start + b.length] for b in bb]))
+                yw = torch.from_numpy(np.stack([Yfine[b.tb][b.start:b.start + b.length] for b in bb]))
                 loss = F.binary_cross_entropy_with_logits(logits, yw, pos_weight=pos_w)
             else:
                 if args.method == "nesy":
-                    hist = np.stack([b.hist_oracle for b in bb]) if args.train_history == "oracle" else np.zeros((len(bb), T), np.float32)
+                    hk = "hist_host" if args.hosts else "hist_oracle"
+                    hist = np.stack([getattr(b, hk) for b in bb])
+                    if args.train_history != "oracle":
+                        hist = np.zeros_like(hist)
                     q = head(p, torch.from_numpy(hist.astype(np.float32)))
                 else:
-                    q = mil_pool(p, args.method.split("_")[1].replace("nor", "noisyor"))
+                    pw = p.flatten(1, 2) if args.hosts else p  # hosts: pool over windows x hosts
+                    q = mil_pool(pw, args.method.split("_")[1].replace("nor", "noisyor"))
                 q = q.clamp(1e-6, 1 - 1e-6)
                 loss = -(pos_w * ylab * torch.log(q) + (1 - ylab) * torch.log(1 - q)).mean()
                 sidx = [k for k, j in enumerate(order[i:i + args.bs]) if j in seeded]
                 if sidx:
-                    yw = torch.from_numpy(np.stack([data[bb[k].tb].Y[bb[k].start:bb[k].start + bb[k].length] for k in sidx]))
+                    yw = torch.from_numpy(np.stack([Yfine[bb[k].tb][bb[k].start:bb[k].start + bb[k].length] for k in sidx]))
                     loss = loss + F.binary_cross_entropy_with_logits(logits[sidx], yw, pos_weight=pos_w)
             opt.zero_grad(); loss.backward(); opt.step()
             tot += loss.item() * len(bb)
@@ -139,13 +159,17 @@ def train_fold(args, data, test_tb, seed):
     # ---------------------------------------------------------------- evaluation
     tb = data[test_tb]
     t1 = time.time()
-    p = seq_probs(enc, Xn[test_tb])
+    ph = seq_probs(enc, Xn[test_tb])
+    p = ph.max(1) if args.hosts else ph  # window-level score = max over hosts
     infer_time = time.time() - t1
     res = dict(test=test_tb, seed=seed, method=args.method, train_time=train_time, infer_time=infer_time)
     res["raw"] = dict(win=window_metrics(p, tb.Y, tactics), cvr=violation_rate(p, kb),
                       bag_auc=bag_metrics(p, tb.Y, args.bag_len, tactics))
     for hist in ("oracle", "predicted"):
-        v = run_logic(p, kb, tb.Y, args.bag_len, hist)
+        if args.hosts:
+            v = run_logic(ph, hkb, tb.YH, args.bag_len, hist, host=True).max(1)
+        else:
+            v = run_logic(p, kb, tb.Y, args.bag_len, hist)
         res[f"logic_{hist}"] = dict(win=window_metrics(v, tb.Y, tactics), cvr=violation_rate(v, kb),
                                     bag_auc=bag_metrics(v, tb.Y, args.bag_len, tactics))
     return res
@@ -168,6 +192,7 @@ def main():
     ap.add_argument("--retain", type=int, default=64)
     ap.add_argument("--train_history", default="oracle", choices=["oracle", "none"])
     ap.add_argument("--seed_frac", type=float, default=0.0)
+    ap.add_argument("--hosts", action="store_true", help="host-level encoder + host-scoped KB (needs data/windows_v2)")
     ap.add_argument("--kb_drop", nargs="*", default=[])
     ap.add_argument("--kb_corrupt", nargs="*", default=[], help="tactic:wrong_precondition")
     ap.add_argument("--out", default="runs/results.jsonl")
