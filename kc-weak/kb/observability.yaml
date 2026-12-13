@@ -1,0 +1,38 @@
+# KB v2: observability. Which monitored host can show evidence of which tactic, derived from
+# knowledge only (no labels): ATT&CK data components per technique x data components each host's
+# log sources provide. mask[host, tactic] = 1 iff the host provides at least one data component
+# listed for at least one technique of that tactic (techniques from kb/tactic_map.yaml).
+#
+# Technique -> data components follows the ATT&CK Enterprise "Detection" data-source tables
+# (v14-v17 data source / data component names). TODO before submission: re-check each entry
+# against the ATT&CK release cited in the paper (v18 replaced data sources with detection strategies).
+
+techniques:
+  T1595.002: [network_traffic_content, network_traffic_flow]            # Active Scanning: Vulnerability Scanning
+  T1595.003: [network_traffic_content, network_traffic_flow]            # Active Scanning: Wordlist Scanning
+  T1046:     [command_execution, process_creation, network_traffic_flow] # Network Service Discovery
+  T1018:     [command_execution, process_creation, network_connection_creation, file_access]  # Remote System Discovery
+  T1016:     [command_execution, process_creation]                      # System Network Configuration Discovery
+  T1133:     [application_log_content, logon_session_metadata, network_traffic_flow, network_traffic_content]  # External Remote Services
+  T1190:     [application_log_content, network_traffic_content]         # Exploit Public-Facing Application
+  T1505.003: [application_log_content, file_creation, file_modification, network_traffic_content,
+              network_traffic_flow, process_creation]                    # Server Software Component: Web Shell
+  T1110.002: [application_log_content, user_account_authentication]     # Brute Force: Password Cracking
+  T1078.003: [logon_session_creation, logon_session_metadata, user_account_authentication]  # Valid Accounts: Local
+  T1548.003: [command_execution, file_modification, process_creation, process_metadata]     # Sudo and Sudo Caching
+  T1048.003: [command_execution, file_access, network_connection_creation,
+              network_traffic_content, network_traffic_flow]             # Exfil over unencrypted non-C2 protocol
+
+# Data components each host's collected logs provide (by log source, see kcweak/parse.py SOURCES).
+# The CPU metric log provides no ATT&CK data component and adds nothing here.
+hosts:
+  firewall:   # dnsmasq query log: DNS requests crossing the perimeter
+    [network_traffic_content, network_traffic_flow]
+  vpn:        # openvpn server log: client connections and authentication
+    [logon_session_creation, logon_session_metadata, user_account_authentication, network_connection_creation]
+  intranet:   # apache access/error, auth.log, auditd
+    [application_log_content, network_traffic_content, user_account_authentication, logon_session_creation,
+     logon_session_metadata, command_execution, process_creation, process_metadata, file_creation,
+     file_modification, file_access]
+  share:      # auditd
+    [command_execution, process_creation, process_metadata, file_creation, file_modification, file_access]
