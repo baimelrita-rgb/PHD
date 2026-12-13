@@ -240,3 +240,15 @@ def host_logic_filter(p: np.ndarray, kb, hist0: np.ndarray | None = None) -> np.
             v[w, :, t] = p[w, :, t] * gate
         best = np.maximum(best, v[w])
     return v
+
+
+def load_observability(tactics, hosts, path=None):
+    """KB v2: (H, T) mask from ATT&CK data components (no labels). See kb/observability.yaml."""
+    path = path or os.path.join(ROOT, "kb", "observability.yaml")
+    obs = yaml.safe_load(open(path))
+    tmap = yaml.safe_load(open(os.path.join(ROOT, "kb", "tactic_map.yaml")))["labels"]
+    tac_comp = {t: set() for t in tactics}
+    for m in tmap.values():
+        tac_comp[m["tactic"]] |= set(obs["techniques"][m["technique"]])
+    return np.array([[float(bool(set(obs["hosts"][h]) & tac_comp[t])) for t in tactics] for h in hosts],
+                    dtype=np.float32)

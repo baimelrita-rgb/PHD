@@ -17,7 +17,8 @@ from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 
 from .data import load, make_bags, Normalizer, TESTBEDS
 from .models import (Encoder, NeSyHead, mil_pool, load_kb, logic_filter,
-                     HostEncoder, NeSyHostHead, load_host_kb, host_logic_filter)
+                     HostEncoder, NeSyHostHead, load_host_kb, host_logic_filter, load_observability)
+from .features import HOSTS
 
 warnings.filterwarnings("ignore")
 
@@ -113,8 +114,11 @@ def train_fold(args, data, test_tb, seed):
         NH = enc.H
         head = NeSyHostHead(hkb, T, NH, args.bag_len, k=args.k, retain=args.retain) if args.method == "nesy" else None
         Yfine = {k: v.YH for k, v in data.items()}
-        if args.host_mask:  # observability: tactic t can only be emitted on hosts where it was ever labeled in training
-            hmask = torch.from_numpy((np.stack([v.YH.max(0) for v in train.values()]).max(0) > 0).astype(np.float32))
+        if args.host_mask:  # observability: tactic t can only be emitted on hosts that can show it
+            if args.host_mask == "attack":  # KB v2, from ATT&CK data components (no labels)
+                hmask = torch.from_numpy(load_observability(list(tactics), HOSTS))
+            else:  # "labels": hosts where the tactic was ever labeled in the training testbeds
+                hmask = torch.from_numpy((np.stack([v.YH.max(0) for v in train.values()]).max(0) > 0).astype(np.float32))
             enc.register_buffer("obs_mask", hmask)
             _fwd = enc.forward
             enc.forward = lambda x: _fwd(x) - 30.0 * (1 - enc.obs_mask)
@@ -199,7 +203,7 @@ def main():
     ap.add_argument("--seed_frac", type=float, default=0.0)
     ap.add_argument("--hosts", action="store_true", help="host-level encoder + host-scoped KB (needs data/windows_v2)")
     ap.add_argument("--host_sep", action="store_true", help="hosts: separate input projection per host")
-    ap.add_argument("--host_mask", action="store_true", help="hosts: mask tactics on hosts never labeled with them in training")
+    ap.add_argument("--host_mask", nargs="?", const="labels", default=None, choices=["labels", "attack"], help="hosts: mask tactics on hosts never labeled with them in training")
     ap.add_argument("--kb_drop", nargs="*", default=[])
     ap.add_argument("--kb_corrupt", nargs="*", default=[], help="tactic:wrong_precondition")
     ap.add_argument("--out", default="runs/results.jsonl")
