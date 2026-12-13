@@ -132,12 +132,16 @@ def topo_order(kb, T):
 class HostEncoder(nn.Module):
     """Shared encoder applied to each monitored host's own log sources -> (B, L, H, T) logits."""
 
-    def __init__(self, src_host, per_src: int, n_tac: int, hid: int = 128, k: int = 5, drop: float = 0.2):
+    def __init__(self, src_host, per_src: int, n_tac: int, hid: int = 128, k: int = 5, drop: float = 0.2,
+                 separate: bool = False):
         super().__init__()
+        self.separate = separate
         self.H = int(max(src_host)) + 1
         self.groups = [[s for s, h in enumerate(src_host) if h == hh] for hh in range(self.H)]
         self.per_src, self.slots = per_src, max(len(g) for g in self.groups)
         self.inp = nn.Linear(self.slots * per_src, hid)
+        if separate:  # one input projection per host (its own sources only, no slot sharing across hosts)
+            self.inps = nn.ModuleList(nn.Linear(len(g) * per_src, hid) for g in self.groups)
         self.host_emb = nn.Embedding(self.H, hid)
         self.drop = nn.Dropout(drop)
         self.conv = nn.Conv1d(hid, hid, k, padding=k // 2)
@@ -156,7 +160,12 @@ class HostEncoder(nn.Module):
 
     def forward(self, x):
         B, L, _ = x.shape
-        h = self.inp(self.split(x)) + self.host_emb.weight  # (B, L, H, hid)
+        if self.separate:
+            xs = x.view(B, L, -1, self.per_src)
+            h = torch.stack([f(xs[:, :, g].reshape(B, L, -1)) for f, g in zip(self.inps, self.groups)], 2)
+        else:
+            h = self.inp(self.split(x))
+        h = h + self.host_emb.weight  # (B, L, H, hid)
         h = self.drop(torch.relu(h))
         hc = h.permute(0, 2, 3, 1).reshape(B * self.H, -1, L)
         hc = torch.relu(self.conv(hc)).reshape(B, self.H, -1, L).permute(0, 3, 1, 2)
