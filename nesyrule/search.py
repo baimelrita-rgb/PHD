@@ -29,6 +29,7 @@ def load_tb(tb):
 
 
 BAG = [60, 30]
+AMAL = {}
 
 
 def bags(W, L=None, S=None):
@@ -121,11 +122,60 @@ def evaluate_test(A, tac, rule, t, tol=5):
                 fp_per_day=float((f & benign).sum() / (len(y) / 1440)))
 
 
-def evasion(A, rule):
-    """Semantics-preserving evasion: the attacker swaps its tool user-agent for a browser one.
-    Atoms whose only difference is the UA product are remapped to the Mozilla variant."""
-    return A  # placeholder, implemented in phase 4
+import re as _re
+_UA = _re.compile(r" ua=\S+$")
 
+
+def column_map(f):
+    """Sparse (V x V) 0/1 matrix sending atom i to atom j = index of f(name_i) (must exist in the vocabulary)."""
+    idx = {n: i for i, n in enumerate(NAMES)}
+    cols = [idx.get(f(n), i) for i, n in enumerate(NAMES)]
+    return sparse.csr_matrix((np.ones(len(NAMES), np.float32), (np.arange(len(NAMES)), cols)), shape=(len(NAMES),) * 2)
+
+
+def strip_ua_name(n):
+    return _UA.sub(" ua=*", n) if n.startswith("http_access") else n
+
+
+def ua_to_browser(n):
+    return _UA.sub(" ua=Mozilla", n) if n.startswith("http_access") else n
+
+
+def ensure_vocab(names):
+    """Add derived atom names (e.g. 'ua=*') to the global vocabulary so column_map can target them."""
+    global NAMES, HOST
+    new = [n for n in dict.fromkeys(names) if n not in set(NAMES)]
+    if new:
+        src_host = {n.split(":", 1)[0]: h for n, h in zip(NAMES, HOST)}
+        HOST = np.concatenate([HOST, [src_host[n.split(":", 1)[0]] for n in new]])
+        NAMES = NAMES + new
+
+
+def remap(A, M):
+    A = A.astype(np.float32)
+    if A.shape[1] < M.shape[0]:
+        A = sparse.hstack([A, sparse.csc_matrix((A.shape[0], M.shape[0] - A.shape[1]), dtype=np.float32)])
+    return ((A @ M) > 0).tocsc()
+
+
+def delay_stage(A, tac, t, minutes, Amal):
+    """Timing evasion: the attacker waits `minutes` before stage t. In every t-labelled window the atoms with
+    malicious occurrences are moved `minutes` later (window labels and line labels are used only to build the
+    evaded test set, never by the learner)."""
+    ti = TACTICS.index(t)
+    rows = np.where(tac[:, ti] > 0)[0]
+    if len(rows) == 0 or minutes == 0:
+        return A, tac
+    A = A.tolil(copy=True); tac = tac.copy(); Amal = Amal.tocsr()
+    W = A.shape[0]
+    for r in sorted(rows, reverse=True):
+        cols = Amal[r].indices
+        d = min(W - 1, r + minutes)
+        for c in cols:
+            A[r, c] = 0
+            A[d, c] = 1
+        tac[d, ti] = 1; tac[r, ti] = 0
+    return A.tocsc(), tac
 
 def main():
     ap = argparse.ArgumentParser()
@@ -136,9 +186,18 @@ def main():
     ap.add_argument("--out", default="runs/rules.jsonl")
     ap.add_argument("--tag", default="")
     ap.add_argument("--bag", type=int, default=60)
+    ap.add_argument("--robust", action="store_true", help="verifier constraint: atoms may not use the user-agent (attacker-controlled)")
+    ap.add_argument("--evade", nargs="*", default=[], help="test-time evasion: ua, delay:<minutes>")
     a = ap.parse_args()
     BAG[0], BAG[1] = a.bag, max(1, a.bag // 2)
     data = {tb: load_tb(tb) for tb in TESTBEDS}
+    AMAL.update({tb: sparse.load_npz(f"data/atoms/{tb}_Amal.npz") for tb in TESTBEDS})
+    if a.robust or "ua" in a.evade:
+        ensure_vocab([strip_ua_name(n) for n in NAMES] + [ua_to_browser(n) for n in NAMES])
+    raw = data
+    Ms = column_map(strip_ua_name) if a.robust else None
+    if a.robust:
+        data = {tb: (remap(A, Ms), tac) for tb, (A, tac) in data.items()}
     for test in TESTBEDS:
         train = [data[tb] for tb in TESTBEDS if tb != test]
         for t in ATT:
@@ -146,12 +205,20 @@ def main():
             best = select(train, t, K=a.K, fp_budget=a.fp_budget, kinds=a.kinds, scope=a.scope)
             if not best or best[1] is None:
                 continue
-            ev = evaluate_test(*data[test], best[1], t)
+            At, tact = raw[test]  # evasion acts on the raw logs; the robust view is applied afterwards
+            for e in a.evade:
+                if e == "ua":
+                    At = remap(At, column_map(ua_to_browser))
+                elif e.startswith("delay:"):
+                    At, tact = delay_stage(At, tact, t, int(e.split(":")[1]), AMAL[test])
+            if a.robust:
+                At = remap(At, Ms)
+            ev = evaluate_test(At, tact, best[1], t)
             if ev is None:
                 continue
             rule = best[1]
             desc = " -> ".join(NAMES[x] for x in rule[1:3] if isinstance(x, int)) if rule[0] == "r2" else NAMES[rule[1]]
-            r = dict(test=test, tactic=t, tag=a.tag, kinds=a.kinds, scope=a.scope, rule=list(rule), desc=desc,
+            r = dict(test=test, tactic=t, tag=a.tag, kinds=a.kinds, scope=a.scope, evade=a.evade, robust=a.robust, rule=list(rule), desc=desc,
                      train_f1=best[0], secs=time.time() - t0, **ev)
             with open(a.out, "a") as fh:
                 fh.write(json.dumps(r) + "\n")
