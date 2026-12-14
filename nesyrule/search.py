@@ -107,8 +107,12 @@ def fire_rule(A, rule):
 
 
 def evaluate_test(A, tac, rule, t, tol=5):
+    return evaluate_fire(np.asarray(fire_rule(A, rule)).astype(bool), tac, t, tol)
+
+
+def evaluate_fire(f, tac, t, tol=5):
+    """Window-level metrics for any detector given its per-window firing vector f (bool, W)."""
     ti = TACTICS.index(t)
-    f = fire_rule(A, rule)
     y = tac[:, ti] > 0
     if y.sum() == 0:
         return None

@@ -32,7 +32,7 @@ def transferable(train, min_tb=3):
     return np.where(pres >= min_tb)[0]
 
 
-def proposer_neural(train, t, K, steps=300, seed=0):
+def proposer_neural(train, t, K, steps=300, seed=0, return_model=False):
     torch.manual_seed(seed)
     ti = S.TACTICS.index(t)
     cols = transferable(train)
@@ -52,6 +52,8 @@ def proposer_neural(train, t, K, steps=300, seed=0):
             loss = loss + F.binary_cross_entropy_with_logits(cm, y, pos_weight=pw, reduction="sum")
         loss = loss / sum(len(y) for y in Ys) + 1e-3 * w.abs().sum()
         opt.zero_grad(); loss.backward(); opt.step()
+    if return_model:
+        return cols, w.detach().numpy(), float(b0.detach())
     order = torch.argsort(-w.detach())[:K].numpy()
     return cols[order]
 
