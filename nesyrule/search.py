@@ -57,7 +57,7 @@ def bag_hits(fire, bl):
     return np.array([c[e] - c[s] > 0 for s, e in bl])
 
 
-def select(train, t, K=40, Ds=(5, 15, 60), fp_budget=0.02, kinds=("r1", "r2"), scope=("same", "any")):
+def select(train, t, K=40, Ds=(5, 15, 60), fp_budget=0.02, kinds=("r1", "r2"), scope=("same", "any"), cand=None):
     ti = TACTICS.index(t)
     # bag-level presence per atom and bag labels (weak supervision only)
     P, Y = [], []
@@ -69,8 +69,10 @@ def select(train, t, K=40, Ds=(5, 15, 60), fp_budget=0.02, kinds=("r1", "r2"), s
     P, Y = np.vstack(P), np.concatenate(Y).astype(bool)
     if Y.sum() == 0:
         return None
-    score = P[Y].mean(0) - P[~Y].mean(0)
-    cand = np.argsort(-score)[:K]
+    if cand is None:
+        score = P[Y].mean(0) - P[~Y].mean(0)
+        cand = np.argsort(-score)[:K]
+    cand = np.asarray(cand); K = len(cand)
     dense = [(A[:, cand].toarray(), bags(A.shape[0])) for A, _ in train]
 
     def evaluate(f):
