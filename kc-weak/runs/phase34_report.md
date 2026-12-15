@@ -15,6 +15,7 @@ Setting for every row: AIT-LDS V2, leave-one-testbed-out over 8 testbeds, weak b
 | Neural (MIL-weight) proposer + search (K=15) | 0.538 | 0.01 | −0.152 | 0/8 | 0.008 |
 | Contrast proposer + Scallop learner | 0.634 | 0.20 | −0.056 | 1/5 | 0.094 |
 | Contrast proposer + Scallop learner + top-10 symbolic verifier | 0.669 | 0.05 | −0.021 | 1/2 | 0.750 |
+| Neural proposer + Scallop learner + top-10 symbolic verifier | 0.573 | 4.39 | −0.117 | 0/7 | 0.016 |
 
 ## Findings
 1. **Host scope + explicit temporal window is what matters.** PrefixSpan finds the same execution correlation but loses
@@ -31,8 +32,18 @@ Setting for every row: AIT-LDS V2, leave-one-testbed-out over 8 testbeds, weak b
 
 5. **The opaque detector buys recall with alerts.** At the same training FP budget (2% of negative bags) the linear MIL
    detector has higher window recall (0.80, 8/8) but 7.4 FP/day (median 1.6, max 84.6 on one testbed) against 0.00 for the
-   rules, and stage precision 0.49 against 0.92: half of its in-attack alerts name the wrong stage. Stricter calibrations
-   (0.5% and 0% of negative bags) are running (`P4_mil_b0.005`, `P4_mil_b0`) to compare recall at matched alert rates.
+   rules, and stage precision 0.49 against 0.92: half of its in-attack alerts name the wrong stage. 
+   **At a matched alert rate the rules win:** calibrating MIL to 0 negative training bags gives 0.01 FP/day (rules 0.00)
+   and recall 0.40 against 0.69 (rules better on 8/8 testbeds, p=0.008). The intermediate point (0.5%) reaches 0.74
+   recall but at 1.3 FP/day (max 14.7) and stage precision 0.60. The rules sit on the low-alert end of the frontier,
+   where SOC deployments operate.
+
+| MIL calibration (negative bags allowed) | rec | FP/day mean | FP/day max | stage precision | Δrec vs rules | p |
+|---|---|---|---|---|---|---|
+| 2% (same as rule search) | 0.804 | 7.50 | 84.6 | 0.49 | +0.114 (8/0) | 0.008 |
+| 0.5% | 0.743 | 1.28 | 14.7 | 0.60 | +0.053 (5/1) | 0.156 |
+| 0% | 0.397 | 0.01 | 0.2 | 0.86 | −0.292 (0/8) | 0.008 |
+| *Rules (ref)* | *0.690* | *0.00* | *0.0* | *0.92* | – | – |
 
 | Method | stage precision | FP/day median | FP/day max |
 |---|---|---|---|
