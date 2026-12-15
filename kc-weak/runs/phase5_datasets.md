@@ -60,3 +60,18 @@ on the V1.1 servers, and the same tactic is implemented differently (V2 credenti
 load; V1.1 = online hydra brute force). Synthesised policies are environment-specific: they transfer across testbeds of
 one environment family (LOTO), not across scenarios, so the claim must be "cheap re-synthesis from weak labels"
 (3.6 s per tactic), not "one policy for all".
+
+### MIL on V1.1 (same atoms, threshold calibrated on training bags)
+| Method | rec | FP/day (mean / max) | stage precision |
+|---|---|---|---|
+| Rules R1 | 0.846 | 0.00 / 0.0 | 0.93 |
+| Rules R1+R2 | 0.779 | 0.03 / 0.5 | 1.00 |
+| MIL, 0.5% negative bags | 0.717 | 0.83 / 3.4 | 0.44 |
+| MIL, 0% negative bags | 0.681 | 0.01 / 0.2 | 0.90 |
+| Transfer V2 -> V1.1: rules | 0.000 | 0.00 | – |
+| Transfer V2 -> V1.1: MIL (0%) | 0.173 (recon 0.86, rest 0) | 0.00 | 0.83 |
+
+MIL misses discovery entirely (nmap leaves 1 window) and at matched alert rate is below both rule variants (not
+significant with 4 testbeds). In cross-dataset transfer MIL keeps reconnaissance (0.86): a weighted sum over many
+4xx/scanner atoms generalises from dirb/wpscan to nikto where a single-atom rule cannot. This is the one place the
+opaque model is better, and it points to a rule-language extension (counting / disjunction over atom classes).
