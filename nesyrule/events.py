@@ -12,6 +12,8 @@ TESTBEDS = ["fox", "harrison", "russellmitchell", "santos", "shaw", "wardbeck", 
 DATASET = os.environ.get("NESY_DS", "ait")
 if DATASET == "uwf":
     TESTBEDS = ["wk0720", "wk0727", "wk0803", "wk0810"]
+elif DATASET == "v1":
+    TESTBEDS = ["cup", "insect", "onion", "spiral"]
 
 
 def build(tb):

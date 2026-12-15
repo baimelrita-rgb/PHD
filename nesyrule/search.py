@@ -21,6 +21,8 @@ ATOMS = "data/atoms"
 if DATASET == "uwf":
     from .uwf import TACTICS
     ATOMS = "data/atoms_uwf"
+elif DATASET == "v1":
+    ATOMS = "data/atoms_v1"
 ATT = [t for t in TACTICS if t != "exfiltration"]
 V = pickle.load(open(f"{ATOMS}/vocab.pkl", "rb"))
 NAMES, HOST = V["names"], V["atom_host"]
