@@ -1,0 +1,50 @@
+/usr/local/lib/python3.13/site-packages/scallopy/forward.py:557: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  results = self.ctx._internal.run_batch(output_relations, all_inputs, parallel)
+fox              reconnaissance        rec=1.00 prec=1.00 fp/d=0.0 43s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+fox              discovery             rec=0.33 prec=1.00 fp/d=0.0 28s r1 http_access:POST /d0 4xx ua=*
+fox              initial_access        rec=0.00 prec=0.00 fp/d=0.0 18s r1 http_access:GET /d0.xml 4xx ua=*
+fox              execution             rec=1.00 prec=1.00 fp/d=0.0 21s r2 http_error:php7:error:None [client <ip>] script '<path>' not -> http_access:GET 
+fox              credential_access     rec=0.97 prec=1.00 fp/d=1.2 46s r1 cpu:total_b9 user_b0
+fox              privilege_escalation  rec=1.00 prec=1.00 fp/d=0.0 18s r1 audit_web:CRED_ACQ op=PAM:setcred exe=su res=success
+harrison         reconnaissance        rec=1.00 prec=1.00 fp/d=0.0 36s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+harrison         discovery             rec=0.00 prec=0.00 fp/d=0.0 28s r1 http_access:GET /d0.conf 4xx ua=*
+harrison         initial_access        rec=0.00 prec=0.04 fp/d=0.0 21s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+harrison         execution             rec=1.00 prec=1.00 fp/d=0.0 22s r2 http_error:php7:error:None [client <ip>] script '<path>' not -> http_access:GET 
+harrison         credential_access     rec=0.97 prec=1.00 fp/d=0.0 47s r1 cpu:total_b9 user_b0
+harrison         privilege_escalation  rec=0.50 prec=1.00 fp/d=0.0 20s r1 audit_web:USER_START op=PAM:session_open exe=su res=success
+russellmitchell  reconnaissance        rec=1.00 prec=1.00 fp/d=0.0 47s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+russellmitchell  discovery             rec=0.20 prec=1.00 fp/d=0.0 25s r2 http_access:GET /d0.passw 4xx ua=* -> http_access:GET /d0.cgi 4xx ua=*
+russellmitchell  initial_access        rec=0.50 prec=1.00 fp/d=0.0 18s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+russellmitchell  execution             rec=1.00 prec=1.00 fp/d=0.0 21s r2 http_error:php7:error:None [client <ip>] script '<path>' not -> http_access:GET 
+russellmitchell  credential_access     rec=0.97 prec=1.00 fp/d=0.5 48s r1 cpu:total_b9 user_b0
+russellmitchell  privilege_escalation  rec=0.50 prec=1.00 fp/d=0.0 20s r1 audit_web:USER_START op=PAM:session_open exe=su res=success
+santos           reconnaissance        rec=1.00 prec=1.00 fp/d=0.0 44s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+santos           discovery             rec=0.33 prec=1.00 fp/d=0.0 30s r1 http_access:POST /d0 4xx ua=*
+santos           initial_access        rec=0.50 prec=1.00 fp/d=0.0 21s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+santos           execution             rec=1.00 prec=1.00 fp/d=0.0 21s r2 http_error:php7:error:None [client <ip>] script '<path>' not -> http_access:GET 
+santos           credential_access     rec=0.97 prec=1.00 fp/d=0.0 44s r1 cpu:total_b9 user_b0
+santos           privilege_escalation  rec=1.00 prec=1.00 fp/d=0.0 20s r1 audit_web:CRED_ACQ op=PAM:setcred exe=su res=success
+shaw             reconnaissance        rec=1.00 prec=1.00 fp/d=0.0 47s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+shaw             discovery             rec=0.00 prec=nan fp/d=0.0 26s r1 http_access:POST /d0 4xx ua=*
+shaw             initial_access        rec=0.50 prec=1.00 fp/d=0.0 21s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+shaw             execution             rec=0.00 prec=nan fp/d=0.0 17s r2 http_access:HEAD /d0.zip 4xx ua=* -> cpu:total_b1 user_b1
+shaw             credential_access     rec=1.00 prec=1.00 fp/d=0.0 42s r1 cpu:total_b9 user_b0
+shaw             privilege_escalation  rec=0.50 prec=1.00 fp/d=0.0 21s r1 audit_web:USER_START op=PAM:session_open exe=su res=success
+wardbeck         reconnaissance        rec=1.00 prec=1.00 fp/d=0.0 43s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+wardbeck         discovery             rec=0.50 prec=1.00 fp/d=0.0 26s r2 http_access:GET /d0.swf 4xx ua=* -> http_access:GET /d0.cgi 4xx ua=*
+wardbeck         initial_access        rec=0.50 prec=1.00 fp/d=0.0 21s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+wardbeck         execution             rec=1.00 prec=1.00 fp/d=0.0 22s r2 http_error:php7:error:None [client <ip>] script '<path>' not -> http_access:GET 
+wardbeck         credential_access     rec=0.98 prec=1.00 fp/d=0.0 44s r1 cpu:total_b9 user_b0
+wardbeck         privilege_escalation  rec=1.00 prec=1.00 fp/d=0.0 20s r1 audit_web:USER_ACCT op=PAM:accounting exe=su res=success
+wheeler          reconnaissance        rec=1.00 prec=1.00 fp/d=0.0 42s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+wheeler          discovery             rec=0.33 prec=0.67 fp/d=0.0 25s r1 http_access:GET /d0 4xx ua=*
+wheeler          initial_access        rec=0.33 prec=0.11 fp/d=0.0 16s r1 http_error:php7:error:None [client <ip>] script '<path>' not
+wheeler          execution             rec=1.00 prec=1.00 fp/d=0.0 13s r2 http_error:php7:error:None [client <ip>] script '<path>' not -> http_access:GET 
+wheeler          privilege_escalation  rec=0.50 prec=1.00 fp/d=0.0 20s r1 auth:systemd-logind New session c0 of user <u>
+wilson           reconnaissance        rec=0.91 prec=1.00 fp/d=0.0 33s r1 http_error:autoindex:error:None [client <ip>] AH0: Cannot serve
+wilson           discovery             rec=0.33 prec=0.67 fp/d=0.0 25s r1 http_access:GET /d0 4xx ua=*
+wilson           initial_access        rec=0.00 prec=0.05 fp/d=0.0 18s r2 http_error:authz_core:error:None [client <ip>] AH0: client denied -> http_error:
+wilson           execution             rec=1.00 prec=1.00 fp/d=0.0 18s r2 http_error:autoindex:error:None [client <ip>] AH0: Cannot serve -> http_access:G
+wilson           credential_access     rec=0.96 prec=1.00 fp/d=0.7 48s r1 cpu:total_b9 user_b0
+wilson           privilege_escalation  rec=1.00 prec=1.00 fp/d=0.0 19s r1 auth:su pam_unix(su:session): session opened for user <u> by
