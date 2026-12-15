@@ -1,0 +1,195 @@
+title: 'class: http_access:* * 4xx'
+id: f949622f-a022-501a-8a86-dce7411c0a65
+name: nesyrule_reconnaissance_0_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    sc-status|startswith: '4'
+  condition: selection
+level: low
+tags:
+- attack.reconnaissance
+fields:
+- host
+---
+title: 'nesyrule reconnaissance: >= 2 distinct cs-uri-stem in http_access:* * 4xx'
+id: 5fad76b7-3ec8-5939-8745-9b2f0e7a2f7d
+name: nesyrule_reconnaissance_0
+status: experimental
+tags:
+- attack.reconnaissance
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_reconnaissance_0_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: cs-uri-stem
+    gte: 2
+---
+title: 'atom: audit:exec root ?>sshd -D -R'
+id: e5154978-5f8c-521d-995e-61e78ad45166
+name: nesyrule_discovery_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    User: root
+    Image|endswith: /sshd
+    CommandLine|contains|all:
+    - -D
+    - -R
+  condition: selection
+level: high
+tags:
+- attack.discovery
+fields:
+- host
+---
+title: 'class: audit:exec www dash>*'
+id: 7f3f0b83-1d10-5667-af6e-2e0bb8641759
+name: nesyrule_initial_access_0_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    User: www-data
+    ParentImage|endswith: /dash
+  condition: selection
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'nesyrule initial_access: >= 3 distinct Image in audit:exec www dash>*'
+id: 05c7a67d-5f33-55a0-97b3-bce11f6ddf21
+name: nesyrule_initial_access_0
+status: experimental
+tags:
+- attack.initial-access
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_initial_access_0_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: Image
+    gte: 3
+---
+title: 'class: audit:exec www *>netstat'
+id: 582e39e7-b19a-5cf0-98fb-1bf1481609cc
+name: nesyrule_execution_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    User: www-data
+    Image|endswith: /netstat
+  condition: selection
+level: high
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'atom: audit:exec root dash>dash'
+id: 41d2d8a0-ed06-572b-8c7b-9cf2e07af840
+name: nesyrule_execution_1
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    User: root
+    ParentImage|endswith: /dash
+    Image|endswith: /dash
+  condition: selection
+level: high
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'atom: syslog:HORDE [<u>] PHP ERROR: Cannot modify header information'
+id: e24cfc95-7113-5bdd-82e6-d38c6bd5aec7
+name: nesyrule_credential_access_0_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: linux
+  service: syslog
+detection:
+  keywords:
+  - HORDE
+  - PHP
+  - ERROR
+  - Cannot
+  - modify
+  - header
+  condition: keywords
+level: low
+tags:
+- attack.credential-access
+fields:
+- host
+---
+title: 'atom: syslog:HORDE [<u>] FAILED LOGIN for <u> to horde'
+id: 3a73f70f-795f-560c-bc2b-039f4c8d7e28
+name: nesyrule_credential_access_0_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: linux
+  service: syslog
+detection:
+  keywords:
+  - HORDE
+  - FAILED
+  - LOGIN
+  - for
+  - to
+  - horde
+  condition: keywords
+level: low
+tags:
+- attack.credential-access
+fields:
+- host
+---
+title: 'nesyrule credential_access: syslog:HORDE [<u>] PHP ERROR: Cannot mod then
+  syslog:HORDE [<u>] FAILED LOGIN for <u> '
+id: a085e40a-1716-56a1-bde8-f04055323342
+name: nesyrule_credential_access_0
+status: experimental
+tags:
+- attack.credential-access
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_credential_access_0_a
+  - nesyrule_credential_access_0_b
+  group-by:
+  - host
+  timespan: 5m

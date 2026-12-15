@@ -1,0 +1,319 @@
+title: 'class: http_access:* * 4xx'
+id: f949622f-a022-501a-8a86-dce7411c0a65
+name: nesyrule_reconnaissance_0_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    sc-status|startswith: '4'
+  condition: selection
+level: low
+tags:
+- attack.reconnaissance
+fields:
+- host
+---
+title: 'nesyrule reconnaissance: >= 3 distinct cs-uri-stem in http_access:* * 4xx'
+id: c28a1e04-b448-5c8e-b941-3490a9d8695a
+name: nesyrule_reconnaissance_0
+status: experimental
+tags:
+- attack.reconnaissance
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_reconnaissance_0_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: cs-uri-stem
+    gte: 3
+---
+title: 'atom: http_access:POST /d0 4xx ua=*'
+id: c7ff7050-3874-5906-a7e9-aed9b23fbe03
+name: nesyrule_discovery_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: POST
+    sc-status|startswith: '4'
+  condition: selection
+level: high
+tags:
+- attack.discovery
+fields:
+- host
+---
+title: 'atom: http_access:GET /d0.pl 4xx ua=*'
+id: 50bbcece-0d99-546f-922f-beb385181af9
+name: nesyrule_discovery_1
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+  condition: selection
+level: high
+tags:
+- attack.discovery
+fields:
+- host
+---
+title: 'atom: http_error:php7:error:None [client <ip>] script ''<path>'' not'
+id: aa370e74-ca48-557c-8bdc-751ad75c49c0
+name: nesyrule_initial_access_0_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: apache
+  service: error
+detection:
+  keywords:
+  - php7
+  - error
+  - client
+  - script
+  - not
+  condition: keywords
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'atom: http_access:GET /d3.php 2xx ua=*'
+id: 49bda3b3-d34a-50d0-8955-66fba76a7b4a
+name: nesyrule_initial_access_0_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: GET
+    sc-status|startswith: '2'
+    cs-uri-stem|endswith: .php
+  condition: selection
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'nesyrule initial_access: http_error:php7:error:None [client <ip>] then http_access:GET
+  /d3.php 2xx ua=*'
+id: 0f8a8768-5c89-5451-8c78-430e2b6af557
+name: nesyrule_initial_access_0
+status: experimental
+tags:
+- attack.initial-access
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_initial_access_0_a
+  - nesyrule_initial_access_0_b
+  group-by:
+  - host
+  timespan: 5m
+---
+title: 'atom: http_error:negotiation:error:None [client <ip>] AH0: Negotiation: discovered'
+id: 9d2d09a0-69ce-569b-b524-bd487011a610
+name: nesyrule_initial_access_1_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: apache
+  service: error
+detection:
+  keywords:
+  - negotiation
+  - error
+  - client
+  - AH0
+  - Negotiation
+  - discovered
+  condition: keywords
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'atom: http_access:POST /d0.php 2xx ua=*'
+id: 49959ee9-4069-51f8-9375-4eae91fc7598
+name: nesyrule_initial_access_1_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: POST
+    sc-status|startswith: '2'
+    cs-uri-stem|endswith: .php
+  condition: selection
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'nesyrule initial_access: http_error:negotiation:error:None [clien then http_access:POST
+  /d0.php 2xx ua=*'
+id: 975e6624-aea9-50e8-b92f-73ba6a720ff3
+name: nesyrule_initial_access_1
+status: experimental
+tags:
+- attack.initial-access
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_initial_access_1_a
+  - nesyrule_initial_access_1_b
+  group-by:
+  - host
+  timespan: 5m
+---
+title: 'atom: http_error:php7:error:None [client <ip>] script ''<path>'' not'
+id: a0e048a8-9859-5bc0-97cb-dee3bbab0c28
+name: nesyrule_execution_0_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: apache
+  service: error
+detection:
+  keywords:
+  - php7
+  - error
+  - client
+  - script
+  - not
+  condition: keywords
+level: low
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'atom: http_access:GET /d3.php 2xx ua=*'
+id: 5a09ad06-7cb9-5512-9d92-411303fc4085
+name: nesyrule_execution_0_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: GET
+    sc-status|startswith: '2'
+    cs-uri-stem|endswith: .php
+  condition: selection
+level: low
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'nesyrule execution: http_error:php7:error:None [client <ip>] then http_access:GET
+  /d3.php 2xx ua=*'
+id: 78d1b2dd-c069-557d-80d3-6623e509beac
+name: nesyrule_execution_0
+status: experimental
+tags:
+- attack.execution
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_execution_0_a
+  - nesyrule_execution_0_b
+  group-by:
+  - host
+  timespan: 5m
+---
+title: 'atom: http_access:GET /d3.php 2xx ua=*'
+id: 9c23bf79-4232-5671-a2d3-646e15599a8d
+name: nesyrule_credential_access_0_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: GET
+    sc-status|startswith: '2'
+    cs-uri-stem|endswith: .php
+  condition: selection
+level: low
+tags:
+- attack.credential-access
+fields:
+- host
+---
+title: 'atom: cpu:total_b9 user_b0'
+id: 404026f0-1162-5fcd-9644-b131d6e52bef
+name: nesyrule_credential_access_0_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: metricbeat
+  service: system.cpu
+detection:
+  selection:
+    system.cpu.total.norm.pct|gte: 0.9
+    system.cpu.user.norm.pct|lt: 0.1
+  condition: selection
+level: low
+tags:
+- attack.credential-access
+fields:
+- host
+---
+title: 'nesyrule credential_access: http_access:GET /d3.php 2xx ua=* then cpu:total_b9
+  user_b0'
+id: d4007b77-4820-5d80-8d1f-aa8f23461adb
+name: nesyrule_credential_access_0
+status: experimental
+tags:
+- attack.credential-access
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_credential_access_0_a
+  - nesyrule_credential_access_0_b
+  group-by:
+  - host
+  timespan: 60m
+---
+title: 'class: auth:su'
+id: e7a61ed9-39c3-5935-ab7b-8850a079fcea
+name: nesyrule_privilege_escalation_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: linux
+  service: auth
+detection:
+  keywords:
+  - su
+  condition: keywords
+level: high
+tags:
+- attack.privilege-escalation
+fields:
+- host
