@@ -25,7 +25,8 @@ from scipy import sparse
 from . import search as S
 from .events import TESTBEDS
 
-NS = (3, 5, 10, 20)
+import os
+NS = tuple(int(x) for x in os.environ.get("NESY_NS", "3,5,10,20").split(","))
 
 
 def atom_classes(name):
@@ -41,8 +42,15 @@ def atom_classes(name):
         out.append(f"{src}:{rest.split(' ')[0]}")
     elif src == "dns":
         out.append("dns:" + rest.split(":")[0])
-    elif src.startswith("audit"):
-        out.append(f"{src}:{rest.split(' ')[0]}")
+    elif src.startswith("audit"):  # exec <user> <parent>><image> <args>: wildcard classes (Sigma User + ParentImage / Image)
+        t = rest.split(" ")
+        if len(t) >= 3 and ">" in t[2]:
+            par, img = t[2].split(">", 1)
+            out += [f"audit:exec {t[1]} {par}>*", f"audit:exec {t[1]} *>{img}", f"audit:exec {t[1]} *>*"]
+        else:
+            out.append(f"{src}:{t[0]}")
+    elif src == "ids":
+        out.append("ids:" + " ".join(rest.split(" ")[:2]))
     elif src == "mail":
         out.append("mail:" + rest.split(" ")[0])
     return out
