@@ -15,16 +15,20 @@ import argparse, json, pickle, time, itertools
 import numpy as np
 from scipy import sparse
 from kcweak.parse import TACTICS
-from .events import TESTBEDS
+from .events import TESTBEDS, DATASET
 
+ATOMS = "data/atoms"
+if DATASET == "uwf":
+    from .uwf import TACTICS
+    ATOMS = "data/atoms_uwf"
 ATT = [t for t in TACTICS if t != "exfiltration"]
-V = pickle.load(open("data/atoms/vocab.pkl", "rb"))
+V = pickle.load(open(f"{ATOMS}/vocab.pkl", "rb"))
 NAMES, HOST = V["names"], V["atom_host"]
 
 
 def load_tb(tb):
-    A = (sparse.load_npz(f"data/atoms/{tb}_A.npz") > 0).tocsc()
-    tac = np.load(f"data/atoms/{tb}_meta.npz")["tac"][:, :len(TACTICS)]
+    A = (sparse.load_npz(f"{ATOMS}/{tb}_A.npz") > 0).tocsc()
+    tac = np.load(f"{ATOMS}/{tb}_meta.npz")["tac"][:, :len(TACTICS)]
     return A, tac
 
 
@@ -197,7 +201,8 @@ def main():
     a = ap.parse_args()
     BAG[0], BAG[1] = a.bag, max(1, a.bag // 2)
     data = {tb: load_tb(tb) for tb in TESTBEDS}
-    AMAL.update({tb: sparse.load_npz(f"data/atoms/{tb}_Amal.npz") for tb in TESTBEDS})
+    if any(e.startswith("delay") for e in (a.evade or [])):
+        AMAL.update({tb: sparse.load_npz(f"{ATOMS}/{tb}_Amal.npz") for tb in TESTBEDS})
     if a.robust or "ua" in a.evade:
         ensure_vocab([strip_ua_name(n) for n in NAMES] + [ua_to_browser(n) for n in NAMES])
     raw = data

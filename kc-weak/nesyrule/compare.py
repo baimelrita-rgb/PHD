@@ -3,7 +3,7 @@ import json, sys
 import numpy as np
 from scipy.stats import wilcoxon
 from .events import TESTBEDS
-ATT = ["reconnaissance", "discovery", "initial_access", "execution", "credential_access", "privilege_escalation"]
+from .search import ATT
 
 
 def table(rows, tag):
