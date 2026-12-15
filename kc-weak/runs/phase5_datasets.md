@@ -30,3 +30,33 @@ rates and no cross-source timeline, so window-level temporal correlation cannot 
 Different scenario and infrastructure from V2 (mail + web servers, 2020; attack chain nmap, nikto, smtp-user-enum,
 hydra, webshell upload, privilege escalation), per-line labels. Enables (a) LOTO within V1.1 and (b) cross-dataset
 transfer V2 -> V1.1 of the synthesised policy.
+
+## AIT-LDS V1.1 (zenodo 4264796) — second dataset
+4 testbeds (mail.cup/insect/onion/spiral), one Horde/exim/dovecot server each, 6.2 days, 1-min windows. Sources: apache
+access/error and auth (V2 parser and normaliser, so V2 atoms keep their columns) + syslog (dovecot, HORDE) + exim
+mainlog. Per-line labels name the step: nmap -> discovery, nikto -> reconnaissance, hydra -> credential_access,
+upload -> initial_access, mail-curl/webshell -> execution. Attacks are fast: each tactic covers 1-17 windows per testbed
+(webshell commands mostly leave traces only in the audit log, not used here).
+1,495 atoms after masking e-mail recipients and queue ids; 53 shared with V2.
+
+### Within V1.1 (LOTO over 4 testbeds, robust view, UA evasion, 10-min bags)
+| Tag | rec | FP/day | stage precision | recon | discovery | initial_access | execution | credential_access |
+|---|---|---|---|---|---|---|---|---|
+| R1 (single atom) | 0.846 | 0.00 | 0.926 | 0.61 | 0.75 | 1.00 | 0.88 | 1.00 |
+| R1+R2 (same host) | 0.779 | 0.03 | 1.000 | 0.61 | 0.75 | 1.00 | 0.62 | 0.92 |
+
+* Correlation does not add recall here (−0.067; 2/0 testbeds favour R1; with 4 testbeds no Wilcoxon test can reach
+  p < 0.125). It raises precision: credential access R1 = `HORDE PHP ERROR: Cannot modify header information`
+  (stage precision 0.43-0.83, it also fires on benign errors) versus R2 = that error followed by `POST /login 2xx`
+  on the same host (1.00 on 4/4).
+* Learned rules are readable attack semantics: hydra = Horde PHP error -> POST to login; webshell = `HEAD /x.php` ->
+  `POST /x.php`.
+* The chosen execution R2 overfits (onion: 0): with 3 training testbeds and 1-2 positive windows each, "R2 must beat
+  R1 on training F1" is too weak a guard.
+
+### Cross-dataset transfer (learn on all 8 V2 testbeds, apply unchanged to V1.1)
+Zero recall for every tactic, for R1 and R1+R2 alike. The V2 rules use WordPress/php7 and CPU atoms that do not exist
+on the V1.1 servers, and the same tactic is implemented differently (V2 credential access = offline cracking with CPU
+load; V1.1 = online hydra brute force). Synthesised policies are environment-specific: they transfer across testbeds of
+one environment family (LOTO), not across scenarios, so the claim must be "cheap re-synthesis from weak labels"
+(3.6 s per tactic), not "one policy for all".

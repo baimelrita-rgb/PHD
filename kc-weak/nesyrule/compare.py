@@ -7,6 +7,8 @@ from .search import ATT
 
 
 def table(rows, tag):
+    global ATT
+    ATT = [t for t in ATT if any(r["tactic"] == t for r in rows)]
     R = {(r["test"], r["tactic"]): r for r in rows if r["tag"] == tag}
     rec = np.array([[R[(tb, t)]["win_recall"] if (tb, t) in R else 0.0 for t in ATT] for tb in TESTBEDS])
     fp = np.array([np.mean([R[(tb, t)]["fp_per_day"] for t in ATT if (tb, t) in R] or [0]) for tb in TESTBEDS])
