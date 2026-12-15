@@ -24,3 +24,7 @@ Full language -> Sigma v2: R1 base rules, R2 `temporal_ordered` (group-by host),
 - policy/nesyrule_v1x.yml: 10 docs, 0 errors. E.g. execution = `User: www-data, Image|endswith: /netstat`
   OR `User: root, ParentImage|endswith: /dash, Image|endswith: /dash`; initial access = value_count(Image) >= 3
   over `User: www-data, ParentImage|endswith: /dash`.
+
+## Scallop reproduction after environment reset
+scallopy 0.2.5 reinstalled from the locally built wheel; `learn --proposer contrast --selector scallop --verify 10`
+reproduces the phase-3 result exactly (tag P3v2_repro: 47 rows, mean window recall 0.683 = P3v2_contrast_scallop_ver).
