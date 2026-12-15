@@ -9,6 +9,9 @@ from kcweak.features import SRC_HOST, HOSTS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW, OUT = os.path.join(ROOT, "data", "raw"), os.path.join(ROOT, "data", "events")
 TESTBEDS = ["fox", "harrison", "russellmitchell", "santos", "shaw", "wardbeck", "wheeler", "wilson"]
+DATASET = os.environ.get("NESY_DS", "ait")
+if DATASET == "uwf":
+    TESTBEDS = ["wk0720", "wk0727", "wk0803", "wk0810"]
 
 
 def build(tb):
