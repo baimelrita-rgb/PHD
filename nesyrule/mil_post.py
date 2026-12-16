@@ -13,8 +13,15 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--bag", type=int, default=10); ap.add_argument("--out", default="runs/post_mil.jsonl")
     a = ap.parse_args()
     S.BAG[0], S.BAG[1] = a.bag, max(1, a.bag // 2)
+    import os
+    from scipy import sparse as _sp
+    from .post import tool_sub
     S.ensure_vocab([S.strip_ua_name(n) for n in S.NAMES] + [S.ua_to_browser(n) for n in S.NAMES])
-    Ms, Mev = S.column_map(S.strip_ua_name), S.column_map(S.ua_to_browser)
+    tools = os.environ.get("NESY_EVADE", "ua") == "tools"  # test-time tool substitution (see post.tool_sub)
+    if tools:
+        S.ensure_vocab([tool_sub(n) for n in S.NAMES])
+    Ms = S.column_map(S.strip_ua_name)
+    Mev = S.column_map(S.ua_to_browser) @ (S.column_map(tool_sub) if tools else _sp.identity(len(S.NAMES), format="csr"))
     data = {tb: S.load_tb(tb) for tb in TESTBEDS}
     rob = {tb: (S.remap(A, Ms), tac) for tb, (A, tac) in data.items()}
     posts = [("none", 0), ("corr", 60), ("corr", 360), ("causal", 60), ("causal", 360)]
