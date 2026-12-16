@@ -55,45 +55,26 @@ tags:
 fields:
 - host
 ---
-title: 'class: audit:exec www dash>*'
-id: 7f3f0b83-1d10-5667-af6e-2e0bb8641759
-name: nesyrule_initial_access_0_c
+title: 'class: http_access:HEAD * 2xx'
+id: f5fcd241-25cc-5934-b136-1fd21db88286
+name: nesyrule_initial_access_0
 status: experimental
 description: Learned from weak bag labels by nesyrule.
 logsource:
-  category: process_creation
-  product: linux
+  category: webserver
 detection:
   selection:
-    User: www-data
-    ParentImage|endswith: /dash
+    sc-status|startswith: '2'
+    cs-method: HEAD
   condition: selection
-level: low
+level: high
 tags:
 - attack.initial-access
 fields:
 - host
 ---
-title: 'nesyrule initial_access: >= 3 distinct Image in audit:exec www dash>*'
-id: 05c7a67d-5f33-55a0-97b3-bce11f6ddf21
-name: nesyrule_initial_access_0
-status: experimental
-tags:
-- attack.initial-access
-level: high
-correlation:
-  type: value_count
-  rules:
-  - nesyrule_initial_access_0_c
-  group-by:
-  - host
-  timespan: 1m
-  condition:
-    field: Image
-    gte: 3
----
-title: 'class: audit:exec www *>netstat'
-id: 582e39e7-b19a-5cf0-98fb-1bf1481609cc
+title: 'class: audit:exec www bash>*'
+id: 10681589-b3ea-599a-a316-668723cc234b
 name: nesyrule_execution_0
 status: experimental
 description: Learned from weak bag labels by nesyrule.
@@ -103,7 +84,7 @@ logsource:
 detection:
   selection:
     User: www-data
-    Image|endswith: /netstat
+    ParentImage|endswith: /bash
   condition: selection
 level: high
 tags:

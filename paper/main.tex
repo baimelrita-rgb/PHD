@@ -41,12 +41,13 @@ normalized log event with a pretrained sentence encoder and organizes the event 
 without labels; a symbolic layer searches a host-scoped temporal rule language (single events, ordered pairs,
 distinct-value counts over classes, and small rule sets) under an explicit false-positive budget, and exports the
 result as standard Sigma correlation rules. On twelve testbeds from two families of the AIT Log Data Sets,
-\sys{} detects 77\% of attack-stage windows at 0.01 benign alert episodes per day. At a matched alarm rate a
+\sys{} detects 78\% of attack-stage windows at 0.03 benign alert episodes per day. At a matched alarm rate a
 multiple-instance neural detector built on the same events finds 42\% (12/12 testbeds better, $p=0.0005$); to reach
-the rules' recall it needs 70--960$\times$ more benign alert episodes, and post-alert kill-chain filtering narrows but does
-not close this gap. The neural layer is what makes the rules robust: when the attacker substitutes unseen binaries
-for its reconnaissance commands, rules over hand-crafted classes lose more than half of their execution-stage recall
-(0.57$\rightarrow$0.26) while rules over learned semantic classes are unaffected (0.76$\rightarrow$0.76). An observability analysis shows
+the rules' recall it needs 30--460$\times$ more benign alert episodes, and post-alert kill-chain filtering narrows but does
+not close this gap. The neural layer discovers event classes without labels that are nearly as useful as
+expert-written ones (pooled recall 0.76 vs.\ 0.78), and rules over such general classes---learned or
+expert-written---survive a tool-substitution evasion unchanged (execution recall 0.73), whereas tool-specific rules
+lose more than half of it (0.57$\rightarrow$0.26) and the neural detector at its zero-alarm point drops to 0.06. An observability analysis shows
 that rules learned from weak labels match or exceed a single-event oracle trained with full labels on most
 stages, and that adding process-execution auditing doubles execution-stage recall without any change to the method:
 the remaining gap is in what the logs record, not in learning. All learned policies validate as Sigma with zero
@@ -87,8 +88,8 @@ encoder~\cite{reimers2019sbert,xiao2024cpack}, and clusters the vocabulary into 
 labels; previously unseen events are assigned to the nearest class at run time. A \emph{symbolic} layer then searches
 a host-scoped temporal rule language---single events, ordered pairs, distinct-value counts over (neural or
 hand-crafted) classes, and small rule sets---for the rules that best explain the weak labels under an explicit
-false-positive budget, and compiles them to Sigma correlation rules. The neural layer contributes generalization over
-the event vocabulary; the symbolic layer contributes temporal structure, precision, and deployability.
+false-positive budget, and compiles them to Sigma correlation rules. The neural layer contributes event classes without expert effort, which extend to events never seen in
+training; the symbolic layer contributes temporal structure, precision, and deployability.
 
 \paragraph*{Contributions}
 \begin{itemize}
@@ -99,10 +100,11 @@ semantic event classes without labels (\S\ref{sec:method}).
 \item An evaluation on twelve testbeds of two families of the AIT Log Data Sets~\cite{landauer2023maintainable,landauer2021haveit}
 with leave-one-testbed-out protocol, showing that the learned rules dominate a multiple-instance neural detector on
 both axes that matter to a SOC---recall at a matched alarm rate (+0.35, 12/12 testbeds) and alert episodes at matched
-recall (70--960$\times$ fewer)---and that post-alert kill-chain filtering does not close the gap (\S\ref{sec:results}).
-\item Evidence that the neural layer is the source of robustness: semantic classes outperform expert-written classes
-(0.83 vs.\ 0.79 recall on the dataset with process auditing) and keep execution-stage recall unchanged under a
-tool-substitution evasion that halves the recall of the symbolic baseline (\S\ref{sec:robust}).
+recall (30--460$\times$ fewer)---and that post-alert kill-chain filtering does not close the gap (\S\ref{sec:results}).
+\item An analysis of the neural layer: label-free semantic classes rediscover the most useful expert-written class
+(``any command the web-server user runs from a shell'') and reach 97\% of the expert classes' recall without expert
+input; rules over general classes of either origin are robust to tool substitution, whereas tool-specific rules and
+the neural detector are not (\S\ref{sec:robust}).
 \item An observability analysis with a full-label oracle and a source-ablation experiment, showing that the
 remaining errors stem from what the logs record rather than from weak supervision, together with negative results
 that delimit the approach (cross-dataset transfer, end-to-end neural predicates) (\S\ref{sec:ceiling},
@@ -251,7 +253,9 @@ and all host-consistent ordered pairs among them the \rtwo{} candidates; every c
 candidate. A policy is built by sequential covering~\cite{cohen1995ripper}: pick a first rule, then repeatedly add the rule that
 most increases the $F_1$ of the disjunction, as long as it improves by at least 0.01 (at most three rules). A
 \emph{generality preference} governs the first rule: among candidates within $\varepsilon=0.05$ of the best $F_1$, a class
-rule is preferred over atom rules; without it, exact ties are broken by simplicity (\rone{} $<$ \rtwo{} $<$ \rthree{}).
+rule is preferred over atom rules, and among class rules the one over the \emph{largest} class (most members); without
+it, exact ties are broken by simplicity (\rone{} $<$ \rtwo{} $<$ \rthree{}). We fixed this size-based preference
+before the final evaluation; \S\ref{sec:sens} compares it with preferring the highest training $F_1$.
 Algorithm~\ref{alg:search} summarizes the procedure. Because rule firings are precomputed as sparse bag-hit vectors,
 the search is a sequence of vectorized set operations; one held-out fold (all tactics and all language variants)
 takes 50--145\,s on a single CPU core.
@@ -267,7 +271,7 @@ takes 50--145\,s on a single CPU core.
 \State compute bag-hit vector $h_r\in\{0,1\}^{|\mathcal{B}|}$ for every $r\in\mathcal{R}$ (same host only)
 \State $\mathrm{score}(H) := F_1(H, y)$ if $|H\cap\mathcal{B}^-|\le\beta|\mathcal{B}^-|$ else $0$
 \State $s^*\gets\max_r \mathrm{score}(h_r)$
-\State $r_1\gets$ among $\{r: \mathrm{score}(h_r)\ge s^*-\varepsilon\}$ a class rule (\rthree) if any, else the best (ties: \rone$<$\rtwo)
+\State $r_1\gets$ among $\{r: \mathrm{score}(h_r)\ge s^*-\varepsilon\}$ the class rule (\rthree) over the largest class if any, else the best (ties: \rone$<$\rtwo)
 \State $P\gets\{r_1\}$; $H\gets h_{r_1}$
 \While{$|P|<3$}
   \State $r^*\gets\arg\max_{r\notin P}\mathrm{score}(H\lor h_r)$
@@ -300,10 +304,10 @@ a learned execution policy.
 
 \begin{figure}[t]
 \begin{lstlisting}[style=yaml]
-title: 'class: audit:exec www *>netstat'
+title: 'class: audit:exec www bash>*'
 logsource: {category: process_creation, product: linux}
 detection:
-  selection: {User: www-data, Image|endswith: /netstat}
+  selection: {User: www-data, ParentImage|endswith: /bash}
   condition: selection
 level: high
 tags: [attack.execution]
@@ -318,10 +322,10 @@ level: high
 tags: [attack.execution]
 \end{lstlisting}
 \vspace{-2mm}
-\caption{A learned execution-stage policy (AIT-LDS V1.1 with auditing, hand-crafted classes), as exported to Sigma: the
-web-server user running a network-inspection tool, or a root shell spawned from a shell (the result of the Exim
-privilege-escalation exploit~\cite{cve201910149}). With neural classes the first rule becomes a wildcard over the
-learned ``web-user shell command'' class.}
+\caption{The learned execution-stage policy (AIT-LDS V1.1 with auditing, expert classes, learned on all four
+testbeds), as exported to Sigma: any process the web-server user starts from \texttt{bash}, or a root shell spawned from
+a shell (the result of the Exim privilege-escalation exploit~\cite{cve201910149}). With neural classes the first rule
+becomes the learned ``web-shell command'' class, compiled into 39 explicit selections.}
 \label{fig:sigma}
 \vspace{-3mm}
 \end{figure}
@@ -374,35 +378,38 @@ minutes), $H\in\{60,360\}$, in the spirit of kill-chain state machines~\cite{wil
 
 \subsection{Rules versus a neural detector}
 Table~\ref{tab:main} and Fig.~\ref{fig:pareto} compare \sys{} with the MIL detector at its three operating points, pooled
-over the twelve testbeds. At a matched alarm rate (MIL calibrated to 0\%), the rules detect 0.768 of the attack-stage
-windows against 0.421 (+0.346, 95\% CI [+0.296, +0.408]), better on every one of the twelve testbeds ($p=0.0005$).
-Loosening the MIL threshold buys recall at a steep price: at 0.5\% the MIL detector matches the rules' recall
-(0.716, difference not significant) but raises 4.5 benign alert episodes per day against 0.01 ($p=0.0005$, 12/12); at
-2\% it reaches 0.764 recall at 12.5 episodes per day. Causal kill-chain filtering removes about 80\% of the MIL
-detector's benign episodes at no recall cost, but 0.9 episodes per day remain ($p=0.002$, 10/12 testbeds worse than
-the rules). The rules are not dominated by any MIL operating point.
+over the twelve testbeds, for the two class vocabularies of \S\ref{sec:method} (expert-written; neural, all
+granularities $K\in\{16,32,64,128\}$ offered at once). Both use the configuration fixed before evaluation (rule sets,
+size-based generality preference). At a matched alarm rate (MIL calibrated to 0\%), the rules detect 0.782 of the
+attack-stage windows against 0.421 (+0.361, 95\% CI [+0.307, +0.425]), better on every one of the twelve testbeds
+($p=0.0005$); with neural classes the margin is +0.339 [+0.289, +0.401], again 12/12. Loosening the MIL threshold buys
+recall at a steep price: at 0.5\% the MIL detector comes close to the rules' recall (0.716, difference not
+significant) but raises 4.5 benign alert episodes per day against 0.03 ($p=0.0005$, 12/12); at 2\% it reaches 0.764
+recall at 12.5 episodes per day. Causal kill-chain filtering removes about 80\% of the MIL detector's benign episodes
+at no recall cost, but 0.9 episodes per day remain ($p=0.002$, 10/12 testbeds worse than the rules). The rules are not
+dominated by any MIL operating point.
 
 \begin{table}[t]
 \centering
 \caption{Pooled comparison over 12 testbeds (AIT-LDS V2, 8; V1.1 with auditing, 4). Unit: testbed. CI: 95\%
 bootstrap over testbeds; $p$: Wilcoxon signed-rank; W/L: testbeds where \sys{} is better/worse.}
 \label{tab:main}
-\setlength{\tabcolsep}{2pt}
+\setlength{\tabcolsep}{1.6pt}
 \footnotesize
 \begin{tabular}{lcccc}
 \toprule
 Detector & Recall & $\Delta$ recall [95\% CI] & W/L & Ep./day \\
 \midrule
-\sys{} (neural cl.) & \textbf{0.768} & -- & -- & \textbf{0.01} \\
-Symbolic (hand cl.) & 0.755 & -- & -- & 0.03 \\
+\sys{} (expert cl.) & \textbf{0.782} & -- & -- & \textbf{0.03} \\
+\sys{} (neural cl.) & 0.760 & -- & -- & 0.26 \\
 \midrule
-MIL 0\% & 0.421 & +0.346 [+0.30, +0.41]$^{***}$ & 12/0 & 0.05 \\
-MIL 0.5\% & 0.716 & +0.051 [$-$0.02, +0.13] & 7/4 & 4.47$^{***}$ \\
-MIL 0.5\%+causal & 0.716 & +0.051 [$-$0.02, +0.13] & 7/4 & 0.89$^{**}$ \\
-MIL 2\% & 0.764 & +0.003 [$-$0.07, +0.09] & 4/7 & 12.5$^{***}$ \\
+MIL 0\% & 0.421 & +0.361 [+0.31, +0.43]$^{***}$ & 12/0 & 0.05 \\
+MIL 0.5\% & 0.716 & +0.066 [$-$0.01, +0.15] & 7/4 & 4.47$^{***}$ \\
+MIL 0.5\%+causal & 0.716 & +0.066 [$-$0.01, +0.15] & 7/4 & 0.89$^{**}$ \\
+MIL 2\% & 0.764 & +0.018 [$-$0.07, +0.11] & 4/7 & 12.5$^{***}$ \\
 \bottomrule
-\multicolumn{5}{l}{\scriptsize $^{***}p\le0.001$, $^{**}p\le0.01$ (Wilcoxon over testbeds, MIL vs.\ \sys{}).}
-\end{tabular}
+\end{tabular}\\[1pt]
+{\scriptsize $\Delta$, W/L and $p$ ($^{***}p\le0.001$, $^{**}p\le0.01$, Wilcoxon over testbeds) vs.\ \sys{} with expert classes.}
 \vspace{-2mm}
 \end{table}
 
@@ -411,7 +418,8 @@ MIL 2\% & 0.764 & +0.003 [$-$0.07, +0.09] & 4/7 & 12.5$^{***}$ \\
 \includegraphics[width=\columnwidth]{figs/pareto.pdf}
 \vspace{-6mm}
 \caption{Recall versus benign alert episodes per day (log scale), pooled over 12 testbeds. Grey: the MIL detector at
-three calibrations, with and without causal kill-chain filtering. The learned rules lie above the MIL frontier.}
+three calibrations, with and without causal kill-chain filtering. Rules with expert and with neural classes both lie
+above the MIL frontier.}
 \label{fig:pareto}
 \vspace{-3mm}
 \end{figure}
@@ -432,7 +440,8 @@ variants keep stage precision near 0.9 and FP/day near 0, whereas the MIL detect
 \begin{table}[t]
 \centering
 \caption{Ablation on AIT-LDS V2 (LOTO, 8 testbeds, UA evasion). Upper block: language and selection (one run,
-reference: \rone+\rtwo{} search); lower block: the full language of \S\ref{sec:method}.}
+reference: \rone+\rtwo{} search); lower block: the full language of \S\ref{sec:method} (expert classes; the size- and
+$F_1$-based generality preferences coincide on V2).}
 \label{tab:ablation}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccc}
@@ -456,42 +465,49 @@ Neural proposer + search & 0.538 & 0.01 & 0.008 \\
 \vspace{-3mm}
 \end{table}
 
-\subsection{Neural perception: better classes, robust to unseen tools}
+\subsection{Neural perception: expert-free classes and robustness}
 \label{sec:robust}
-Table~\ref{tab:neural} replaces the expert-written classes by learned semantic classes. On V2 the result is
-identical (0.738): the policies there rely on atoms and ordered pairs. On V1.1 with auditing, neural classes raise
-recall from 0.793 to 0.831 and halve the benign alert rate (0.016$\rightarrow$0.008 FP/day). The gain comes from the
-execution stage (0.57$\rightarrow$0.76, better on all four testbeds), where a single rule,
-\emph{``at least one atom of semantic class 26''}, replaces a combination of tool-specific rules: class 26 is the
-cluster of web-shell reconnaissance commands described in \S\ref{sec:method}. The result is insensitive to $K$
-(32: 0.831; 64: 0.827).
+Table~\ref{tab:neural} compares the class vocabularies. With the a-priori configuration, the expert classes reach
+0.738 (V2) and 0.874 (V1.1 with auditing); neural classes with all granularities offered at once reach 0.728 and 0.829,
+i.e.\ 97\% of the expert result over the twelve testbeds (0.760 vs.\ 0.782), without any expert input. Offering both
+vocabularies together gives no further gain (0.728 and 0.879). The neural layer thus replaces, but does not surpass,
+the expert: it \emph{rediscovers} the most useful expert class. On V1.1 the execution policy learned from expert
+classes is \emph{``any command \texttt{www-data} runs from \texttt{bash}''} (the wildcard class
+\texttt{audit:exec www bash>*}), and the policy learned from neural classes is \emph{``any atom of semantic class 26''},
+the cluster of web-shell reconnaissance commands described in \S\ref{sec:method}; both cover 0.73--0.76 of the execution
+windows.
 
-The second experiment shows why this matters. Under tool substitution, every command that \texttt{www-data} runs
-from a shell is replaced at test time by a functional equivalent never seen in training. Rules over hand-crafted
-classes lose more than half of their execution recall (0.57$\rightarrow$0.26; on one testbed to zero), because the
-learned rule names \texttt{netstat}. Rules over neural classes are unaffected (0.76$\rightarrow$0.76): the substituted
-commands are embedded near the originals and fall into the same class (Fig.~\ref{fig:tools}).
+Tool substitution separates general from specific rules. Every command \texttt{www-data} runs from a shell is replaced
+at test time by a functional equivalent never seen in training. Policies over general classes are unaffected whether
+the class is expert-written (0.73$\rightarrow$0.73) or neural (0.75$\rightarrow$0.73; $K$=32: 0.76$\rightarrow$0.76),
+because the substitutes fall into the same wildcard or are embedded into the same cluster. A policy that names a tool
+loses more than half of its recall: with the generality preference based on training $F_1$ instead of class size,
+the expert-class search selects \emph{``\texttt{www-data} runs \texttt{netstat}''}, which drops from 0.57 to 0.26 (to 0
+on one testbed). The MIL detector, whose weights are tied to the atoms seen in training, drops from 0.19 to 0.06 at its
+zero-alarm point (Fig.~\ref{fig:tools}). Robustness therefore comes from generality, and the neural layer is a way to
+obtain general classes for sources an expert has not modeled; with an expert-written wildcard on the right field the
+symbolic layer is equally robust.
 
 \begin{table}[t]
 \centering
-\caption{Hand-crafted versus neural classes (LOTO, set\_general policies). Exec.: execution-stage recall.}
+\caption{Class vocabularies (LOTO, a-priori configuration unless noted). Exec.: execution-stage recall on V1.1+audit;
+``tools'': under tool substitution.}
 \label{tab:neural}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{llccc}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{lccccc}
 \toprule
-Data & Classes & Recall & Exec. & FP/day \\
+Classes & V2 & V1.1+audit & Exec. & Exec.\ (tools) & FP/day$^\dagger$ \\
 \midrule
-V2 & hand & 0.738 & 1.00 & 0.00 \\
-V2 & neural ($K$=32) & 0.738 & 1.00 & 0.00 \\
+expert & \textbf{0.738} & 0.874 & 0.73 & 0.73 & 0.016 \\
+neural, all $K$ & 0.728 & 0.829 & 0.75 & 0.73 & 0.15 \\
+expert + neural & 0.728 & \textbf{0.879} & 0.75 & 0.73 & 0.15 \\
+neural, $K$=32 & 0.738 & 0.831 & 0.76 & 0.76 & 0.008 \\
 \midrule
-V1.1+audit & hand & 0.793 & 0.57 & 0.016 \\
-V1.1+audit & neural ($K$=32) & \textbf{0.831} & \textbf{0.76} & \textbf{0.008} \\
-V1.1+audit & neural ($K$=64) & 0.827 & 0.76 & 0.008 \\
-\midrule
-\multicolumn{5}{l}{\emph{Tool-substitution evasion}} \\
-V1.1+audit & hand & 0.732 & 0.26 & 0.016 \\
-V1.1+audit & neural ($K$=32) & \textbf{0.831} & \textbf{0.76} & 0.008 \\
+expert, $F_1$ preference & 0.738 & 0.793 & 0.57 & 0.26 & 0.016 \\
+MIL 0\% & 0.406 & 0.454 & 0.19 & 0.06 & 0.008 \\
 \bottomrule
+\multicolumn{6}{l}{\scriptsize $^\dagger$V1.1+audit, without evasion.}
 \end{tabular}
 \vspace{-2mm}
 \end{table}
@@ -500,7 +516,8 @@ V1.1+audit & neural ($K$=32) & \textbf{0.831} & \textbf{0.76} & 0.008 \\
 \centering
 \includegraphics[width=\columnwidth]{figs/tools.pdf}
 \vspace{-6mm}
-\caption{Execution-stage recall on V1.1 with auditing, with the original commands and under tool substitution.}
+\caption{Execution-stage recall on V1.1 with auditing, with the original commands and under tool substitution: a
+tool-specific rule, general rules over expert and neural classes, and the MIL detector at 0\%.}
 \label{fig:tools}
 \vspace{-3mm}
 \end{figure}
@@ -528,9 +545,29 @@ most of that activity in a distinguishable way.
 
 The source ablation confirms the observability view. On V1.1 the attacker's commands after initial access are
 invisible in the web and mail logs; adding the \texttt{execve} audit stream, with no change to the method, raises
-execution recall from 0.30 to 0.57 with hand classes (better on 4/4 testbeds) and to 0.76 with neural classes, while
+execution recall from 0.30 to 0.57 with expert classes (better on 4/4 testbeds) and to 0.76 with neural classes, while
 FP/day stays below 0.02. The MIL detector also gains from auditing (0.569$\rightarrow$0.637 at 0.5\%) but less, and its
 execution recall stays at 0.22. Suricata alerts add nothing: almost all are benign and the scans are not detected.
+
+\subsection{Sensitivity}
+\label{sec:sens}
+\paragraph*{Generality preference}
+Choosing the first rule among near-best candidates by class size rather than by training $F_1$ matters when
+classes of very different granularity compete. With expert classes on V1.1+audit it raises recall from 0.793 to 0.874
+(the broad \texttt{www bash>*} class replaces a \texttt{netstat}-specific rule); with all neural granularities offered,
+from 0.796 to 0.829 (the $F_1$ preference picks the finest clusters, which fit the training testbeds best). On V2 both
+preferences coincide.
+
+\paragraph*{Number of semantic classes}
+With a single granularity and the $F_1$ preference, V1.1+audit recall is 0.746 ($K$=16), 0.831 (32), 0.827 (64) and
+0.796 (128): too coarse a clustering merges the web-shell commands with benign administration, too fine a clustering
+splits them. Offering all granularities and preferring the largest class removes the need to choose $K$ (0.829).
+
+\paragraph*{Bag length}
+Weak labels at a finer granularity help, coarser ones hurt (neural classes, $K$=32): with 5-minute bags recall is 0.749
+(V2) and 0.889 (V1.1+audit), with our default of 10 minutes 0.738 and 0.831, with 20 minutes 0.681 and 0.781, and with
+30 minutes 0.696 and 0.631. Ten-minute labels are a realistic granularity for incident timelines; the degradation at
+30 minutes shows the limit of how vague the supervision may be.
 
 \subsection{Post-alert processing}
 Post-alert corroboration and causal filtering are popular ways to reduce alert fatigue. For the rules they only cost
@@ -590,9 +627,9 @@ configuration and the exported Sigma policies will be released.
 \sys{} learns multi-stage detection rules in the SOC's own language from weak, period-level labels. A neural layer
 perceives what log events mean; a symbolic layer decides how they must co-occur, on which host and within which
 time, under an explicit false-alarm budget. The result is a set of short Sigma rules that find more of an attack than
-a neural detector at the same alarm rate, raise 70--960$\times$ fewer benign alert episodes at the same recall,
-and---thanks to the neural layer---keep working when the attacker switches tools. Where they fail, the logs, not the
-learner, are the limit.
+a neural detector at the same alarm rate and raise 30--460$\times$ fewer benign alert episodes at the same recall.
+General rules keep working when the attacker switches tools, and the neural layer supplies such general classes
+without an expert. Where the rules fail, the logs, not the learner, are the limit.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

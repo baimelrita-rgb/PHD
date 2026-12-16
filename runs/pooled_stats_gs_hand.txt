@@ -1,0 +1,12 @@
+mil0|none            win_recall       rules  0.782 mil  0.421 diff +0.361 CI[+0.307,+0.425] testbeds n=12 W/T/L 12/0/0 p=0.0005 | pairs n=67 p=3.588e-07
+mil0|none            episodes_per_day rules  0.027 mil  0.047 diff -0.020 CI[-0.083,+0.040] testbeds n=12 W/T/L 2/7/3 p=0.3125 | pairs n=67 p=0.001113
+mil0|none            fp_per_day       rules  0.005 mil  0.008 diff -0.003 CI[-0.014,+0.008] testbeds n=12 W/T/L 2/7/3 p=0.3125 | pairs n=67 p=0.2228
+mil0.005|none        win_recall       rules  0.782 mil  0.716 diff +0.066 CI[-0.012,+0.150] testbeds n=12 W/T/L 7/1/4 p=0.2148 | pairs n=67 p=0.2044
+mil0.005|none        episodes_per_day rules  0.027 mil  4.472 diff -4.445 CI[-6.722,-2.553] testbeds n=12 W/T/L 0/0/12 p=0.0005 | pairs n=67 p=1.072e-12
+mil0.005|none        fp_per_day       rules  0.005 mil  1.042 diff -1.036 CI[-1.638,-0.549] testbeds n=12 W/T/L 0/0/12 p=0.0005 | pairs n=67 p=1.616e-09
+mil0.005|causal60    win_recall       rules  0.782 mil  0.716 diff +0.066 CI[-0.012,+0.150] testbeds n=12 W/T/L 7/1/4 p=0.2148 | pairs n=67 p=0.2044
+mil0.005|causal60    episodes_per_day rules  0.027 mil  0.893 diff -0.866 CI[-1.826,-0.287] testbeds n=12 W/T/L 0/2/10 p=0.0020 | pairs n=67 p=4.522e-11
+mil0.005|causal60    fp_per_day       rules  0.005 mil  0.258 diff -0.253 CI[-0.557,-0.074] testbeds n=12 W/T/L 0/2/10 p=0.0020 | pairs n=67 p=1.795e-05
+mil0.02|none         win_recall       rules  0.782 mil  0.764 diff +0.018 CI[-0.068,+0.114] testbeds n=12 W/T/L 4/1/7 p=0.9658 | pairs n=67 p=0.9452
+mil0.02|none         episodes_per_day rules  0.027 mil 12.507 diff -12.480 CI[-17.163,-8.593] testbeds n=12 W/T/L 0/0/12 p=0.0005 | pairs n=67 p=1.072e-12
+mil0.02|none         fp_per_day       rules  0.005 mil  6.081 diff -6.075 CI[-12.432,-2.462] testbeds n=12 W/T/L 0/0/12 p=0.0005 | pairs n=67 p=3.488e-12
