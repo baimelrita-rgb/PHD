@@ -50,17 +50,34 @@ def detection(atom: str) -> dict:
     return det_v2(atom)
 
 
+def neural_members(c: str):
+    """explicit member atoms of a neural class semK:j (compiled at export time: no model runs in production)."""
+    from .embed import sem_labels
+    K, j = c[3:].split(":")
+    lab = sem_labels(list(S.NAMES), int(K), S.ATOMS)
+    return [S.NAMES[i] for i in range(len(lab)) if lab[i] == int(j)]
+
+
 def class_rule(c: str):
     """wildcard selection for an atom class and the field whose distinct values are counted."""
     src, body = c.split(":", 1)
+    if src.startswith("sem"):
+        mem = neural_members(c)
+        srcs = [m.split(":", 1)[0] for m in mem]
+        main_src = max(set(srcs), key=srcs.count)  # one Sigma logsource per rule: the class's dominant source
+        mem = [m for m in mem if m.split(":", 1)[0] == main_src]
+        det = {f"selection_{i}": list(detection(m).values())[0] for i, m in enumerate(mem)}
+        det["condition"] = "1 of selection_*"
+        field = {"audit": "Image", "http_access": "cs-uri-stem"}.get(main_src, "message")
+        return det, field, main_src
     if src == "audit":
         _, user, pi = body.split(" ")
         par, img = pi.split(">", 1)
-        return {"selection": proc_sel(user, par, img), "condition": "selection"}, ("Image" if img == "*" else "CommandLine")
+        return {"selection": proc_sel(user, par, img), "condition": "selection"}, ("Image" if img == "*" else "CommandLine"), src
     if src == "http_access":
-        return detection(c), "cs-uri-stem"
+        return detection(c), "cs-uri-stem", src
     words = [w for w in re.split(r"[\s\[\]:'\"]+", body) if w and "<" not in w and w != "*"]
-    return {"keywords": words[:4], "condition": "keywords"}, "message"
+    return {"keywords": words[:4], "condition": "keywords"}, "message", src
 
 
 def base(title, key, src, det, tactic, name):
@@ -87,11 +104,11 @@ def policy_docs(rules, cls):
                                                   "group-by": ["host"], "timespan": f"{D}m"}}]
             else:
                 c, N = cls[r[1]], int(r[2])
-                det, field = class_rule(c)
+                det, field, csrc = class_rule(c)
                 if N == 1:  # any member of the class: a plain wildcard rule
-                    bb = base(f"class: {c}", c + nm, c.split(":")[0], det, tactic, nm); bb["level"] = "high"; docs.append(bb)
+                    bb = base(f"class: {c}", c + nm, csrc, det, tactic, nm); bb["level"] = "high"; docs.append(bb)
                     continue
-                bb = base(f"class: {c}", c + nm, c.split(":")[0], det, tactic, nm + "_c")
+                bb = base(f"class: {c}", c + nm, csrc, det, tactic, nm + "_c")
                 docs += [bb, {"title": f"nesyrule {tactic}: >= {N} distinct {field} in {c}"[:100], "id": str(uuid.uuid5(NS, f"{nm}:{c}:{N}")),
                               "name": nm, "status": "experimental", "tags": [ATTACK[tactic]], "level": "high",
                               "correlation": {"type": "value_count", "rules": [bb["name"]], "group-by": ["host"],
@@ -108,6 +125,9 @@ def main():
     Ms = S.column_map(S.strip_ua_name)
     cls, Mc = class_map(S.NAMES)
     train = [(S.remap(A, Ms), tac) for A, tac in (S.load_tb(tb) for tb in TESTBEDS)]
+    import numpy as _np
+    from . import post as P
+    P.CLASS_SIZE = _np.asarray(Mc.sum(0)).ravel()  # size-based generality preference (NESY_GEN=size)
     trainC = [distinct_counts(A, Mc) for A, _ in train]
     rules = {}
     for t in S.ATT:

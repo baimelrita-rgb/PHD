@@ -1,0 +1,9 @@
+classes 173
+fox 182s {'reconnaissance': ['r3'], 'discovery': ['r1', 'r1'], 'initial_access': ['r3', 'r2'], 'execution': ['r2'], 'credential_access': ['r2', 'r3'], 'privilege_escalation': ['r1']}
+harrison 133s {'reconnaissance': ['r3'], 'discovery': ['r3'], 'initial_access': ['r3', 'r3'], 'execution': ['r2'], 'credential_access': ['r2', 'r3'], 'privilege_escalation': ['r1']}
+russellmitchell 86s {'reconnaissance': ['r3'], 'discovery': ['r1', 'r1'], 'initial_access': ['r2', 'r2'], 'execution': ['r2'], 'credential_access': ['r2', 'r3'], 'privilege_escalation': ['r1']}
+santos 64s {'reconnaissance': ['r3'], 'discovery': ['r1', 'r1'], 'initial_access': ['r2', 'r2'], 'execution': ['r2'], 'credential_access': ['r2'], 'privilege_escalation': ['r1']}
+shaw 47s {'reconnaissance': ['r3'], 'discovery': ['r1'], 'initial_access': ['r2', 'r2'], 'execution': ['r2'], 'credential_access': ['r2', 'r3'], 'privilege_escalation': ['r1']}
+wardbeck 50s {'reconnaissance': ['r3'], 'discovery': ['r1', 'r1'], 'initial_access': ['r2', 'r2'], 'execution': ['r2'], 'credential_access': ['r2'], 'privilege_escalation': ['r1']}
+wheeler 46s {'reconnaissance': ['r3'], 'discovery': ['r3'], 'initial_access': ['r2', 'r2'], 'execution': ['r2'], 'credential_access': ['r2', 'r3'], 'privilege_escalation': ['r1']}
+wilson 45s {'reconnaissance': ['r3'], 'discovery': ['r3'], 'initial_access': ['r2'], 'execution': ['r2'], 'credential_access': ['r2', 'r3'], 'privilege_escalation': ['r1']}

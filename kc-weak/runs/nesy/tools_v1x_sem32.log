@@ -1,0 +1,5 @@
+classes 32
+cup 22s {'reconnaissance': ['r3'], 'discovery': ['r1'], 'initial_access': ['r1'], 'execution': ['r3', 'r1'], 'credential_access': ['r2']}
+insect 21s {'reconnaissance': ['r3'], 'discovery': ['r1'], 'initial_access': ['r1'], 'execution': ['r3', 'r1'], 'credential_access': ['r2']}
+onion 22s {'reconnaissance': ['r3'], 'discovery': ['r1'], 'initial_access': ['r1'], 'execution': ['r3', 'r1'], 'credential_access': ['r2']}
+spiral 23s {'reconnaissance': ['r3'], 'discovery': ['r1'], 'initial_access': ['r1'], 'execution': ['r3'], 'credential_access': ['r2']}

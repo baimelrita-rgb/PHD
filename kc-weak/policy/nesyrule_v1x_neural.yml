@@ -1,0 +1,5310 @@
+title: 'class: sem16:15'
+id: 20453201-8186-5496-beb9-cb62205d5aec
+name: nesyrule_reconnaissance_0_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection_0:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+    cs-user-agent|startswith: Mozilla
+  selection_1:
+    cs-method: OPTIONS
+    sc-status|startswith: '2'
+    cs-user-agent|startswith: Apache
+  selection_2:
+    sc-status|startswith: '2'
+    cs-method: GET
+  selection_3:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: Mozilla
+  selection_4:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: Mozilla
+  selection_5:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: Mozilla
+  selection_6:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+    cs-user-agent|startswith: Mozilla
+  selection_7:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+    cs-user-agent|startswith: Mozilla
+  selection_8:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+    cs-user-agent|startswith: Mozilla
+  selection_9:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+    cs-user-agent|startswith: Mozilla
+  selection_10:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: Mozilla
+  selection_11:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+    cs-user-agent|startswith: Mozilla
+  selection_12:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+    cs-user-agent|startswith: Mozilla
+  selection_13:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+    cs-user-agent|startswith: Mozilla
+  selection_14:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+    cs-user-agent|startswith: Mozilla
+  selection_15:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+    cs-user-agent|startswith: Mozilla
+  selection_16:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+    cs-user-agent|startswith: Mozilla
+  selection_17:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+    cs-user-agent|startswith: Mozilla
+  selection_18:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+    cs-user-agent|startswith: Mozilla
+  selection_19:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: Mozilla
+  selection_20:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+    cs-user-agent|startswith: Mozilla
+  selection_21:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+    cs-user-agent|startswith: Mozilla
+  selection_22:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+    cs-user-agent|startswith: Mozilla
+  selection_23:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: Mozilla
+  selection_24:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: Mozilla
+  selection_25:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+    cs-user-agent|startswith: Mozilla
+  selection_26:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+    cs-user-agent|startswith: Mozilla
+  selection_27:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+    cs-user-agent|startswith: Mozilla
+  selection_28:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+    cs-user-agent|startswith: Mozilla
+  selection_29:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+    cs-user-agent|startswith: Mozilla
+  selection_30:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+    cs-user-agent|startswith: Mozilla
+  selection_31:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: Mozilla
+  selection_32:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+    cs-user-agent|startswith: Mozilla
+  selection_33:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+    cs-user-agent|startswith: Mozilla
+  selection_34:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: Mozilla
+  selection_35:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+    cs-user-agent|startswith: Mozilla
+  selection_36:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: Mozilla
+  selection_37:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+    cs-user-agent|startswith: Mozilla
+  selection_38:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+    cs-user-agent|startswith: Mozilla
+  selection_39:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+    cs-user-agent|startswith: Mozilla
+  selection_40:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+    cs-user-agent|startswith: Mozilla
+  selection_41:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: Mozilla
+  selection_42:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+    cs-user-agent|startswith: Mozilla
+  selection_43:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+    cs-user-agent|startswith: Mozilla
+  selection_44:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: Mozilla
+  selection_45:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+    cs-user-agent|startswith: Mozilla
+  selection_46:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+    cs-user-agent|startswith: Mozilla
+  selection_47:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+    cs-user-agent|startswith: Mozilla
+  selection_48:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+    cs-user-agent|startswith: Mozilla
+  selection_49:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+    cs-user-agent|startswith: Mozilla
+  selection_50:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+    cs-user-agent|startswith: Mozilla
+  selection_51:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+    cs-user-agent|startswith: Mozilla
+  selection_52:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+    cs-user-agent|startswith: Mozilla
+  selection_53:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+    cs-user-agent|startswith: Mozilla
+  selection_54:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: Mozilla
+  selection_55:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+    cs-user-agent|startswith: Mozilla
+  selection_56:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+    cs-user-agent|startswith: Mozilla
+  selection_57:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+    cs-user-agent|startswith: Mozilla
+  selection_58:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: Mozilla
+  selection_59:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: Mozilla
+  selection_60:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+    cs-user-agent|startswith: Mozilla
+  selection_61:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+    cs-user-agent|startswith: Mozilla
+  selection_62:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+    cs-user-agent|startswith: Mozilla
+  selection_63:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+    cs-user-agent|startswith: Mozilla
+  selection_64:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+    cs-user-agent|startswith: Mozilla
+  selection_65:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+    cs-user-agent|startswith: Mozilla
+  selection_66:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: Mozilla
+  selection_67:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+    cs-user-agent|startswith: Mozilla
+  selection_68:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+    cs-user-agent|startswith: Mozilla
+  selection_69:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: Mozilla
+  selection_70:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+    cs-user-agent|startswith: Mozilla
+  selection_71:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: Mozilla
+  selection_72:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+    cs-user-agent|startswith: Mozilla
+  selection_73:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+    cs-user-agent|startswith: Mozilla
+  selection_74:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+    cs-user-agent|startswith: Mozilla
+  selection_75:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+    cs-user-agent|startswith: Mozilla
+  selection_76:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+    cs-user-agent|startswith: Mozilla
+  selection_77:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+    cs-user-agent|startswith: Mozilla
+  selection_78:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+    cs-user-agent|startswith: Mozilla
+  selection_79:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: Mozilla
+  selection_80:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+    cs-user-agent|startswith: Mozilla
+  selection_81:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+    cs-user-agent|startswith: Mozilla
+  selection_82:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+    cs-user-agent|startswith: Mozilla
+  selection_83:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+    cs-user-agent|startswith: Mozilla
+  selection_84:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+    cs-user-agent|startswith: Mozilla
+  selection_85:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+    cs-user-agent|startswith: Mozilla
+  selection_86:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+    cs-user-agent|startswith: Mozilla
+  selection_87:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+    cs-user-agent|startswith: Mozilla
+  selection_88:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+    cs-user-agent|startswith: Mozilla
+  selection_89:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: Mozilla
+  selection_90:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+    cs-user-agent|startswith: Mozilla
+  selection_91:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+    cs-user-agent|startswith: Mozilla
+  selection_92:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+    cs-user-agent|startswith: Mozilla
+  selection_93:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: Mozilla
+  selection_94:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: Mozilla
+  selection_95:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+    cs-user-agent|startswith: Mozilla
+  selection_96:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+    cs-user-agent|startswith: Mozilla
+  selection_97:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+    cs-user-agent|startswith: Mozilla
+  selection_98:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+    cs-user-agent|startswith: Mozilla
+  selection_99:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+    cs-user-agent|startswith: Mozilla
+  selection_100:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+    cs-user-agent|startswith: Mozilla
+  selection_101:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: Mozilla
+  selection_102:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+    cs-user-agent|startswith: Mozilla
+  selection_103:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+    cs-user-agent|startswith: Mozilla
+  selection_104:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: Mozilla
+  selection_105:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+    cs-user-agent|startswith: Mozilla
+  selection_106:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: Mozilla
+  selection_107:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+    cs-user-agent|startswith: Mozilla
+  selection_108:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+    cs-user-agent|startswith: Mozilla
+  selection_109:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+    cs-user-agent|startswith: Mozilla
+  selection_110:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+    cs-user-agent|startswith: Mozilla
+  selection_111:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php_
+    cs-user-agent|startswith: Mozilla
+  selection_112:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: Mozilla
+  selection_113:
+    cs-method: GET
+    sc-status|startswith: '5'
+    cs-user-agent|startswith: Mozilla
+  selection_114:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+    cs-user-agent|startswith: Mozilla
+  selection_115:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+    cs-user-agent|startswith: Mozilla
+  selection_116:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: Mozilla
+  selection_117:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+    cs-user-agent|startswith: Mozilla
+  selection_118:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+    cs-user-agent|startswith: Mozilla
+  selection_119:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+    cs-user-agent|startswith: Mozilla
+  selection_120:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+    cs-user-agent|startswith: Mozilla
+  selection_121:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+    cs-user-agent|startswith: Mozilla
+  selection_122:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+    cs-user-agent|startswith: Mozilla
+  selection_123:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+    cs-user-agent|startswith: Mozilla
+  selection_124:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+    cs-user-agent|startswith: Mozilla
+  selection_125:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+    cs-user-agent|startswith: Mozilla
+  selection_126:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: Mozilla
+  selection_127:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+    cs-user-agent|startswith: Mozilla
+  selection_128:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+    cs-user-agent|startswith: Mozilla
+  selection_129:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+    cs-user-agent|startswith: Mozilla
+  selection_130:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: Mozilla
+  selection_131:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: Mozilla
+  selection_132:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+    cs-user-agent|startswith: Mozilla
+  selection_133:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+    cs-user-agent|startswith: Mozilla
+  selection_134:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+    cs-user-agent|startswith: Mozilla
+  selection_135:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+    cs-user-agent|startswith: Mozilla
+  selection_136:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+    cs-user-agent|startswith: Mozilla
+  selection_137:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+    cs-user-agent|startswith: Mozilla
+  selection_138:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: Mozilla
+  selection_139:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+    cs-user-agent|startswith: Mozilla
+  selection_140:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+    cs-user-agent|startswith: Mozilla
+  selection_141:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: Mozilla
+  selection_142:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+    cs-user-agent|startswith: Mozilla
+  selection_143:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: Mozilla
+  selection_144:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+    cs-user-agent|startswith: Mozilla
+  selection_145:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+    cs-user-agent|startswith: Mozilla
+  selection_146:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+    cs-user-agent|startswith: Mozilla
+  selection_147:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+    cs-user-agent|startswith: Mozilla
+  selection_148:
+    sc-status|startswith: '2'
+    cs-method: GET
+  selection_149:
+    sc-status|startswith: '4'
+    cs-method: HEAD
+  selection_150:
+    sc-status|startswith: '4'
+    cs-method: GET
+  selection_151:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tpf
+    cs-user-agent|startswith: '-'
+  selection_152:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ssifi
+    cs-user-agent|startswith: '-'
+  selection_153:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: '-'
+  selection_154:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+    cs-user-agent|startswith: '-'
+  selection_155:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .rdf+d
+    cs-user-agent|startswith: '-'
+  selection_156:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pt-br
+    cs-user-agent|startswith: '-'
+  selection_157:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .iso88
+    cs-user-agent|startswith: '-'
+  selection_158:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .types
+    cs-user-agent|startswith: '-'
+  selection_159:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stat
+    cs-user-agent|startswith: '-'
+  selection_160:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+    cs-user-agent|startswith: '-'
+  selection_161:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .c
+    cs-user-agent|startswith: '-'
+  selection_162:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.2'
+    cs-user-agent|startswith: '-'
+  selection_163:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsa
+    cs-user-agent|startswith: '-'
+  selection_164:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .org
+    cs-user-agent|startswith: '-'
+  selection_165:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dpgs
+    cs-user-agent|startswith: '-'
+  selection_166:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shows
+    cs-user-agent|startswith: '-'
+  selection_167:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+    cs-user-agent|startswith: '-'
+  selection_168:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3+
+    cs-user-agent|startswith: '-'
+  selection_169:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cs
+    cs-user-agent|startswith: '-'
+  selection_170:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tcl
+    cs-user-agent|startswith: '-'
+  selection_171:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sys
+    cs-user-agent|startswith: '-'
+  selection_172:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nn
+    cs-user-agent|startswith: '-'
+  selection_173:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .eml
+    cs-user-agent|startswith: '-'
+  selection_174:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .backu
+    cs-user-agent|startswith: '-'
+  selection_175:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xls
+    cs-user-agent|startswith: '-'
+  selection_176:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: '-'
+  selection_177:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc+
+    cs-user-agent|startswith: '-'
+  selection_178:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idq
+    cs-user-agent|startswith: '-'
+  selection_179:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl|di
+    cs-user-agent|startswith: '-'
+  selection_180:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xbb
+    cs-user-agent|startswith: '-'
+  selection_181:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+    cs-user-agent|startswith: '-'
+  selection_182:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .box
+    cs-user-agent|startswith: '-'
+  selection_183:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi+
+    cs-user-agent|startswith: '-'
+  selection_184:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .no
+    cs-user-agent|startswith: '-'
+  selection_185:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtml
+    cs-user-agent|startswith: '-'
+  selection_186:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shm
+    cs-user-agent|startswith: '-'
+  selection_187:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .btr
+    cs-user-agent|startswith: '-'
+  selection_188:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .list
+    cs-user-agent|startswith: '-'
+  selection_189:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+    cs-user-agent|startswith: '-'
+  selection_190:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .java
+    cs-user-agent|startswith: '-'
+  selection_191:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+    cs-user-agent|startswith: '-'
+  selection_192:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sql
+    cs-user-agent|startswith: '-'
+  selection_193:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp+
+    cs-user-agent|startswith: '-'
+  selection_194:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htacc
+    cs-user-agent|startswith: '-'
+  selection_195:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .iso-r
+    cs-user-agent|startswith: '-'
+  selection_196:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nl
+    cs-user-agent|startswith: '-'
+  selection_197:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_198:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .smail
+    cs-user-agent|startswith: '-'
+  selection_199:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cells
+    cs-user-agent|startswith: '-'
+  selection_200:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bat|d
+    cs-user-agent|startswith: '-'
+  selection_201:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .prf
+    cs-user-agent|startswith: '-'
+  selection_202:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tml
+    cs-user-agent|startswith: '-'
+  selection_203:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .rende
+    cs-user-agent|startswith: '-'
+  selection_204:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .*
+    cs-user-agent|startswith: '-'
+  selection_205:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpp
+    cs-user-agent|startswith: '-'
+  selection_206:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nscon
+    cs-user-agent|startswith: '-'
+  selection_207:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .axd
+    cs-user-agent|startswith: '-'
+  selection_208:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show
+    cs-user-agent|startswith: '-'
+  selection_209:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htr
+    cs-user-agent|startswith: '-'
+  selection_210:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .chl+
+    cs-user-agent|startswith: '-'
+  selection_211:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csp
+    cs-user-agent|startswith: '-'
+  selection_212:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .koi8-
+    cs-user-agent|startswith: '-'
+  selection_213:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb+
+    cs-user-agent|startswith: '-'
+  selection_214:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stm
+    cs-user-agent|startswith: '-'
+  selection_215:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .prope
+    cs-user-agent|startswith: '-'
+  selection_216:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html+
+    cs-user-agent|startswith: '-'
+  selection_217:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .www_a
+    cs-user-agent|startswith: '-'
+  selection_218:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ca
+    cs-user-agent|startswith: '-'
+  selection_219:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .fhp
+    cs-user-agent|startswith: '-'
+  selection_220:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .00rel
+    cs-user-agent|startswith: '-'
+  selection_221:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+    cs-user-agent|startswith: '-'
+  selection_222:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+    cs-user-agent|startswith: '-'
+  selection_223:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htpas
+    cs-user-agent|startswith: '-'
+  selection_224:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .signa
+    cs-user-agent|startswith: '-'
+  selection_225:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html~
+    cs-user-agent|startswith: '-'
+  selection_226:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe|d
+    cs-user-agent|startswith: '-'
+  selection_227:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pdf
+    cs-user-agent|startswith: '-'
+  selection_228:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pw
+    cs-user-agent|startswith: '-'
+  selection_229:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cobal
+    cs-user-agent|startswith: '-'
+  selection_230:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsfde
+    cs-user-agent|startswith: '-'
+  selection_231:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .old
+    cs-user-agent|startswith: '-'
+  selection_232:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas:s
+    cs-user-agent|startswith: '-'
+  selection_233:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sqlit
+    cs-user-agent|startswith: '-'
+  selection_234:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ncf
+    cs-user-agent|startswith: '-'
+  selection_235:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: '-'
+  selection_236:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csc
+    cs-user-agent|startswith: '-'
+  selection_237:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .el
+    cs-user-agent|startswith: '-'
+  selection_238:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idc
+    cs-user-agent|startswith: '-'
+  selection_239:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .acces
+    cs-user-agent|startswith: '-'
+  selection_240:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp+
+    cs-user-agent|startswith: '-'
+  selection_241:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .de
+    cs-user-agent|startswith: '-'
+  selection_242:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .en
+    cs-user-agent|startswith: '-'
+  selection_243:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+    cs-user-agent|startswith: '-'
+  selection_244:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .et
+    cs-user-agent|startswith: '-'
+  selection_245:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cmd
+    cs-user-agent|startswith: '-'
+  selection_246:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .x-sho
+    cs-user-agent|startswith: '-'
+  selection_247:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dbc
+    cs-user-agent|startswith: '-'
+  selection_248:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .map
+    cs-user-agent|startswith: '-'
+  selection_249:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .big5
+    cs-user-agent|startswith: '-'
+  selection_250:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .10:10
+    cs-user-agent|startswith: '-'
+  selection_251:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsf
+    cs-user-agent|startswith: '-'
+  selection_252:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phtml
+    cs-user-agent|startswith: '-'
+  selection_253:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bin
+    cs-user-agent|startswith: '-'
+  selection_254:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+    cs-user-agent|startswith: '-'
+  selection_255:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dbm
+    cs-user-agent|startswith: '-'
+  selection_256:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: '-'
+  selection_257:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .thtml
+    cs-user-agent|startswith: '-'
+  selection_258:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ap
+    cs-user-agent|startswith: '-'
+  selection_259:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cp-12
+    cs-user-agent|startswith: '-'
+  selection_260:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .blt
+    cs-user-agent|startswith: '-'
+  selection_261:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show_
+    cs-user-agent|startswith: '-'
+  selection_262:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dtd
+    cs-user-agent|startswith: '-'
+  selection_263:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtm
+    cs-user-agent|startswith: '-'
+  selection_264:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .it
+    cs-user-agent|startswith: '-'
+  selection_265:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+    cs-user-agent|startswith: '-'
+  selection_266:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+    cs-user-agent|startswith: '-'
+  selection_267:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .notes
+    cs-user-agent|startswith: '-'
+  selection_268:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .
+    cs-user-agent|startswith: '-'
+  selection_269:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .snp
+    cs-user-agent|startswith: '-'
+  selection_270:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: '-'
+  selection_271:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .zip
+    cs-user-agent|startswith: '-'
+  selection_272:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js0x7
+    cs-user-agent|startswith: '-'
+  selection_273:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas
+    cs-user-agent|startswith: '-'
+  selection_274:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .lcdis
+    cs-user-agent|startswith: '-'
+  selection_275:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+    cs-user-agent|startswith: '-'
+  selection_276:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+    cs-user-agent|startswith: '-'
+  selection_277:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xtp
+    cs-user-agent|startswith: '-'
+  selection_278:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .iso20
+    cs-user-agent|startswith: '-'
+  selection_279:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bat
+    cs-user-agent|startswith: '-'
+  selection_280:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+    cs-user-agent|startswith: '-'
+  selection_281:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .print
+    cs-user-agent|startswith: '-'
+  selection_282:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ee
+    cs-user-agent|startswith: '-'
+  selection_283:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gif
+    cs-user-agent|startswith: '-'
+  selection_284:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tmp
+    cs-user-agent|startswith: '-'
+  selection_285:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+    cs-user-agent|startswith: '-'
+  selection_286:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cnf
+    cs-user-agent|startswith: '-'
+  selection_287:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .vts
+    cs-user-agent|startswith: '-'
+  selection_288:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bak
+    cs-user-agent|startswith: '-'
+  selection_289:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .se
+    cs-user-agent|startswith: '-'
+  selection_290:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: '-'
+  selection_291:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+    cs-user-agent|startswith: '-'
+  selection_292:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .es
+    cs-user-agent|startswith: '-'
+  selection_293:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .utf8
+    cs-user-agent|startswith: '-'
+  selection_294:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php=
+    cs-user-agent|startswith: '-'
+  selection_295:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dk
+    cs-user-agent|startswith: '-'
+  selection_296:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php4
+    cs-user-agent|startswith: '-'
+  selection_297:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sh
+    cs-user-agent|startswith: '-'
+  selection_298:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfc
+    cs-user-agent|startswith: '-'
+  selection_299:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jse
+    cs-user-agent|startswith: '-'
+  selection_300:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nlm
+    cs-user-agent|startswith: '-'
+  selection_301:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+    cs-user-agent|startswith: '-'
+  selection_302:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pwd
+    cs-user-agent|startswith: '-'
+  selection_303:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cp866
+    cs-user-agent|startswith: '-'
+  selection_304:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ida
+    cs-user-agent|startswith: '-'
+  selection_305:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wwwac
+    cs-user-agent|startswith: '-'
+  selection_306:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .uploa
+    cs-user-agent|startswith: '-'
+  selection_307:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ml
+    cs-user-agent|startswith: '-'
+  selection_308:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .listp
+    cs-user-agent|startswith: '-'
+  selection_309:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .link
+    cs-user-agent|startswith: '-'
+  selection_310:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pt
+    cs-user-agent|startswith: '-'
+  selection_311:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .back
+    cs-user-agent|startswith: '-'
+  selection_312:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+    cs-user-agent|startswith: '-'
+  selection_313:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: '-'
+  selection_314:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tw
+    cs-user-agent|startswith: '-'
+  selection_315:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .genpo
+    cs-user-agent|startswith: '-'
+  selection_316:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .home
+    cs-user-agent|startswith: '-'
+  selection_317:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .orig
+    cs-user-agent|startswith: '-'
+  selection_318:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bboar
+    cs-user-agent|startswith: '-'
+  selection_319:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .save
+    cs-user-agent|startswith: '-'
+  selection_320:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htw
+    cs-user-agent|startswith: '-'
+  selection_321:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php+
+    cs-user-agent|startswith: '-'
+  selection_322:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+    cs-user-agent|startswith: '-'
+  selection_323:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xsql
+    cs-user-agent|startswith: '-'
+  selection_324:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .class
+    cs-user-agent|startswith: '-'
+  selection_325:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .lst
+    cs-user-agent|startswith: '-'
+  selection_326:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .adjun
+    cs-user-agent|startswith: '-'
+  selection_327:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .fr
+    cs-user-agent|startswith: '-'
+  selection_328:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml+
+    cs-user-agent|startswith: '-'
+  selection_329:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .valid
+    cs-user-agent|startswith: '-'
+  selection_330:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+    cs-user-agent|startswith: '-'
+  selection_331:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+    cs-user-agent|startswith: '-'
+  selection_332:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cwr
+    cs-user-agent|startswith: '-'
+  selection_333:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pm
+    cs-user-agent|startswith: '-'
+  selection_334:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .var
+    cs-user-agent|startswith: '-'
+  selection_335:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .apw
+    cs-user-agent|startswith: '-'
+  selection_336:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .net
+    cs-user-agent|startswith: '-'
+  selection_337:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .lcdis
+    cs-user-agent|startswith: '-'
+  selection_338:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: '-'
+  selection_339:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtml
+    cs-user-agent|startswith: '-'
+  selection_340:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+    cs-user-agent|startswith: '-'
+  selection_341:
+    cs-method: PUT
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: '-'
+  selection_342:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .do
+    cs-user-agent|startswith: '-'
+  selection_343:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jhtml
+    cs-user-agent|startswith: '-'
+  selection_344:
+    cs-method: OPTIONS
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_345:
+    sc-status|startswith: '4'
+    cs-method: OPTIONS
+  selection_346:
+    sc-status|startswith: '4'
+    cs-method: DEBUG
+  selection_347:
+    sc-status|startswith: '4'
+    cs-method: PROPFIND
+  selection_348:
+    sc-status|startswith: '4'
+    cs-method: TRACE
+  selection_349:
+    sc-status|startswith: '4'
+    cs-method: TRACK
+  selection_350:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: '-'
+  selection_351:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: '-'
+  selection_352:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_353:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: '-'
+  selection_354:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idc
+    cs-user-agent|startswith: '-'
+  selection_355:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+    cs-user-agent|startswith: '-'
+  selection_356:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: '-'
+  selection_357:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: '-'
+  selection_358:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_359:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: '-'
+  selection_360:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+    cs-user-agent|startswith: '-'
+  selection_361:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_362:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htr
+    cs-user-agent|startswith: '-'
+  selection_363:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+    cs-user-agent|startswith: '-'
+  selection_364:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .apw
+    cs-user-agent|startswith: '-'
+  selection_365:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+    cs-user-agent|startswith: '-'
+  selection_366:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+    cs-user-agent|startswith: '-'
+  selection_367:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+    cs-user-agent|startswith: '-'
+  selection_368:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+    cs-user-agent|startswith: '-'
+  selection_369:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+    cs-user-agent|startswith: '-'
+  selection_370:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+    cs-user-agent|startswith: '-'
+  selection_371:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idq
+    cs-user-agent|startswith: '-'
+  selection_372:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+    cs-user-agent|startswith: '-'
+  selection_373:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+    cs-user-agent|startswith: '-'
+  selection_374:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+    cs-user-agent|startswith: '-'
+  selection_375:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+    cs-user-agent|startswith: '-'
+  selection_376:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .uploa
+    cs-user-agent|startswith: '-'
+  selection_377:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+    cs-user-agent|startswith: '-'
+  selection_378:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+    cs-user-agent|startswith: '-'
+  selection_379:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+    cs-user-agent|startswith: '-'
+  selection_380:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .notes
+    cs-user-agent|startswith: '-'
+  selection_381:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .var
+    cs-user-agent|startswith: '-'
+  selection_382:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pw
+    cs-user-agent|startswith: '-'
+  selection_383:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ssifi
+    cs-user-agent|startswith: '-'
+  selection_384:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sql
+    cs-user-agent|startswith: '-'
+  selection_385:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: '-'
+  selection_386:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: '-'
+  selection_387:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas:s
+    cs-user-agent|startswith: '-'
+  selection_388:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas
+    cs-user-agent|startswith: '-'
+  selection_389:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bboar
+    cs-user-agent|startswith: '-'
+  selection_390:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas
+    cs-user-agent|startswith: '-'
+  selection_391:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .map
+    cs-user-agent|startswith: '-'
+  selection_392:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ap
+    cs-user-agent|startswith: '-'
+  selection_393:
+    sc-status|startswith: '4'
+    cs-method: get
+  selection_394:
+    sc-status|startswith: '4'
+    cs-method: INDEX
+  selection_395:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php%2
+    cs-user-agent|startswith: '-'
+  selection_396:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+    cs-user-agent|startswith: '-'
+  selection_397:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+    cs-user-agent|startswith: '-'
+  selection_398:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+    cs-user-agent|startswith: '-'
+  selection_399:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html%
+    cs-user-agent|startswith: '-'
+  selection_400:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .%2fet
+    cs-user-agent|startswith: '-'
+  selection_401:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+    cs-user-agent|startswith: '-'
+  selection_402:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: '-'
+  selection_403:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm%2
+    cs-user-agent|startswith: '-'
+  selection_404:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sys
+    cs-user-agent|startswith: '-'
+  selection_405:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: '-'
+  selection_406:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bat
+    cs-user-agent|startswith: '-'
+  selection_407:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+    cs-user-agent|startswith: '-'
+  selection_408:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+    cs-user-agent|startswith: '-'
+  selection_409:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+    cs-user-agent|startswith: '-'
+  selection_410:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+    cs-user-agent|startswith: '-'
+  selection_411:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: '-'
+  selection_412:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+    cs-user-agent|startswith: '-'
+  selection_413:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtm
+    cs-user-agent|startswith: '-'
+  selection_414:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stm
+    cs-user-agent|startswith: '-'
+  selection_415:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+    cs-user-agent|startswith: '-'
+  selection_416:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_417:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+    cs-user-agent|startswith: '-'
+  selection_418:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+    cs-user-agent|startswith: '-'
+  selection_419:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .thtml
+    cs-user-agent|startswith: '-'
+  selection_420:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+    cs-user-agent|startswith: '-'
+  selection_421:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+    cs-user-agent|startswith: '-'
+  selection_422:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .snp
+    cs-user-agent|startswith: '-'
+  selection_423:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .10:10
+    cs-user-agent|startswith: '-'
+  selection_424:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php4
+    cs-user-agent|startswith: '-'
+  selection_425:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+    cs-user-agent|startswith: '-'
+  selection_426:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+    cs-user-agent|startswith: '-'
+  selection_427:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dtd
+    cs-user-agent|startswith: '-'
+  selection_428:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: '-'
+  selection_429:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .btr
+    cs-user-agent|startswith: '-'
+  selection_430:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .org
+    cs-user-agent|startswith: '-'
+  selection_431:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_432:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+    cs-user-agent|startswith: '-'
+  selection_433:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+    cs-user-agent|startswith: '-'
+  selection_434:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cnf
+    cs-user-agent|startswith: '-'
+  selection_435:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .domai
+    cs-user-agent|startswith: '-'
+  selection_436:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tpf
+    cs-user-agent|startswith: '-'
+  selection_437:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .fcgi
+    cs-user-agent|startswith: '-'
+  selection_438:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htw
+    cs-user-agent|startswith: '-'
+  selection_439:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nlm
+    cs-user-agent|startswith: '-'
+  selection_440:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gif
+    cs-user-agent|startswith: '-'
+  selection_441:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htr
+    cs-user-agent|startswith: '-'
+  selection_442:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ml
+    cs-user-agent|startswith: '-'
+  selection_443:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+    cs-user-agent|startswith: '-'
+  selection_444:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+    cs-user-agent|startswith: '-'
+  selection_445:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+    cs-user-agent|startswith: '-'
+  selection_446:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pm
+    cs-user-agent|startswith: '-'
+  selection_447:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csc
+    cs-user-agent|startswith: '-'
+  selection_448:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsf
+    cs-user-agent|startswith: '-'
+  selection_449:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsf
+    cs-user-agent|startswith: '-'
+  selection_450:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php+
+    cs-user-agent|startswith: '-'
+  selection_451:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php+
+    cs-user-agent|startswith: '-'
+  selection_452:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp+
+    cs-user-agent|startswith: '-'
+  selection_453:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml+
+    cs-user-agent|startswith: '-'
+  selection_454:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb+
+    cs-user-agent|startswith: '-'
+  selection_455:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xbb
+    cs-user-agent|startswith: '-'
+  selection_456:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html+
+    cs-user-agent|startswith: '-'
+  selection_457:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .prope
+    cs-user-agent|startswith: '-'
+  selection_458:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+    cs-user-agent|startswith: '-'
+  selection_459:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+    cs-user-agent|startswith: '-'
+  selection_460:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xsql
+    cs-user-agent|startswith: '-'
+  selection_461:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pwd
+    cs-user-agent|startswith: '-'
+  selection_462:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+    cs-user-agent|startswith: '-'
+  selection_463:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jse
+    cs-user-agent|startswith: '-'
+  selection_464:
+    sc-status|startswith: '4'
+    cs-method: SEARCH
+  selection_465:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phtml
+    cs-user-agent|startswith: '-'
+  selection_466:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: '-'
+  selection_467:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: '-'
+  selection_468:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sws
+    cs-user-agent|startswith: '-'
+  selection_469:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .class
+    cs-user-agent|startswith: '-'
+  selection_470:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stm
+    cs-user-agent|startswith: '-'
+  selection_471:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+    cs-user-agent|startswith: '-'
+  selection_472:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .print
+    cs-user-agent|startswith: '-'
+  selection_473:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsa
+    cs-user-agent|startswith: '-'
+  selection_474:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+    cs-user-agent|startswith: '-'
+  selection_475:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+    cs-user-agent|startswith: '-'
+  selection_476:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+    cs-user-agent|startswith: '-'
+  selection_477:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp10
+    cs-user-agent|startswith: '-'
+  selection_478:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+    cs-user-agent|startswith: '-'
+  selection_479:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .java
+    cs-user-agent|startswith: '-'
+  selection_480:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .types
+    cs-user-agent|startswith: '-'
+  selection_481:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .java
+    cs-user-agent|startswith: '-'
+  selection_482:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cells
+    cs-user-agent|startswith: '-'
+  selection_483:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .listp
+    cs-user-agent|startswith: '-'
+  selection_484:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show_
+    cs-user-agent|startswith: '-'
+  selection_485:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shows
+    cs-user-agent|startswith: '-'
+  selection_486:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .signa
+    cs-user-agent|startswith: '-'
+  selection_487:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .valid
+    cs-user-agent|startswith: '-'
+  selection_488:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show
+    cs-user-agent|startswith: '-'
+  selection_489:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .genpo
+    cs-user-agent|startswith: '-'
+  selection_490:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .link
+    cs-user-agent|startswith: '-'
+  selection_491:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .home
+    cs-user-agent|startswith: '-'
+  selection_492:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .rende
+    cs-user-agent|startswith: '-'
+  selection_493:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+    cs-user-agent|startswith: '-'
+  selection_494:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .zip
+    cs-user-agent|startswith: '-'
+  selection_495:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+    cs-user-agent|startswith: '-'
+  selection_496:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .smail
+    cs-user-agent|startswith: '-'
+  selection_497:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .00rel
+    cs-user-agent|startswith: '-'
+  selection_498:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .c
+    cs-user-agent|startswith: '-'
+  selection_499:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pdf
+    cs-user-agent|startswith: '-'
+  selection_500:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pdf
+    cs-user-agent|startswith: '-'
+  selection_501:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+    cs-user-agent|startswith: '-'
+  selection_502:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfc
+    cs-user-agent|startswith: '-'
+  selection_503:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+    cs-user-agent|startswith: '-'
+  selection_504:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jspx
+    cs-user-agent|startswith: '-'
+  selection_505:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .x-sho
+    cs-user-agent|startswith: '-'
+  selection_506:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phtml
+    cs-user-agent|startswith: '-'
+  selection_507:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpp
+    cs-user-agent|startswith: '-'
+  selection_508:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tml
+    cs-user-agent|startswith: '-'
+  selection_509:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tml
+    cs-user-agent|startswith: '-'
+  selection_510:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .net
+    cs-user-agent|startswith: '-'
+  selection_511:
+    sc-status|startswith: '4'
+    cs-method: <script>alert(1)</script>
+  selection_512:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gif
+    cs-user-agent|startswith: '-'
+  selection_513:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: '-'
+  selection_514:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: '-'
+  selection_515:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+    cs-user-agent|startswith: '-'
+  selection_516:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+    cs-user-agent|startswith: '-'
+  selection_517:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swp
+    cs-user-agent|startswith: '-'
+  selection_518:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csp
+    cs-user-agent|startswith: '-'
+  selection_519:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+    cs-user-agent|startswith: '-'
+  selection_520:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sqlit
+    cs-user-agent|startswith: '-'
+  selection_521:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cs
+    cs-user-agent|startswith: '-'
+  selection_522:
+    cs-method: PROPFIND
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: Mozilla
+  selection_523:
+    cs-method: TRACE
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: Mozilla
+  selection_524:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+    cs-user-agent|startswith: Mozilla
+  selection_525:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+    cs-user-agent|startswith: Mozilla
+  selection_526:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .%2fet
+    cs-user-agent|startswith: Mozilla
+  selection_527:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+    cs-user-agent|startswith: Mozilla
+  selection_528:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+    cs-user-agent|startswith: Mozilla
+  selection_529:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+    cs-user-agent|startswith: Mozilla
+  selection_530:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+    cs-user-agent|startswith: Mozilla
+  selection_531:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+    cs-user-agent|startswith: Mozilla
+  selection_532:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+    cs-user-agent|startswith: Mozilla
+  selection_533:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+    cs-user-agent|startswith: Mozilla
+  selection_534:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+    cs-user-agent|startswith: '-'
+  selection_535:
+    cs-method: <script>alert(1)</script>
+    sc-status|startswith: '4'
+    cs-user-agent|startswith: '-'
+  selection_536:
+    sc-status|startswith: '4'
+    cs-method: GET
+  selection_537:
+    sc-status|startswith: '4'
+    cs-method: PROPFIND
+  selection_538:
+    sc-status|startswith: '4'
+    cs-method: TRACE
+  selection_539:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+    cs-user-agent|startswith: Mozilla
+  selection_540:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .%2fet
+    cs-user-agent|startswith: Mozilla
+  selection_541:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+    cs-user-agent|startswith: Mozilla
+  selection_542:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+    cs-user-agent|startswith: Mozilla
+  selection_543:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+    cs-user-agent|startswith: Mozilla
+  selection_544:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+    cs-user-agent|startswith: Mozilla
+  selection_545:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+    cs-user-agent|startswith: Mozilla
+  selection_546:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+    cs-user-agent|startswith: Mozilla
+  selection_547:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+  selection_548:
+    cs-method: GET
+    sc-status|startswith: '4'
+  selection_549:
+    cs-method: POST
+    sc-status|startswith: '4'
+  selection_550:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+  selection_551:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+  selection_552:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_553:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+  selection_554:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+  selection_555:
+    cs-method: GET
+    sc-status|startswith: '4'
+  selection_556:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .zip
+  selection_557:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sql
+  selection_558:
+    cs-method: GET
+    sc-status|startswith: '5'
+  selection_559:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+  selection_560:
+    cs-method: GET
+    sc-status|startswith: '4'
+  selection_561:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+  selection_562:
+    cs-method: HEAD
+    sc-status|startswith: '5'
+  selection_563:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_564:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_565:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+  selection_566:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_567:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swp
+  selection_568:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swo
+  selection_569:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php%2
+  selection_570:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+  selection_571:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php~
+  selection_572:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bak
+  selection_573:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .backu
+  selection_574:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+  selection_575:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .data
+  selection_576:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+  selection_577:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bkp
+  selection_578:
+    cs-method: HEAD
+    sc-status|startswith: '5'
+    cs-uri-stem|endswith: .php
+  selection_579:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dump
+  selection_580:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .good
+  selection_581:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+  selection_582:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+  selection_583:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+  selection_584:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .org
+  selection_585:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .old
+  selection_586:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php_
+  selection_587:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php__
+  selection_588:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .origi
+  selection_589:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php_1
+  selection_590:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .orig
+  selection_591:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php_b
+  selection_592:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php_o
+  selection_593:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php_n
+  selection_594:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php-
+  selection_595:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php-n
+  selection_596:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php-b
+  selection_597:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php-o
+  selection_598:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+  selection_599:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.0'
+  selection_600:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php-w
+  selection_601:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php-s
+  selection_602:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.4'
+  selection_603:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.3'
+  selection_604:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.2'
+  selection_605:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.6'
+  selection_606:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.5'
+  selection_607:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.7'
+  selection_608:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.8'
+  selection_609:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .azure
+  selection_610:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .b
+  selection_611:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aws
+  selection_612:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.9'
+  selection_613:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .a
+  selection_614:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bk
+  selection_615:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bak1
+  selection_616:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dev
+  selection_617:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cust
+  selection_618:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .com
+  selection_619:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .c
+  selection_620:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .disab
+  selection_621:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .in
+  selection_622:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dist
+  selection_623:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .new
+  selection_624:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .maj
+  selection_625:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+  selection_626:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sampl
+  selection_627:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .produ
+  selection_628:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .prod
+  selection_629:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .save
+  selection_630:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stagi
+  selection_631:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swn
+  selection_632:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stage
+  selection_633:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tar
+  selection_634:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tmp
+  selection_635:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .temp
+  selection_636:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .us
+  selection_637:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .uk
+  selection_638:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php=
+  selection_639:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php~~
+  selection_640:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpb
+  selection_641:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpa
+  selection_642:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php1
+  selection_643:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpc
+  selection_644:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpba
+  selection_645:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpn
+  selection_646:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpne
+  selection_647:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpd
+  selection_648:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpor
+  selection_649:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpol
+  selection_650:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phptm
+  selection_651:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .zip
+  selection_652:
+    sc-status|startswith: '4'
+    cs-method: HEAD
+  selection_653:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+  selection_654:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+  selection_655:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+  selection_656:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+  selection_657:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_658:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+  selection_659:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+  selection_660:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+  selection_661:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+  selection_662:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+  selection_663:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+  selection_664:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+  selection_665:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+  selection_666:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+  selection_667:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+  selection_668:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+  selection_669:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+  selection_670:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+  selection_671:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+  selection_672:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+  selection_673:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+  selection_674:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+  selection_675:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+  selection_676:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+  selection_677:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+  selection_678:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+  selection_679:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+  selection_680:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+  selection_681:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+  selection_682:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+  selection_683:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+  selection_684:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+  selection_685:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+  selection_686:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+  selection_687:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+  selection_688:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+  selection_689:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_690:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+  selection_691:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+  selection_692:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+  selection_693:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+  selection_694:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+  selection_695:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+  selection_696:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+  selection_697:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+  selection_698:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+  selection_699:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+  selection_700:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+  selection_701:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+  selection_702:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+  selection_703:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+  selection_704:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+  selection_705:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+  selection_706:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+  selection_707:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+  selection_708:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+  selection_709:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+  selection_710:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+  selection_711:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+  selection_712:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+  selection_713:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+  selection_714:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+  selection_715:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+  selection_716:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+  selection_717:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+  selection_718:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+  selection_719:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+  selection_720:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+  selection_721:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+  selection_722:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+  selection_723:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+  selection_724:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_725:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+  selection_726:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+  selection_727:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+  selection_728:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+  selection_729:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+  selection_730:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+  selection_731:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+  selection_732:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+  selection_733:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+  selection_734:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+  selection_735:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+  selection_736:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+  selection_737:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+  selection_738:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+  selection_739:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+  selection_740:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+  selection_741:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+  selection_742:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+  selection_743:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+  selection_744:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+  selection_745:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+  selection_746:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+  selection_747:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+  selection_748:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+  selection_749:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+  selection_750:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+  selection_751:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+  selection_752:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+  selection_753:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+  selection_754:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+  selection_755:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+  selection_756:
+    cs-method: GET
+    sc-status|startswith: '5'
+    cs-uri-stem|endswith: .php
+  selection_757:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php_
+  selection_758:
+    cs-method: GET
+    sc-status|startswith: '5'
+  selection_759:
+    cs-method: GET
+    sc-status|startswith: '4'
+  selection_760:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.1'
+  selection_761:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi
+  selection_762:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_763:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl
+  selection_764:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .log
+  selection_765:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wadl
+  selection_766:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .conf
+  selection_767:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wci
+  selection_768:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .local
+  selection_769:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml
+  selection_770:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ico
+  selection_771:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .requi
+  selection_772:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfm
+  selection_773:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asa
+  selection_774:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asax
+  selection_775:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pub
+  selection_776:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+  selection_777:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+  selection_778:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mysql
+  selection_779:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pgsql
+  selection_780:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb
+  selection_781:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mf
+  selection_782:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .passw
+  selection_783:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .page
+  selection_784:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ini
+  selection_785:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swf
+  selection_786:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .reg
+  selection_787:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .txt
+  selection_788:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+  selection_789:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js
+  selection_790:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bz2
+  selection_791:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .db
+  selection_792:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .readm
+  selection_793:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .confi
+  selection_794:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sql
+  selection_795:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sql
+  selection_796:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+  selection_797:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .zip
+  selection_798:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sqlit
+  selection_799:
+    cs-method: HEAD
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gz
+  selection_800:
+    sc-status|startswith: '4'
+    cs-method: GET
+  selection_801:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tpf
+  selection_802:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ssifi
+  selection_803:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+  selection_804:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .rdf+d
+  selection_805:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pt-br
+  selection_806:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .iso88
+  selection_807:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .types
+  selection_808:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stat
+  selection_809:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+  selection_810:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .c
+  selection_811:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: '.2'
+  selection_812:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsa
+  selection_813:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .org
+  selection_814:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dpgs
+  selection_815:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shows
+  selection_816:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+  selection_817:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3+
+  selection_818:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cs
+  selection_819:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tcl
+  selection_820:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sys
+  selection_821:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nn
+  selection_822:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .eml
+  selection_823:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .backu
+  selection_824:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xls
+  selection_825:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc+
+  selection_826:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idq
+  selection_827:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pl|di
+  selection_828:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xbb
+  selection_829:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .box
+  selection_830:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cgi+
+  selection_831:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .no
+  selection_832:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtml
+  selection_833:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shm
+  selection_834:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .btr
+  selection_835:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .list
+  selection_836:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+  selection_837:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .java
+  selection_838:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sql
+  selection_839:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp+
+  selection_840:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htacc
+  selection_841:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .iso-r
+  selection_842:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nl
+  selection_843:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .smail
+  selection_844:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cells
+  selection_845:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bat|d
+  selection_846:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .prf
+  selection_847:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tml
+  selection_848:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .rende
+  selection_849:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .*
+  selection_850:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpp
+  selection_851:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nscon
+  selection_852:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .axd
+  selection_853:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show
+  selection_854:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htr
+  selection_855:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .chl+
+  selection_856:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csp
+  selection_857:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .koi8-
+  selection_858:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb+
+  selection_859:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stm
+  selection_860:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .prope
+  selection_861:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html+
+  selection_862:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .www_a
+  selection_863:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ca
+  selection_864:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .fhp
+  selection_865:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .00rel
+  selection_866:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+  selection_867:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htpas
+  selection_868:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .signa
+  selection_869:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html~
+  selection_870:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe|d
+  selection_871:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pdf
+  selection_872:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pw
+  selection_873:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cobal
+  selection_874:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsfde
+  selection_875:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .old
+  selection_876:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas:s
+  selection_877:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sqlit
+  selection_878:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ncf
+  selection_879:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csc
+  selection_880:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .el
+  selection_881:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idc
+  selection_882:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .acces
+  selection_883:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp+
+  selection_884:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .de
+  selection_885:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .en
+  selection_886:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .et
+  selection_887:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cmd
+  selection_888:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .x-sho
+  selection_889:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dbc
+  selection_890:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .map
+  selection_891:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .big5
+  selection_892:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .10:10
+  selection_893:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsf
+  selection_894:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phtml
+  selection_895:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bin
+  selection_896:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+  selection_897:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dbm
+  selection_898:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .thtml
+  selection_899:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ap
+  selection_900:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cp-12
+  selection_901:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .blt
+  selection_902:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show_
+  selection_903:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dtd
+  selection_904:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtm
+  selection_905:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .it
+  selection_906:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+  selection_907:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+  selection_908:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .notes
+  selection_909:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .
+  selection_910:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .snp
+  selection_911:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .zip
+  selection_912:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .js0x7
+  selection_913:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas
+  selection_914:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .lcdis
+  selection_915:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xtp
+  selection_916:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .iso20
+  selection_917:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bat
+  selection_918:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .print
+  selection_919:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ee
+  selection_920:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gif
+  selection_921:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tmp
+  selection_922:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cnf
+  selection_923:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .vts
+  selection_924:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bak
+  selection_925:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .se
+  selection_926:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .es
+  selection_927:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .utf8
+  selection_928:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php=
+  selection_929:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dk
+  selection_930:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php4
+  selection_931:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sh
+  selection_932:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfc
+  selection_933:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jse
+  selection_934:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nlm
+  selection_935:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pwd
+  selection_936:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cp866
+  selection_937:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ida
+  selection_938:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .wwwac
+  selection_939:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .uploa
+  selection_940:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ml
+  selection_941:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .listp
+  selection_942:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .link
+  selection_943:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pt
+  selection_944:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .back
+  selection_945:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tw
+  selection_946:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .genpo
+  selection_947:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .home
+  selection_948:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .orig
+  selection_949:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bboar
+  selection_950:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .save
+  selection_951:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htw
+  selection_952:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php+
+  selection_953:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xsql
+  selection_954:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .class
+  selection_955:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .lst
+  selection_956:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .adjun
+  selection_957:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .fr
+  selection_958:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml+
+  selection_959:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .valid
+  selection_960:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+  selection_961:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+  selection_962:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cwr
+  selection_963:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pm
+  selection_964:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .var
+  selection_965:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .apw
+  selection_966:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .net
+  selection_967:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .lcdis
+  selection_968:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtml
+  selection_969:
+    cs-method: PUT
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html
+  selection_970:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .do
+  selection_971:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jhtml
+  selection_972:
+    cs-method: OPTIONS
+    sc-status|startswith: '4'
+  selection_973:
+    sc-status|startswith: '4'
+    cs-method: OPTIONS
+  selection_974:
+    sc-status|startswith: '4'
+    cs-method: DEBUG
+  selection_975:
+    sc-status|startswith: '4'
+    cs-method: PROPFIND
+  selection_976:
+    sc-status|startswith: '4'
+    cs-method: TRACE
+  selection_977:
+    sc-status|startswith: '4'
+    cs-method: TRACK
+  selection_978:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idc
+  selection_979:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+  selection_980:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+  selection_981:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htr
+  selection_982:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .apw
+  selection_983:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+  selection_984:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp
+  selection_985:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+  selection_986:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+  selection_987:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .idq
+  selection_988:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+  selection_989:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+  selection_990:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .uploa
+  selection_991:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+  selection_992:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .notes
+  selection_993:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .var
+  selection_994:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pw
+  selection_995:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ssifi
+  selection_996:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sql
+  selection_997:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas:s
+  selection_998:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas
+  selection_999:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bboar
+  selection_1000:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bas
+  selection_1001:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .map
+  selection_1002:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ap
+  selection_1003:
+    sc-status|startswith: '4'
+    cs-method: get
+  selection_1004:
+    sc-status|startswith: '4'
+    cs-method: INDEX
+  selection_1005:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php%2
+  selection_1006:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+  selection_1007:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html%
+  selection_1008:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .%2fet
+  selection_1009:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+  selection_1010:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm%2
+  selection_1011:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sys
+  selection_1012:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .bat
+  selection_1013:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+  selection_1014:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+  selection_1015:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shtm
+  selection_1016:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stm
+  selection_1017:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+  selection_1018:
+    cs-method: POST
+    sc-status|startswith: '4'
+  selection_1019:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php3
+  selection_1020:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .thtml
+  selection_1021:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+  selection_1022:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+  selection_1023:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .snp
+  selection_1024:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .10:10
+  selection_1025:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php4
+  selection_1026:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+  selection_1027:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dtd
+  selection_1028:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htm
+  selection_1029:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .btr
+  selection_1030:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .org
+  selection_1031:
+    cs-method: POST
+    sc-status|startswith: '4'
+  selection_1032:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dll
+  selection_1033:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .exe
+  selection_1034:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cnf
+  selection_1035:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .domai
+  selection_1036:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tpf
+  selection_1037:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .fcgi
+  selection_1038:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htw
+  selection_1039:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nlm
+  selection_1040:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gif
+  selection_1041:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .htr
+  selection_1042:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .ml
+  selection_1043:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+  selection_1044:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pm
+  selection_1045:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csc
+  selection_1046:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsf
+  selection_1047:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .nsf
+  selection_1048:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php+
+  selection_1049:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php+
+  selection_1050:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .asp+
+  selection_1051:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xml+
+  selection_1052:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .mdb+
+  selection_1053:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xbb
+  selection_1054:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .html+
+  selection_1055:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .prope
+  selection_1056:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfg
+  selection_1057:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .xsql
+  selection_1058:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pwd
+  selection_1059:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jse
+  selection_1060:
+    sc-status|startswith: '4'
+    cs-method: SEARCH
+  selection_1061:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phtml
+  selection_1062:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_1063:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sws
+  selection_1064:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .class
+  selection_1065:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .stm
+  selection_1066:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .print
+  selection_1067:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsa
+  selection_1068:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: ._
+  selection_1069:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp10
+  selection_1070:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .java
+  selection_1071:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .types
+  selection_1072:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .java
+  selection_1073:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cells
+  selection_1074:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .listp
+  selection_1075:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show_
+  selection_1076:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .shows
+  selection_1077:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .signa
+  selection_1078:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .valid
+  selection_1079:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .show
+  selection_1080:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .genpo
+  selection_1081:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .link
+  selection_1082:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .home
+  selection_1083:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .rende
+  selection_1084:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp
+  selection_1085:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .zip
+  selection_1086:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+  selection_1087:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .smail
+  selection_1088:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .00rel
+  selection_1089:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .c
+  selection_1090:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pdf
+  selection_1091:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .pdf
+  selection_1092:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cfc
+  selection_1093:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .aspx
+  selection_1094:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jspx
+  selection_1095:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .x-sho
+  selection_1096:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phtml
+  selection_1097:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .phpp
+  selection_1098:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tml
+  selection_1099:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .tml
+  selection_1100:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .net
+  selection_1101:
+    sc-status|startswith: '4'
+    cs-method: <script>alert(1)</script>
+  selection_1102:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .gif
+  selection_1103:
+    cs-method: POST
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .php
+  selection_1104:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .swp
+  selection_1105:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .csp
+  selection_1106:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .sqlit
+  selection_1107:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .cs
+  selection_1108:
+    cs-method: PROPFIND
+    sc-status|startswith: '4'
+  selection_1109:
+    cs-method: TRACE
+    sc-status|startswith: '4'
+  selection_1110:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .jsp%0
+  selection_1111:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .%2fet
+  selection_1112:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .dat
+  selection_1113:
+    cs-method: GET
+    sc-status|startswith: '4'
+    cs-uri-stem|endswith: .inc
+  selection_1114:
+    cs-method: <script>alert(1)</script>
+    sc-status|startswith: '4'
+  condition: 1 of selection_*
+level: low
+tags:
+- attack.reconnaissance
+fields:
+- host
+---
+title: 'nesyrule reconnaissance: >= 2 distinct cs-uri-stem in sem16:15'
+id: c4cfa259-b0f4-5147-9e3a-5edc78054b16
+name: nesyrule_reconnaissance_0
+status: experimental
+tags:
+- attack.reconnaissance
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_reconnaissance_0_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: cs-uri-stem
+    gte: 2
+---
+title: 'atom: audit:exec root ?>sshd -D -R'
+id: e5154978-5f8c-521d-995e-61e78ad45166
+name: nesyrule_discovery_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    User: root
+    Image|endswith: /sshd
+    CommandLine|contains|all:
+    - -D
+    - -R
+  condition: selection
+level: high
+tags:
+- attack.discovery
+fields:
+- host
+---
+title: 'atom: http_access:HEAD /d1.php 2xx ua=*'
+id: ff5d8baa-c616-5c33-8573-2f59df63d2e1
+name: nesyrule_initial_access_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: HEAD
+    sc-status|startswith: '2'
+    cs-uri-stem|endswith: .php
+  condition: selection
+level: high
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'class: sem32:26'
+id: 7e504327-165a-5323-a7b9-1c94eaae4ef9
+name: nesyrule_execution_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_0:
+    User: www-data
+    ParentImage|endswith: /dash
+    Image|endswith: /bash
+  selection_1:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /id
+  selection_2:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /uname
+    CommandLine|contains|all:
+    - -a
+  selection_3:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ls
+    CommandLine|contains|all:
+    - -l
+  selection_4:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /cat
+  selection_5:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /netstat
+    CommandLine|contains|all:
+    - -nat
+  selection_6:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /uname
+    CommandLine|contains|all:
+    - -r
+  selection_7:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /whoami
+  selection_8:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ps
+    CommandLine|contains|all:
+    - -aux
+  selection_9:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /uname
+    CommandLine|contains|all:
+    - -ar
+  selection_10:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ss
+    CommandLine|contains|all:
+    - -stplu
+  selection_11:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /netstat
+    CommandLine|contains|all:
+    - -natp
+  selection_12:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /dpkg
+    CommandLine|contains|all:
+    - -l
+    - exim0
+  selection_13:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /dpkg-query
+    CommandLine|contains|all:
+    - --list
+    - --
+  selection_14:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /wget
+  selection_15:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /chmod
+    CommandLine|contains|all:
+    - '0'
+    - eximsploit.sh
+  selection_16:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /bash
+    CommandLine|contains|all:
+    - -m
+  selection_17:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /sleep
+    CommandLine|contains|all:
+    - '0'
+  selection_18:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /nc.traditional
+    CommandLine|contains|all:
+    - -v
+  selection_19:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ls
+    CommandLine|contains|all:
+    - -ld
+  selection_20:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ifconfig
+  selection_21:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /getent
+    CommandLine|contains|all:
+    - passwd
+  selection_22:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /clear
+  selection_23:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /netstat
+    CommandLine|contains|all:
+    - -u
+  selection_24:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /w.procps
+  selection_25:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ls
+    CommandLine|contains|all:
+    - -l
+  selection_26:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /python3.5
+    CommandLine|contains|all:
+    - -Es
+  selection_27:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /netstat
+    CommandLine|contains|all:
+    - -l
+  selection_28:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /mount
+  selection_29:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /date
+  selection_30:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /netstat
+    CommandLine|contains|all:
+    - -t
+  selection_31:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /who
+  selection_32:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /last
+  selection_33:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /find
+    CommandLine|contains|all:
+    - -type
+  selection_34:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /df
+    CommandLine|contains|all:
+    - -h
+  selection_35:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /uptime
+  selection_36:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ls
+  selection_37:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /ps
+    CommandLine|contains|all:
+    - -A
+  selection_38:
+    User: www-data
+    ParentImage|endswith: /bash
+    Image|endswith: /netstat
+    CommandLine|contains|all:
+    - -nau
+  condition: 1 of selection_*
+level: high
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'atom: audit:exec root dash>dash'
+id: 41d2d8a0-ed06-572b-8c7b-9cf2e07af840
+name: nesyrule_execution_1
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    User: root
+    ParentImage|endswith: /dash
+    Image|endswith: /dash
+  condition: selection
+level: high
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'atom: syslog:HORDE [<u>] PHP ERROR: Cannot modify header information'
+id: e24cfc95-7113-5bdd-82e6-d38c6bd5aec7
+name: nesyrule_credential_access_0_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: linux
+  service: syslog
+detection:
+  keywords:
+  - HORDE
+  - PHP
+  - ERROR
+  - Cannot
+  - modify
+  - header
+  condition: keywords
+level: low
+tags:
+- attack.credential-access
+fields:
+- host
+---
+title: 'atom: syslog:HORDE [<u>] FAILED LOGIN for <u> to horde'
+id: 3a73f70f-795f-560c-bc2b-039f4c8d7e28
+name: nesyrule_credential_access_0_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: linux
+  service: syslog
+detection:
+  keywords:
+  - HORDE
+  - FAILED
+  - LOGIN
+  - for
+  - to
+  - horde
+  condition: keywords
+level: low
+tags:
+- attack.credential-access
+fields:
+- host
+---
+title: 'nesyrule credential_access: syslog:HORDE [<u>] PHP ERROR: Cannot mod then
+  syslog:HORDE [<u>] FAILED LOGIN for <u> '
+id: a085e40a-1716-56a1-bde8-f04055323342
+name: nesyrule_credential_access_0
+status: experimental
+tags:
+- attack.credential-access
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_credential_access_0_a
+  - nesyrule_credential_access_0_b
+  group-by:
+  - host
+  timespan: 5m

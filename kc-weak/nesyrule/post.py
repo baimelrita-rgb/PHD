@@ -159,6 +159,10 @@ def f1_of(h, Y, budget):
     return 2 * tp / (2 * tp + fp + (int(Y.sum()) - tp))
 
 
+GEN = os.environ.get("NESY_GEN", "f1")  # f1 (phase 7) | size
+CLASS_SIZE = np.zeros(0)
+
+
 def choose(cands, Y, budget, kinds=("r1", "r2"), general=False, setcover=False, eps=0.05, max_rules=3):
     """-> list of rules. Simplicity order on ties: r1 < r2 < r3; general=True prefers r3 within eps of the best F1."""
     rank = {"r1": 0, "r2": 1, "r3": 2}
@@ -169,7 +173,10 @@ def choose(cands, Y, budget, kinds=("r1", "r2"), general=False, setcover=False, 
     fbest = max(x[2] for x in pool)
     if general:
         near = [x for x in pool if x[2] >= fbest - eps]
-        first = max(near, key=lambda x: (x[0][0] == "r3", x[2], -rank[x[0][0]]))
+        if GEN == "size":  # most general = largest class among near-best rules (decided a priori, Occam)
+            first = max(near, key=lambda x: (x[0][0] == "r3", CLASS_SIZE[x[0][1]] if x[0][0] == "r3" else 0, x[2], -rank[x[0][0]]))
+        else:
+            first = max(near, key=lambda x: (x[0][0] == "r3", x[2], -rank[x[0][0]]))
     else:
         first = max(pool, key=lambda x: (round(x[2], 9), -rank[x[0][0]]))
     rules, H = [first[0]], first[1].copy()
@@ -259,6 +266,8 @@ def main():
             cls = cls0 + pn
             Mc = sparse.hstack([Mc0, sparse.csr_matrix(P.astype(np.float32))]).tocsr()
             print(fold, "neural predicates", len(pn), flush=True)
+        global CLASS_SIZE
+        CLASS_SIZE = np.asarray(Mc.sum(0)).ravel()
         trainC = [distinct_counts(A, Mc) for A, _ in train]
         rules = {}
         for t in tactics:
