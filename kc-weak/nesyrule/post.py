@@ -56,11 +56,41 @@ def atom_classes(name):
     return out
 
 
+SEM = os.environ.get("NESY_SEM", "hand")  # hand | semK | hand+semK : neural semantic classes from atom embeddings
+
+
+TOOLSUB = {"netstat": "lsof -i -n", "ss": "lsof -nP", "ps": "pgrep -a", "id": "groups", "whoami": "logname",
+           "uname": "hostnamectl", "cat": "head -n", "ls": "find -maxdepth", "wget": "curl -O", "last": "lastlog",
+           "w.procps": "who", "dpkg": "apt list", "dpkg-query": "apt-cache policy", "date": "timedatectl",
+           "chmod": "install -m", "nc.traditional": "socat", "sleep": "timeout"}
+
+
+def tool_sub(n):
+    """Test-time tool-substitution evasion: commands run from a shell by www-data are swapped for unseen
+    functional equivalents (the attacker 'lives off the land' with different binaries)."""
+    if not n.startswith("audit:exec "):
+        return n
+    t = n.split(" ", 3)  # audit:exec <user> <parent>><image> [args]
+    if len(t) < 3 or t[1] != "www" or ">" not in t[2]:  # web-user shell commands (attacker context)
+        return n
+    par, img = t[2].split(">", 1)
+    if par not in ("bash", "dash", "sh") or img not in TOOLSUB:
+        return n
+    return f"audit:exec {t[1]} {par}>{TOOLSUB[img].split()[0]} {' '.join(TOOLSUB[img].split()[1:])}".strip()
+
+
 def class_map(names, min_members=3):
     members = {}
-    for i, n in enumerate(names):
-        for c in atom_classes(n):
-            members.setdefault(c, []).append(i)
+    if "hand" in SEM:
+        for i, n in enumerate(names):
+            for c in atom_classes(n):
+                members.setdefault(c, []).append(i)
+    for part in SEM.split("+"):
+        if part.startswith("sem"):
+            from .embed import sem_labels
+            lab = sem_labels(list(names), int(part[3:]), S.ATOMS)
+            for i in range(len(names)):
+                members.setdefault(f"sem{part[3:]}:{lab[i]}", []).append(i)
     cls = sorted(c for c, m in members.items() if len(m) >= min_members)
     rows = [i for k, c in enumerate(cls) for i in members[c]]
     colk = [k for k, c in enumerate(cls) for _ in members[c]]
@@ -184,8 +214,18 @@ def main():
     ap.add_argument("--bag", type=int, default=10); ap.add_argument("--out", default="runs/post.jsonl"); ap.add_argument("--prefix", default="")
     a = ap.parse_args()
     S.BAG[0], S.BAG[1] = a.bag, max(1, a.bag // 2)
+    EVADE = os.environ.get("NESY_EVADE", "ua")  # ua (default, as before) | tools (ua + tool substitution)
     S.ensure_vocab([S.strip_ua_name(n) for n in S.NAMES] + [S.ua_to_browser(n) for n in S.NAMES])
-    Ms, Mev = S.column_map(S.strip_ua_name), S.column_map(S.ua_to_browser)
+    if EVADE == "tools":
+        S.ensure_vocab([tool_sub(n) for n in S.NAMES])
+    Ms = S.column_map(S.strip_ua_name)
+    Mev = S.column_map(S.ua_to_browser) @ (S.column_map(tool_sub) if EVADE == "tools" else sparse.identity(len(S.NAMES), format="csr"))
+    SOFT = float(os.environ.get("NESY_SOFT", "1.0"))  # neural soft-unification threshold (1.0 = symbolic)
+    Msoft = None
+    if SOFT < 1.0:
+        from .embed import soft_map
+        Msoft = soft_map(list(S.NAMES), S.ATOMS, SOFT)
+        print("soft unification theta", SOFT, "avg matches/atom", round(Msoft.sum() / Msoft.shape[0], 2), flush=True)
     cls, Mc = class_map(S.NAMES)
     print("classes", len(cls), flush=True)
     if a.setting == "loto":
@@ -197,15 +237,29 @@ def main():
         train = [(S.remap(load_v2(tb, Ms.shape[0])[0], Ms), load_v2(tb, Ms.shape[0])[1]) for tb in V2]
         test = {tb: (S.remap(S.remap(S.load_tb(tb)[0], Mev), Ms), S.load_tb(tb)[1]) for tb in TESTBEDS}
         folds = [("V2->V1", train, test)]
+    if Msoft is not None:
+        folds = [(f, [(S.remap(A, Msoft), tac) for A, tac in tr], {tb: (S.remap(A, Msoft), tac) for tb, (A, tac) in te.items()})
+                 for f, tr, te in folds]
     R12, R123 = ("r1", "r2"), ("r1", "r2", "r3")
     variants = {  # kinds, budget, general, setcover
         "base": (R12, 0.02, False, False), "lang": (R123, 0.02, False, False), "general": (R123, 0.02, True, False),
         "set": (R123, 0.02, False, True), "set_general": (R123, 0.02, True, True), "relaxed_set": (R123, 0.10, True, True)}
     posts = [("none", 0), ("corr", 60), ("corr", 360), ("causal", 60), ("causal", 360)]
+    NPRED = os.environ.get("NESY_NPRED", "") == "1"
+    if NPRED:
+        from .embed import embeddings
+        from .npred import train_predicates
+        Emb = embeddings(list(S.NAMES), S.ATOMS)
+    cls0, Mc0 = cls, Mc
     for fold, train, tests in folds:
         t0 = time.time()
-        trainC = [distinct_counts(A, Mc) for A, _ in train]
         tactics = [t for t in S.ATT if any(tac[:, S.TACTICS.index(t)].any() for _, tac in train)]
+        if NPRED:  # predicates trained on this fold's training testbeds only
+            P, _, pn = train_predicates(train, Emb, tactics)
+            cls = cls0 + pn
+            Mc = sparse.hstack([Mc0, sparse.csr_matrix(P.astype(np.float32))]).tocsr()
+            print(fold, "neural predicates", len(pn), flush=True)
+        trainC = [distinct_counts(A, Mc) for A, _ in train]
         rules = {}
         for t in tactics:
             cands, Y = candidates(train, trainC, t)

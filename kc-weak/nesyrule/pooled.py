@@ -4,13 +4,13 @@ Unit = testbed (mean over its tactics) and, as a secondary view, (testbed, tacti
 Reports mean difference, 95% bootstrap CI (resampling testbeds, 10k), Wilcoxon signed-rank p, wins/ties/losses.
 Usage: python -m nesyrule.pooled
 """
-import json, collections
+import os, json, collections
 import numpy as np
 from scipy.stats import wilcoxon
 
 SETS = {  # dataset -> (rule file, MIL file)
-    "V2": ("runs/post_v2_ns1.jsonl", "runs/post_mil_v2.jsonl"),
-    "V1.1+audit": ("runs/post_v1x_ns1.jsonl", "runs/post_mil_v1x.jsonl"),
+    "V2": (os.environ.get("POOL_V2", "runs/post_v2_ns1.jsonl"), "runs/post_mil_v2.jsonl"),
+    "V1.1+audit": (os.environ.get("POOL_V1", "runs/post_v1x_ns1.jsonl"), "runs/post_mil_v1x.jsonl"),
 }
 RULE = "set_general|none"
 MILS = ["mil0|none", "mil0.005|none", "mil0.005|causal60", "mil0.02|none"]
@@ -60,7 +60,7 @@ def main():
             line = (f"{mil:20s} {metric:16s} rules {ra:6.3f} mil {rb:6.3f} diff {dt.mean():+.3f} CI[{lo:+.3f},{hi:+.3f}] "
                     f"testbeds n={len(dt)} W/T/L {sum(dt>0)}/{sum(dt==0)}/{sum(dt<0)} p={p_t:.4f} | pairs n={len(dp)} p={p_p:.4g}")
             print(line); out.append(line)
-    open("runs/pooled_stats.txt", "w").write("\n".join(out) + "\n")
+    open(os.environ.get("POOL_OUT", "runs/pooled_stats.txt"), "w").write("\n".join(out) + "\n")
 
 
 if __name__ == "__main__":

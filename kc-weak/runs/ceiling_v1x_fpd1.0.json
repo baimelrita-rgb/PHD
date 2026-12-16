@@ -1,0 +1,32 @@
+{
+ "reconnaissance": {
+  "rules": 0.8961397058823529,
+  "atom_oracle": 1.0,
+  "class_oracle": 0.9402573529411764,
+  "n": 4
+ },
+ "discovery": {
+  "rules": 0.75,
+  "atom_oracle": 1.0,
+  "class_oracle": 0.0,
+  "n": 4
+ },
+ "initial_access": {
+  "rules": 0.75,
+  "atom_oracle": 1.0,
+  "class_oracle": 1.0,
+  "n": 4
+ },
+ "execution": {
+  "rules": 0.7569444444444444,
+  "atom_oracle": 0.32708333333333334,
+  "class_oracle": 0.6729166666666666,
+  "n": 4
+ },
+ "credential_access": {
+  "rules": 1.0,
+  "atom_oracle": 1.0,
+  "class_oracle": 0.0,
+  "n": 4
+ }
+}
