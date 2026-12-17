@@ -11,7 +11,7 @@ Evaluation on the held-out testbed (window labels used ONLY here):
   FP windows/day = firing windows with no attack label at all (exfil background excluded).
 """
 from __future__ import annotations
-import argparse, json, pickle, time, itertools
+import argparse, json, os, pickle, time, itertools
 import numpy as np
 from scipy import sparse
 from kcweak.parse import TACTICS
@@ -21,11 +21,24 @@ ATOMS = "data/atoms"
 if DATASET == "uwf":
     from .uwf import TACTICS
     ATOMS = "data/atoms_uwf"
+elif DATASET == "atlas2":
+    from .atlas2 import TACTICS, FAMILY
+    ATOMS = "data/atoms_atlas2"
 elif DATASET.startswith("v1"):
     ATOMS = "data/atoms_" + DATASET
 ATT = [t for t in TACTICS if t != "exfiltration"]
 V = pickle.load(open(f"{ATOMS}/vocab.pkl", "rb"))
 NAMES, HOST = V["names"], V["atom_host"]
+
+
+FAMILY_OUT = os.environ.get("NESY_FAMILY", "") == "1"  # ATLASv2: leave the held-out scenario's exploit family out
+
+
+def train_of(test):
+    """Training testbeds for a held-out testbed: all others, or (NESY_FAMILY=1) those of the other exploit family."""
+    if FAMILY_OUT:
+        return [tb for tb in TESTBEDS if FAMILY[tb] != FAMILY[test]]
+    return [tb for tb in TESTBEDS if tb != test]
 
 
 def load_tb(tb):

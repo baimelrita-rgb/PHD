@@ -53,6 +53,19 @@ def atom_classes(name):
         out.append("ids:" + " ".join(rest.split(" ")[:2]))
     elif src == "mail":
         out.append("mail:" + rest.split(" ")[0])
+    elif src in ("h1", "h2"):  # ATLASv2 EDR: host-agnostic wildcard classes (Sigma Image / ParentImage / field)
+        t = rest.split(" ")
+        k = t[0]
+        out.append("edr:" + rest)  # same event on either host
+        if k == "proc" and len(t) >= 3 and ">" in t[2]:
+            par, img = t[2].split(">", 1)
+            out += [f"edr:proc {t[1]} {par}>*", f"edr:proc {t[1]} *>{img}", f"edr:proc * {par}>*", f"edr:proc * *>{img}"]
+        elif k == "net" and len(t) >= 5:
+            out += [f"edr:net {t[1]} {t[2]} *", f"edr:net * {t[2]} {t[3]} {t[4]}"]
+        elif k == "file" and len(t) >= 4:
+            out += [f"edr:file {t[1]} * *", f"edr:file * {t[2]} {t[3]}", f"edr:file * * {t[3]}"]
+        elif k in ("reg", "xproc", "mod") and len(t) >= 3:
+            out += [f"edr:{k} {t[1]} *", f"edr:{k} * {' '.join(t[2:])}"]
     return out
 
 
@@ -238,7 +251,7 @@ def main():
     if a.setting == "loto":
         data = {tb: S.load_tb(tb) for tb in TESTBEDS}
         rob = {tb: (S.remap(A, Ms), tac) for tb, (A, tac) in data.items()}
-        folds = [(tb, [rob[x] for x in TESTBEDS if x != tb], {tb: (S.remap(S.remap(data[tb][0], Mev), Ms), data[tb][1])}) for tb in TESTBEDS]
+        folds = [(tb, [rob[x] for x in S.train_of(tb)], {tb: (S.remap(S.remap(data[tb][0], Mev), Ms), data[tb][1])}) for tb in TESTBEDS]
     else:
         from .transfer import load_v2, V2
         train = [(S.remap(load_v2(tb, Ms.shape[0])[0], Ms), load_v2(tb, Ms.shape[0])[1]) for tb in V2]

@@ -1,0 +1,154 @@
+title: 'class: edr:net * out tcp 8080'
+id: 4ad7e41b-a0b7-58cd-9c0c-6ef4913f2a38
+name: nesyrule_initial_access_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    Initiated: 'true'
+    DestinationPort: 8080
+  condition: selection
+level: high
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'class: edr:mod user\*.exe *'
+id: 088126c8-6c89-57d5-a2fa-1578be9d454e
+name: nesyrule_execution_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    Image|re: (?i)\\Users\\[^\\]+\\[^\\]+\.exe$
+  condition: selection
+level: high
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'class: edr:mod * mshta.exe'
+id: 0502292b-eeff-54d6-8092-8c54a6e208fb
+name: nesyrule_execution_1
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    ImageLoaded|endswith: \mshta.exe
+  condition: selection
+level: high
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'class: edr:file * * user\temp\*.dat'
+id: 8761f7c1-8219-54a4-ad9e-1bc661e7d1ce
+name: nesyrule_execution_2
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains|all:
+    - \AppData\Local\Temp\
+    TargetFilename|endswith: .dat
+  condition: selection
+level: high
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'class: edr:file * * user\temp\*.zip'
+id: 16ba9ec6-2f74-5a64-a1a0-e95531960d2b
+name: nesyrule_command_and_control_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains|all:
+    - \AppData\Local\Temp\
+    TargetFilename|endswith: .zip
+  condition: selection
+level: high
+tags:
+- attack.command-and-control
+fields:
+- host
+---
+title: 'class: edr:file * * user\temp\*.pyd'
+id: 92219957-30f8-547a-a40c-11493f9a0656
+name: nesyrule_exfil_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains|all:
+    - \AppData\Local\Temp\
+    TargetFilename|endswith: .pyd
+  condition: selection
+level: high
+tags:
+- attack.exfiltration
+fields:
+- host
+---
+title: 'class: edr:mod user\downloads\*.exe *'
+id: 5774c8c5-37a2-52b6-87f1-af122c00d216
+name: nesyrule_lateral_movement_0_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    Image|contains|all:
+    - \Users\
+    - \Downloads\
+    Image|endswith: .exe
+  condition: selection
+level: low
+tags:
+- attack.lateral-movement
+fields:
+- host
+---
+title: 'nesyrule lateral_movement: >= 20 distinct ImageLoaded in edr:mod user\downloads\*.exe
+  *'
+id: 9a4d99f5-4920-55bd-ba38-bac7a32f0a09
+name: nesyrule_lateral_movement_0
+status: experimental
+tags:
+- attack.lateral-movement
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_lateral_movement_0_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: ImageLoaded
+    gte: 20

@@ -40,11 +40,14 @@ periods of a recording contain an attack stage, never which log line. A neural p
 normalized log event with a pretrained sentence encoder and organizes the event vocabulary into semantic classes
 without labels; a symbolic layer searches a host-scoped temporal rule language (single events, ordered pairs,
 distinct-value counts over classes, and small rule sets) under an explicit false-positive budget, and exports the
-result as standard Sigma correlation rules. On twelve testbeds from two families of the AIT Log Data Sets,
+result as standard Sigma correlation rules. On twelve Linux testbeds from two families of the AIT Log Data Sets,
 \sys{} detects 78\% of attack-stage windows at 0.03 benign alert episodes per day. At a matched alarm rate a
 multiple-instance neural detector built on the same events finds 42\% (12/12 testbeds better, $p=0.0005$); to reach
 the rules' recall it needs 30--460$\times$ more benign alert episodes, and post-alert kill-chain filtering narrows but does
-not close this gap. The neural layer discovers event classes without labels that are nearly as useful as
+not close this gap. On a third, independent dataset---Windows endpoint telemetry (ATLASv2) with four days of real
+benign use---rules learned from Flash-exploit attacks detect 69\% of the windows of Office-exploit attacks and vice
+versa, against 39\% for the neural detector (10/10 scenarios, $p=0.002$), which matches the rules only when test attacks
+nearly duplicate training attacks. On the AIT logs the neural layer discovers event classes without labels that are nearly as useful as
 expert-written ones (pooled recall 0.76 vs.\ 0.78), and rules over such general classes---learned or
 expert-written---survive a tool-substitution evasion unchanged (execution recall 0.73), whereas tool-specific rules
 lose more than half of it (0.57$\rightarrow$0.26) and the neural detector at its zero-alarm point drops to 0.06. An observability analysis shows
@@ -101,6 +104,10 @@ semantic event classes without labels (\S\ref{sec:method}).
 with leave-one-testbed-out protocol, showing that the learned rules dominate a multiple-instance neural detector on
 both axes that matter to a SOC---recall at a matched alarm rate (+0.35, 12/12 testbeds) and alert episodes at matched
 recall (30--460$\times$ fewer)---and that post-alert kill-chain filtering does not close the gap (\S\ref{sec:results}).
+\item A third, independent evaluation on Windows EDR telemetry (ATLASv2~\cite{riddle2023atlasv2}) with real benign
+use, showing where the advantage comes from: rules and the neural detector are on par when held-out attacks nearly
+duplicate training attacks, and rules are far better (+0.30 recall, 10/10 scenarios) when the exploit family changes
+(\S\ref{sec:atlas}).
 \item An analysis of the neural layer: label-free semantic classes rediscover the most useful expert-written class
 (``any command the web-server user runs from a shell'') and reach 97\% of the expert classes' recall without expert
 input; rules over general classes of either origin are robust to tool substitution, whereas tool-specific rules and
@@ -345,14 +352,37 @@ Horde webmail, a web-shell upload, reconnaissance commands through the web shell
 We use Apache, authentication, syslog and Exim logs (1{,}495 atoms) and, where stated, the Linux audit log
 (about 360 million lines, reduced to \texttt{execve} events: 2{,}114 atoms) and Suricata alerts. Per-line labels map attack
 steps to six tactics (reconnaissance, discovery, initial access, execution, credential access, privilege escalation);
-they are aggregated into bag labels for training and kept at window level for evaluation. We also examined
-UWF-HostData25 and ATLAS and excluded them: in the former the attack and benign weeks come from different months, so
-labels are confounded with the period; in the latter recordings are too short and source clocks are not synchronized.
+they are aggregated into bag labels for training and kept at window level for evaluation.
+
+As a third, independent dataset we use \emph{ATLASv2}~\cite{riddle2023atlasv2}, a re-run of the ten ATLAS attack
+scenarios~\cite{alsaheel2021atlas} on two Windows~7 hosts with four days of benign activity by human operators and
+benign activity interleaved with the attacks. We use the Carbon Black Cloud EDR stream (process starts, network
+connections, file, registry, cross-process and module events; 1.5 million benign and 0.27 million attack-day events),
+normalized into 14{,}825 label-free atoms. Executables outside the Windows and Program Files trees are masked to
+their directory class (\texttt{user\textbackslash downloads\textbackslash *.exe}) because the attacker chooses their
+names, ports are bucketed, and IP addresses are dropped. The scenarios lure the user to a Flash exploit (S1, S2,
+M1--M3) or a malicious Office document (S3, S4, M4--M6), open a Meterpreter session, drop a payload that exfiltrates
+PDF files, and, in M1--M6, poison an intranet portal page so that the second host downloads and runs the payload.
+Process-level ground truth (REAPr~\cite{reapr}) marks attacker-influenced processes but over-includes long-lived ones
+(the desktop shell, the browser); we therefore label windows by the documented attack steps applied to
+REAPr-labeled processes: initial access (a browser or Office application contacting the attack server, or opening a
+downloaded document), execution (a shell or living-off-the-land binary or a user-directory executable started by an
+attack process), command and control (ingress tool transfer: an attack process writes an executable or web page to
+a user directory), exfiltration (a user-directory executable contacting the attack server) and lateral movement (the
+second host downloads and runs an executable). The attack server's address is used for labeling only. We examined
+UWF-HostData25 and the original ATLAS release and excluded them: in the former, attack and benign weeks come from
+different months, so labels are confounded with the period; in the latter, recordings are too short and source clocks
+are not synchronized.
 
 \paragraph*{Protocol}
 Leave-one-testbed-out (LOTO) within each family: learn on all other testbeds, test on the held-out one, for every
 tactic present in it (47 tactic--testbed pairs on V2, 20 on V1.1). User agents are stripped from atoms at learning time
 and randomized at test time (the UA evasion) in all experiments. We also test transfer from all of V2 to V1.1.
+On ATLASv2 each of the ten scenarios forms a fold together with a disjoint tenth of the benign period of both hosts
+(0.41 days), so alert rates are measured on 4.1 held-out benign days in total; we report leave-one-scenario-out and the
+harder leave-family-out protocol, in which the policy for a Flash scenario is learned on the five Office scenarios
+and vice versa. The latter guards against the redundancy of the scenarios, which REAPr's authors caution
+about~\cite{reapr}.
 
 \paragraph*{Metrics}
 \emph{Window recall}: fraction of a tactic's labeled windows in which its policy fires. \emph{FP/day}: benign windows
@@ -522,6 +552,58 @@ tool-specific rule, general rules over expert and neural classes, and the MIL de
 \vspace{-3mm}
 \end{figure}
 
+\subsection{A third dataset: Windows endpoint telemetry}
+\label{sec:atlas}
+Table~\ref{tab:atlas} reports ATLASv2. The configuration is the a-priori one used on AIT (expert classes, size
+preference, budget 0.02); the expert classes for EDR atoms are generic wildcards over Sigma's Windows fields
+(\texttt{Image}, \texttt{ParentImage}, \texttt{TargetFilename}, \texttt{ImageLoaded}, \texttt{DestinationPort}).
+With leave-one-scenario-out, rules and the MIL detector are statistically indistinguishable (0.84 vs.\ 0.87 at 0\%,
+$p=0.69$): every held-out scenario has a near-twin in training, and a weighted sum over its atoms recognizes it.
+When the exploit family changes, the MIL detector collapses to 0.39 at every operating point---more alarms buy no
+recall, because what it learned is the other family's exploit---while the rules keep 0.69 (+0.30, 95\% CI
+[+0.24, +0.37], better on 10/10 scenarios, $p=0.002$). The difference lies in what generalizes across exploits: the
+learned rules describe the post-exploitation behavior that both families share. The policy learned on the Flash
+scenarios and applied to the Office ones, for instance, consists of five Sigma rules: an executable in the root of a user profile loading modules
+(execution), PyInstaller-style \texttt{.pyd} files written to the user's temp directory (the dropped payload unpacking
+itself; command and control and exfiltration), an executable in a user's Downloads folder writing files (lateral
+movement), and, for initial access, module loads by the Flash plugin container, the one rule that is tied to the
+training family and therefore misses Office attacks. The MIL detector does better on none of the five tactics
+(initial access 0.50 vs.\ 0.00, execution 0.51 vs.\ 0.45, command and control 0.72 vs.\ 0.22, exfiltration 1.00 vs.\
+0.65, lateral movement 0.83 vs.\ 0.83).
+
+Two caveats. Alert rates are higher than on AIT (about two benign episodes per day for both detectors at their
+default points): real operators install software, unpack archives and run programs from their profile, which the
+budget, defined on 0.4-day benign slices, tolerates. And on EDR telemetry the neural classes fail (0.59 and 0.25):
+module-load and registry atoms make up most of the vocabulary, and even 128 clusters merge the few
+attack-relevant events with benign system activity. Offering expert and neural classes together reproduces the
+expert recall exactly (0.84 / 0.69), so the neural layer is safe to add but, on this source, contributes nothing.
+
+\begin{table}[t]
+\centering
+\caption{ATLASv2 (Windows EDR, 10 scenarios, 4.1 held-out benign days). Recall: mean over scenarios of the mean
+window recall over present tactics (45 tactic--scenario pairs). $\Delta$ vs.\ \sys{} (expert classes) with 95\%
+bootstrap CI; W/L over scenarios; Wilcoxon $^{**}p\le0.01$.}
+\label{tab:atlas}
+\setlength{\tabcolsep}{2.2pt}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Leave-one-scenario-out} & \multicolumn{2}{c}{Leave-family-out} \\
+Detector & Recall & Ep./day & Recall & Ep./day \\
+\midrule
+\sys{} (expert cl.) & 0.841 & 2.28 & \textbf{0.694} & 2.08 \\
+\sys{} (neural cl.) & 0.588 & 2.68 & 0.247 & 0.80 \\
+\sys{} (expert + neural) & 0.841 & 2.28 & 0.694 & 2.89 \\
+MIL 0\% & 0.869 & 1.23 & 0.390$^{**}$ & 0.82 \\
+MIL 0.5\% & 0.898 & 5.37 & 0.403$^{**}$ & 2.87 \\
+MIL 2\% & \textbf{0.906} & 8.03 & 0.403$^{**}$ & 5.56 \\
+\bottomrule
+\end{tabular}\\[1pt]
+{\scriptsize Leave-family-out vs.\ MIL 0\%: $\Delta=+0.304$ [+0.24, +0.37], 10/0. Leave-one-scenario-out: all MIL
+differences n.s.}
+\vspace{-2mm}
+\end{table}
+
 \subsection{Observability: the ceiling is in the logs}
 \label{sec:ceiling}
 To separate learning errors from observability limits we compute, for every testbed and tactic, a \emph{single-atom
@@ -599,7 +681,8 @@ too permissive on templated log text (at $\cos\ge0.9$ an atom matched about 600 
 embedding space into classes instead.
 
 \paragraph*{Deployment}
-A learned policy is a handful of Sigma documents (10--17 per dataset in our experiments) that a SOC can review,
+A learned policy is a handful of Sigma documents (8--17 per dataset in our experiments, for Linux logs and for
+Windows \texttt{process\_creation}, \texttt{file\_event}, \texttt{image\_load} and \texttt{network\_connection} events alike) that a SOC can review,
 edit, and convert to its SIEM's query language with standard tooling. Neural classes are compiled into explicit
 member lists at export time, so no model runs in production; the encoder is needed only when the policy is
 re-learned or the vocabulary grows, which takes minutes on a CPU. Weak labels can be produced from what defenders
@@ -608,8 +691,8 @@ new environment requires only those period labels and a few days of benign traff
 budget is explicit, a SOC can trade recall for alert volume per tactic, and every resulting rule remains readable.
 
 \paragraph*{Limitations}
-Both dataset families come from the same simulation framework~\cite{landauer2021haveit,landauer2023maintainable};
-attack diversity is limited, and several V1.1 stages occupy a single window per testbed, so per-stage results there
+Two of the three dataset families come from the same simulation framework~\cite{landauer2021haveit,landauer2023maintainable},
+and the ATLASv2 scenarios vary mainly in the exploit; attack diversity is limited, and several V1.1 stages occupy a single window per testbed, so per-stage results there
 rest on four observations. Tool substitution is a controlled, rule-based evasion; adaptive attackers who also change
 the parent process or the user would require classes over more fields. The FP budget is defined on training bags; on
 an unseen network the realized FP rate depends on how representative the benign training traffic is. Finally, rules
@@ -627,9 +710,10 @@ configuration and the exported Sigma policies will be released.
 \sys{} learns multi-stage detection rules in the SOC's own language from weak, period-level labels. A neural layer
 perceives what log events mean; a symbolic layer decides how they must co-occur, on which host and within which
 time, under an explicit false-alarm budget. The result is a set of short Sigma rules that find more of an attack than
-a neural detector at the same alarm rate and raise 30--460$\times$ fewer benign alert episodes at the same recall.
-General rules keep working when the attacker switches tools, and the neural layer supplies such general classes
-without an expert. Where the rules fail, the logs, not the learner, are the limit.
+a neural detector at the same alarm rate and raise 30--460$\times$ fewer benign alert episodes at the same recall,
+and on Windows endpoint data they carry over to attacks with a different exploit, where the neural detector does not.
+General rules keep working when the attacker switches tools; on log sources with a compact vocabulary the neural
+layer supplies such general classes without an expert, on high-volume endpoint telemetry it does not yet. Where the rules fail, the logs, not the learner, are the limit.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

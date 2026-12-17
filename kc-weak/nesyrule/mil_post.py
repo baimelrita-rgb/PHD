@@ -27,7 +27,7 @@ def main():
     posts = [("none", 0), ("corr", 60), ("corr", 360), ("causal", 60), ("causal", 360)]
     budgets = [0.02, 0.005, 0.0]
     for test in TESTBEDS:
-        train = [rob[tb] for tb in TESTBEDS if tb != test]
+        train = [rob[tb] for tb in S.train_of(test)]
         At, tac = S.remap(S.remap(data[test][0], Mev), Ms), data[test][1]
         tactics = [t for t in S.ATT if any(tc[:, S.TACTICS.index(t)].any() for _, tc in train)]
         scores, thr = {}, {}

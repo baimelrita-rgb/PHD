@@ -28,6 +28,8 @@ def render(name: str) -> str:
         args = t[3] if len(t) > 3 else ""
         par = "unknown parent" if par == "?" else par
         return f"process {img} {args} started by {USERS.get(t[1], t[1])} from parent {par}".strip()
+    if src in ("h1", "h2"):  # ATLASv2 EDR atoms (host omitted: same semantics on both hosts)
+        return render_edr(body)
     if src == "http_access":
         m = re.match(r"(\S+) (\S+) (\d)xx(?: ua=(\S+))?", body)
         if m:
@@ -37,6 +39,35 @@ def render(name: str) -> str:
     s = body.replace("<ip>", "IP address").replace("<path>", "file path").replace("<u>", "user").replace("<e>", "email address")
     s = s.replace("<hex>", "hex value").replace("<dom>", "domain").replace("<r>", "recipient").replace("<id>", "id")
     return f"{SRC.get(src, src)}: {s}"
+
+
+def _loc(x):
+    if "\\*." in x:
+        d, e = x.split("\\*.", 1)
+        return f"a .{e} file in the {d.replace(chr(92), ' ')} folder"
+    return x
+
+
+def render_edr(body):
+    t = body.split(" ")
+    k = t[0]
+    if k == "proc" and len(t) >= 3 and ">" in t[2]:
+        par, img = t[2].split(">", 1)
+        a = " ".join(t[3:])
+        return f"windows process {_loc(img)} {a} started by {_loc(par)} as {t[1]} user".replace("  ", " ")
+    if k == "net" and len(t) >= 5:
+        return f"windows network connection by {_loc(t[1])} {'inbound' if t[2] == 'in' else 'outbound'} {t[3]} port {t[4]}"
+    if k == "file" and len(t) >= 4:
+        return f"windows file {t[2]} by {_loc(t[1])}: {_loc(t[3])}"
+    if k == "reg" and len(t) >= 4:
+        return f"windows registry {t[2]} by {_loc(t[1])} key {' '.join(t[3:])}"
+    if k == "xproc" and len(t) >= 4:
+        return f"windows process {_loc(t[1])} {t[2]} on process {_loc(t[3])}"
+    if k == "mod" and len(t) >= 3:
+        return f"windows process {_loc(t[1])} loads module {_loc(t[2])}"
+    if k == "script":
+        return f"windows process {_loc(t[1])} loads a script"
+    return "windows endpoint event " + body
 
 
 _ENC = []

@@ -1,0 +1,1000 @@
+title: 'class: sem128:7'
+id: 61ced9a4-1f61-5a0b-b571-ab6fb9161ed3
+name: nesyrule_initial_access_0_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection_0:
+    Image|endswith: \cmd.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_1:
+    Image|endswith: \services.exe
+    ImageLoaded|endswith: \aitagent.exe
+  selection_2:
+    Image|endswith: \conhost.exe
+    ImageLoaded|endswith: \aitagent.exe
+  selection_3:
+    Image|endswith: \aitagent.exe
+    ImageLoaded|endswith: \sfc.dll
+  selection_4:
+    Image|endswith: \aitagent.exe
+    ImageLoaded|endswith: \sfc_os.dll
+  selection_5:
+    Image|endswith: \aitagent.exe
+    ImageLoaded|endswith: \version.dll
+  selection_6:
+    Image|endswith: \aitagent.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_7:
+    Image|endswith: \lpremove.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_8:
+    Image|endswith: \csc.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_9:
+    Image|endswith: \ping.exe
+    ImageLoaded|endswith: \wship6.dll
+  selection_10:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \winhttp.dll
+  selection_11:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \mswsock.dll
+  selection_12:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \wship6.dll
+  selection_13:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \dnsapi.dll
+  selection_14:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \netprofm.dll
+  selection_15:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \nlaapi.dll
+  selection_16:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \wshtcpip.dll
+  selection_17:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \rasadhlp.dll
+  selection_18:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \wshqos.dll
+  selection_19:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \npmproxy.dll
+  selection_20:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \ncrypt.dll
+  selection_21:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \bcrypt.dll
+  selection_22:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \bcryptprimitives.dll
+  selection_23:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \gpapi.dll
+  selection_24:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \mpr.dll
+  selection_25:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \netapi32.dll
+  selection_26:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \netutils.dll
+  selection_27:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \srvcli.dll
+  selection_28:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \wkscli.dll
+  selection_29:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \cscapi.dll
+  selection_30:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_31:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \mozglue.dll
+  selection_32:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \dbghelp.dll
+  selection_33:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \version.dll
+  selection_34:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \msvcp140.dll
+  selection_35:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \vcruntime140.dll
+  selection_36:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \ucrtbase.dll
+  selection_37:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \xul.dll
+  selection_38:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \nss3.dll
+  selection_39:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \winmm.dll
+  selection_40:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \wsock32.dll
+  selection_41:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \lgpllibs.dll
+  selection_42:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \msimg32.dll
+  selection_43:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \winnsi.dll
+  selection_44:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \wtsapi32.dll
+  selection_45:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \pdh.dll
+  selection_46:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \npswf32_18_0_0_194.dll
+  selection_47:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \dsound.dll
+  selection_48:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \powrprof.dll
+  selection_49:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \dinput8.dll
+  selection_50:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \comctl32.dll
+  selection_51:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \mscms.dll
+  selection_52:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \mmdevapi.dll
+  selection_53:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \propsys.dll
+  selection_54:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \mlang.dll
+  selection_55:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \secur32.dll
+  selection_56:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \sspicli.dll
+  selection_57:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \credssp.dll
+  selection_58:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \schannel.dll
+  selection_59:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \npswf32_17_0_0_188.dll
+  selection_60:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \atl.dll
+  selection_61:
+    Image|endswith: \plugin_host.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_62:
+    Image|endswith: \plugin_host.exe
+    ImageLoaded|endswith: \comctl32.dll
+  selection_63:
+    Image|endswith: \plugin_host.exe
+    ImageLoaded|endswith: \python33.dll
+  selection_64:
+    Image|endswith: \plugin_host.exe
+    ImageLoaded|endswith: \winmm.dll
+  selection_65:
+    Image|endswith: \plugin_host.exe
+    ImageLoaded|endswith: \msvcr100.dll
+  selection_66:
+    Image|endswith: \plugin_host.exe
+    ImageLoaded|endswith: \version.dll
+  selection_67:
+    Image|endswith: \plugin_host.exe
+    ImageLoaded|endswith: \dbghelp.dll
+  selection_68:
+    Image|endswith: \eqnedt32.exe
+    ImageLoaded|endswith: \apphelp.dll
+  condition: 1 of selection_*
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'nesyrule initial_access: >= 20 distinct ImageLoaded in sem128:7'
+id: f3ee71c6-7560-5099-b462-160d43357ad5
+name: nesyrule_initial_access_0
+status: experimental
+tags:
+- attack.initial-access
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_initial_access_0_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: ImageLoaded
+    gte: 20
+---
+title: 'class: sem128:5'
+id: 3c043283-6f96-51ae-bf81-c3e2de88707b
+name: nesyrule_initial_access_1_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection_0:
+    Image|endswith: \taskhost.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_1:
+    Image|endswith: \notepad.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_2:
+    Image|endswith: \notepad.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shell32-l1-1-0.dll
+  selection_3:
+    Image|endswith: \notepad.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_4:
+    Image|endswith: \dllhost.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_5:
+    Image|endswith: \mmc.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shell32-l1-1-0.dll
+  selection_6:
+    Image|endswith: \mmc.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_7:
+    Image|endswith: \explorer.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shell32-l1-1-0.dll
+  selection_8:
+    Image|endswith: \explorer.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_9:
+    Image|endswith: \msoxmled.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_10:
+    Image|endswith: \excel.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shell32-l1-1-0.dll
+  selection_11:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_12:
+    Image|endswith: \plugin-container.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_13:
+    Image|endswith: \excel.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_14:
+    Image|endswith: \excel.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_15:
+    Image|endswith: \regsvr32.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_16:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_17:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_18:
+    Image|endswith: \winword.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shell32-l1-1-0.dll
+  selection_19:
+    Image|endswith: \winword.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_20:
+    Image|endswith: \winword.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_21:
+    Image|endswith: \mshta.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  selection_22:
+    Image|endswith: \mshta.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-advapi32-l2-1-0.dll
+  selection_23:
+    Image|endswith: \mshta.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shell32-l1-1-0.dll
+  selection_24:
+    Image|endswith: \winsat.exe
+    ImageLoaded|endswith: \api-ms-win-downlevel-shlwapi-l2-1-0.dll
+  condition: 1 of selection_*
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'nesyrule initial_access: >= 5 distinct ImageLoaded in sem128:5'
+id: 0c172729-93bd-5c60-83a1-2e3369d21b27
+name: nesyrule_initial_access_1
+status: experimental
+tags:
+- attack.initial-access
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_initial_access_1_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: ImageLoaded
+    gte: 5
+---
+title: 'class: sem128:53'
+id: 5490ddbb-d6e9-5d86-b7c9-2528d67969dc
+name: nesyrule_initial_access_2_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection_0:
+    Image|endswith: \rundll32.exe
+    ImageLoaded|endswith: \powershell.exe
+  selection_1:
+    Image|endswith: \explorer.exe
+    ImageLoaded|endswith: \powershell.exe
+  selection_2:
+    Image|endswith: \conhost.exe
+    ImageLoaded|endswith: \powershell.exe
+  selection_3:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \atl.dll
+  selection_4:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mscoree.dll
+  selection_5:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \comctl32.dll
+  selection_6:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \propsys.dll
+  selection_7:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \accessibilitycpl.dll
+  selection_8:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \ie4uinit.exe
+  selection_9:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wucltux.dll
+  selection_10:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \sidebar.exe
+  selection_11:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \windowsanytimeupgradeui.exe
+  selection_12:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \dvdmaker.exe
+  selection_13:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \fxsresm.dll
+  selection_14:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \xpsrchvw.exe
+  selection_15:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \fsquirt.exe
+  selection_16:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mip.exe
+  selection_17:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mblctr.exe
+  selection_18:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \netprojw.dll
+  selection_19:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mstsc.exe
+  selection_20:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \snippingtool.exe
+  selection_21:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \synccenter.dll
+  selection_22:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \sapi.cpl
+  selection_23:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \dfrgui.exe
+  selection_24:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wdc.dll
+  selection_25:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \msinfo32.exe
+  selection_26:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \rstrui.exe
+  selection_27:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \miguiresource.dll
+  selection_28:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wet.dll
+  selection_29:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \shapecollector.exe
+  selection_30:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \tiptsf.dll
+  selection_31:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \journal.exe
+  selection_32:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \comres.dll
+  selection_33:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mycomput.dll
+  selection_34:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \odbcint.dll
+  selection_35:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \iscsicpl.dll
+  selection_36:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mdsched.exe
+  selection_37:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \pmcsnap.dll
+  selection_38:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wsecedit.dll
+  selection_39:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \filemgmt.dll
+  selection_40:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \msconfig.exe
+  selection_41:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \authfwgp.dll
+  selection_42:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \gameux.dll
+  selection_43:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \sdcpl.dll
+  selection_44:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \recdisc.exe
+  selection_45:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \msra.exe
+  selection_46:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_47:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \shdocvw.dll
+  selection_48:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \linkinfo.dll
+  selection_49:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \ntshrui.dll
+  selection_50:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \srvcli.dll
+  selection_51:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \cscapi.dll
+  selection_52:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \slc.dll
+  selection_53:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mscoreei.dll
+  selection_54:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mscorwks.dll
+  selection_55:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \msvcr80.dll
+  selection_56:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mscorlib.ni.dll
+  selection_57:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.ni.dll
+  selection_58:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \microsoft.powershell.consolehost.ni.dll
+  selection_59:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.management.automation.dll
+  selection_60:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.management.automation.ni.dll
+  selection_61:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \version.dll
+  selection_62:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.core.ni.dll
+  selection_63:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \microsoft.powershell.commands.diagnostics.ni.dll
+  selection_64:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.configuration.install.ni.dll
+  selection_65:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \microsoft.wsman.management.ni.dll
+  selection_66:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \microsoft.wsman.runtime.dll
+  selection_67:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.transactions.ni.dll
+  selection_68:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.transactions.dll
+  selection_69:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \microsoft.powershell.commands.utility.ni.dll
+  selection_70:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \microsoft.powershell.commands.management.ni.dll
+  selection_71:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \microsoft.powershell.security.ni.dll
+  selection_72:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \culture.dll
+  selection_73:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.xml.ni.dll
+  selection_74:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.management.ni.dll
+  selection_75:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.directoryservices.ni.dll
+  selection_76:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \shfolder.dll
+  selection_77:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \secur32.dll
+  selection_78:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \sspicli.dll
+  selection_79:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.data.ni.dll
+  selection_80:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.data.dll
+  selection_81:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mscorjit.dll
+  selection_82:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \system.configuration.ni.dll
+  selection_83:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \rasapi32.dll
+  selection_84:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \rasman.dll
+  selection_85:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \rtutils.dll
+  selection_86:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mswsock.dll
+  selection_87:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wshtcpip.dll
+  selection_88:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wship6.dll
+  selection_89:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \winhttp.dll
+  selection_90:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \winnsi.dll
+  selection_91:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \credssp.dll
+  selection_92:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \dnsapi.dll
+  selection_93:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \netprofm.dll
+  selection_94:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \nlaapi.dll
+  selection_95:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \rasadhlp.dll
+  selection_96:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wshqos.dll
+  selection_97:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \npmproxy.dll
+  selection_98:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \schannel.dll
+  selection_99:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \ncrypt.dll
+  selection_100:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \bcrypt.dll
+  selection_101:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \bcryptprimitives.dll
+  selection_102:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \gpapi.dll
+  selection_103:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \mpr.dll
+  selection_104:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \netapi32.dll
+  selection_105:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \netutils.dll
+  selection_106:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \wkscli.dll
+  selection_107:
+    Image|endswith: \powershell.exe
+    ImageLoaded|endswith: \winmm.dll
+  condition: 1 of selection_*
+level: low
+tags:
+- attack.initial-access
+fields:
+- host
+---
+title: 'nesyrule initial_access: >= 2 distinct ImageLoaded in sem128:53'
+id: 4eed2f05-889f-5fc3-a3cb-7901bf161189
+name: nesyrule_initial_access_2
+status: experimental
+tags:
+- attack.initial-access
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_initial_access_2_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: ImageLoaded
+    gte: 2
+---
+title: 'atom: h1:reg dllhost.exe write_value hku\s-N-N-N-N-N-N-N\software\microsoft'
+id: 481564bf-02bb-547d-96b6-bcac1bcb3bc3
+name: nesyrule_execution_0_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  selection:
+    Image|endswith: \dllhost.exe
+    TargetObject|contains: s-------\software\microsoft
+  condition: selection
+level: low
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'atom: h1:proc user csrss.exe>conhost.exe <x>'
+id: 106bd647-3645-57ec-9a44-cf7b89dabbd3
+name: nesyrule_execution_0_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    ParentImage|endswith: \csrss.exe
+    Image|endswith: \conhost.exe
+  condition: selection
+level: low
+tags:
+- attack.execution
+fields:
+- host
+---
+title: 'nesyrule execution: h1:reg dllhost.exe write_value hku\s-N-N then h1:proc
+  user csrss.exe>conhost.exe <x>'
+id: 1e25b8ef-25be-5caf-b6e2-0f8aba093eef
+name: nesyrule_execution_0
+status: experimental
+tags:
+- attack.execution
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_execution_0_a
+  - nesyrule_execution_0_b
+  group-by:
+  - host
+  timespan: 5m
+---
+title: 'atom: h1:reg dllhost.exe write_value hku\s-N-N-N-N-N-N-N\software\microsoft'
+id: a8b1e0a8-ad4b-5f75-8102-81c92a083a90
+name: nesyrule_command_and_control_0_a
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  selection:
+    Image|endswith: \dllhost.exe
+    TargetObject|contains: s-------\software\microsoft
+  condition: selection
+level: low
+tags:
+- attack.command-and-control
+fields:
+- host
+---
+title: 'atom: h1:mod searchfilterhost.exe sxs.dll'
+id: c5e045a6-bfca-5d89-a44e-f2edb5009394
+name: nesyrule_command_and_control_0_b
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    Image|endswith: \searchfilterhost.exe
+    ImageLoaded|endswith: \sxs.dll
+  condition: selection
+level: low
+tags:
+- attack.command-and-control
+fields:
+- host
+---
+title: 'nesyrule command_and_control: h1:reg dllhost.exe write_value hku\s-N-N then
+  h1:mod searchfilterhost.exe sxs.dll'
+id: bb5925c8-6ab6-5e15-a548-eb8d292e807c
+name: nesyrule_command_and_control_0
+status: experimental
+tags:
+- attack.command-and-control
+level: high
+correlation:
+  type: temporal_ordered
+  rules:
+  - nesyrule_command_and_control_0_a
+  - nesyrule_command_and_control_0_b
+  group-by:
+  - host
+  timespan: 5m
+---
+title: 'class: sem128:104'
+id: 62927a40-ee5d-51fa-a0e3-0cd07fa11737
+name: nesyrule_command_and_control_1_c
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection_0:
+    Image|endswith: \rundll32.exe
+    ImageLoaded|endswith: \unregmp2.exe
+  selection_1:
+    Image|endswith: \explorer.exe
+    ImageLoaded|endswith: \unregmp2.exe
+  selection_2:
+    Image|endswith: \setup_wm.exe
+    ImageLoaded|endswith: \unregmp2.exe
+  selection_3:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \version.dll
+  selection_4:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \slc.dll
+  selection_5:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \wmdrmsdk.dll
+  selection_6:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \mfplat.dll
+  selection_7:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \avrt.dll
+  selection_8:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \ctiuser.dll
+  selection_9:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \api-ms-win-core-synch-l1-2-0.dll
+  selection_10:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \fltlib.dll
+  selection_11:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \wmp.dll
+  selection_12:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \gdiplus.dll
+  selection_13:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \dwmapi.dll
+  selection_14:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \wmploc.dll
+  selection_15:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \comctl32.dll
+  selection_16:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \propsys.dll
+  selection_17:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \ntmarta.dll
+  selection_18:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \sspicli.dll
+  selection_19:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \winmm.dll
+  selection_20:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \apphelp.dll
+  selection_21:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \shdocvw.dll
+  selection_22:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \linkinfo.dll
+  selection_23:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \searchfolder.dll
+  selection_24:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \structuredquery.dll
+  selection_25:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \secur32.dll
+  selection_26:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \wmplayer.exe
+  selection_27:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \drmv2clt.dll
+  selection_28:
+    Image|endswith: \unregmp2.exe
+    ImageLoaded|endswith: \blackbox.dll
+  condition: 1 of selection_*
+level: low
+tags:
+- attack.command-and-control
+fields:
+- host
+---
+title: 'nesyrule command_and_control: >= 2 distinct ImageLoaded in sem128:104'
+id: 260a4ab1-10f8-5611-80b7-395a82a78e07
+name: nesyrule_command_and_control_1
+status: experimental
+tags:
+- attack.command-and-control
+level: high
+correlation:
+  type: value_count
+  rules:
+  - nesyrule_command_and_control_1_c
+  group-by:
+  - host
+  timespan: 1m
+  condition:
+    field: ImageLoaded
+    gte: 2
+---
+title: 'atom: h1:mod sysmon.exe user\*.exe'
+id: c1500afa-0563-5c5f-81e9-217259dbd6bc
+name: nesyrule_exfil_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    Image|endswith: \sysmon.exe
+    ImageLoaded|re: (?i)\\Users\\[^\\]+\\[^\\]+\.exe$
+  condition: selection
+level: high
+tags:
+- attack.exfiltration
+fields:
+- host
+---
+title: 'atom: h1:file user\*.exe delete user\temp\*.zip'
+id: aab2f4fc-28f2-5d3e-a21d-1056438fac6c
+name: nesyrule_exfil_1
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|re: (?i)\\Users\\[^\\]+\\[^\\]+\.exe$
+    TargetFilename|contains|all:
+    - \AppData\Local\Temp\
+    TargetFilename|endswith: .zip
+  condition: selection
+level: high
+tags:
+- attack.exfiltration
+fields:
+- host
+---
+title: 'atom: h2:mod firefox.exe user\downloads\*.exe'
+id: c6ddd70b-5c6a-5d56-a958-20c0d844cc2c
+name: nesyrule_lateral_movement_0
+status: experimental
+description: Learned from weak bag labels by nesyrule.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    Image|endswith: \firefox.exe
+    ImageLoaded|contains|all:
+    - \Users\
+    - \Downloads\
+    ImageLoaded|endswith: .exe
+  condition: selection
+level: high
+tags:
+- attack.lateral-movement
+fields:
+- host
