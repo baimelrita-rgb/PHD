@@ -28,6 +28,6 @@ coding assistant Claude Code was used to write the implementation code and to wr
 in the manuscript.
 
 Sincerely,
-Margarita Baimel (corresponding author), Department of Computer Systems, Tallinn University of Technology, Estonia
+Margarita Baimel (corresponding author, baimelrita@gmail.com), Department of Computer Systems, Tallinn University of Technology, Estonia
 Eduard Petlenkov, Department of Computer Systems, Tallinn University of Technology, Estonia
 Dmitry Baimel, Department of Electrical and Electronics Engineering, Shamoon College of Engineering, Israel
