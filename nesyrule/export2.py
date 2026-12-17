@@ -18,6 +18,77 @@ from .post import class_map, distinct_counts, candidates, choose
 LOGSOURCE = dict(LOGSOURCE, syslog={"product": "linux", "service": "syslog"}, mail={"product": "exim", "service": "mainlog"},
                  audit={"category": "process_creation", "product": "linux"}, ids={"product": "suricata"})
 USERS = {"www": "www-data", "root": "root"}
+for _h in ("h1", "h2", "edr"):  # ATLASv2 EDR atoms (Windows); category set per event kind in edr_rule
+    LOGSOURCE[_h] = {"product": "windows"}
+ATTACK = dict(ATTACK, command_and_control="attack.command-and-control", exfil="attack.exfiltration",
+              lateral_movement="attack.lateral-movement")
+EDR_CAT = {"proc": "process_creation", "net": "network_connection", "file": "file_event", "mod": "image_load",
+           "reg": "registry_event", "xproc": "process_access", "script": "image_load"}
+EDR_FIELD = {"proc": "Image", "net": "DestinationPort", "file": "TargetFilename", "mod": "ImageLoaded",
+             "reg": "TargetObject", "xproc": "TargetImage", "script": "Image"}
+
+
+def win_path(field, x, sel):
+    """masked EDR path ('user\\downloads\\*.exe' or a basename) -> Sigma selection on a Windows path field."""
+    if x in ("*", "?", ""):
+        return
+    if "\\*." in x:
+        d, e = x.split("\\*.", 1)
+        parts = {"user": ["\\Users\\"], "user\\downloads": ["\\Users\\", "\\Downloads\\"],
+                 "user\\temp": ["\\AppData\\Local\\Temp\\"], "user\\appdata": ["\\Users\\", "\\AppData\\"],
+                 "user\\desktop": ["\\Desktop\\"], "user\\documents": ["\\Documents\\"],
+                 "system32": ["\\System32\\"], "windows": ["C:\\Windows\\"], "programfiles": ["\\Program Files"],
+                 "programdata": ["\\ProgramData\\"], "wintemp": ["\\Windows\\Temp\\"]}.get(d, [])
+        if d == "user":  # directly in the profile root
+            sel[f"{field}|re"] = r"(?i)\\Users\\[^\\]+\\[^\\]+\." + (e if e != "x" else "[^.]+") + "$"
+            return
+        if parts:
+            sel[f"{field}|contains|all"] = parts
+        if e != "x":
+            sel[f"{field}|endswith"] = "." + e
+    else:
+        sel[f"{field}|endswith"] = "\\" + x
+
+
+def edr_rule(body):
+    """EDR atom / class body (without host) -> (logsource, detection, counted field)."""
+    t = body.split(" ")
+    k, sel = t[0], {}
+    if k == "proc":
+        par, img = t[2].split(">", 1) if len(t) > 2 and ">" in t[2] else ("*", "*")
+        if t[1] == "system":
+            sel["User|contains"] = "SYSTEM"
+        win_path("ParentImage", par, sel); win_path("Image", img, sel)
+        words = [w for w in t[3:] if "<" not in w and w != "*"]
+        if words:
+            sel["CommandLine|contains|all"] = words
+    elif k == "net":
+        win_path("Image", t[1], sel)
+        if len(t) > 2 and t[2] != "*":
+            sel["Initiated"] = "true" if t[2] == "out" else "false"
+        if len(t) > 4 and t[4].isdigit():
+            sel["DestinationPort" if t[2] == "out" else "SourcePort"] = int(t[4])
+    elif k == "file":
+        win_path("Image", t[1], sel)
+        if len(t) > 3:
+            win_path("TargetFilename", t[3], sel)
+    elif k == "mod":
+        win_path("Image", t[1], sel)
+        if len(t) > 2:
+            win_path("ImageLoaded", t[2], sel)
+    elif k == "reg":
+        win_path("Image", t[1], sel)
+        if len(t) > 3 and t[3] != "*":
+            sel["TargetObject|contains"] = t[3].split("\\", 1)[-1].replace("N", "")
+    elif k == "xproc":
+        win_path("SourceImage", t[1], sel)
+        if len(t) > 3:
+            win_path("TargetImage", t[3], sel)
+    else:
+        win_path("Image", t[1] if len(t) > 1 else "*", sel)
+    if not sel:
+        sel = {"Image|endswith": ".exe"}
+    return {"product": "windows", "category": EDR_CAT.get(k, "process_creation")}, {"selection": sel, "condition": "selection"}, EDR_FIELD.get(k, "Image")
 
 
 def proc_sel(user, par, img, args=None):
@@ -37,6 +108,8 @@ def proc_sel(user, par, img, args=None):
 
 def detection(atom: str) -> dict:
     src, body = atom.split(":", 1)
+    if src in ("h1", "h2", "edr"):
+        return edr_rule(body)[1]
     if src == "audit":
         t = body.split(" ", 3)  # exec user par>img args
         par, img = t[2].split(">", 1)
@@ -69,7 +142,17 @@ def class_rule(c: str):
         det = {f"selection_{i}": list(detection(m).values())[0] for i, m in enumerate(mem)}
         det["condition"] = "1 of selection_*"
         field = {"audit": "Image", "http_access": "cs-uri-stem"}.get(main_src, "message")
+        if main_src in ("h1", "h2"):  # one Sigma category per rule: the class's dominant event kind
+            ks = [m.split(":", 1)[1].split(" ")[0] for m in mem]
+            kind = max(set(ks), key=ks.count)
+            mem = list(dict.fromkeys(m.split(":", 1)[1] for m in mem if m.split(":", 1)[1].startswith(kind + " ")))
+            det = {f"selection_{i}": edr_rule(m)[1]["selection"] for i, m in enumerate(mem)}
+            det["condition"] = "1 of selection_*"
+            return det, EDR_FIELD.get(kind, "Image"), "edr:" + kind
         return det, field, main_src
+    if src == "edr":
+        ls, det, field = edr_rule(body)
+        return det, field, src
     if src == "audit":
         _, user, pi = body.split(" ")
         par, img = pi.split(">", 1)
@@ -81,8 +164,14 @@ def class_rule(c: str):
 
 
 def base(title, key, src, det, tactic, name):
+    if src.startswith("edr:"):  # neural class over EDR atoms: category of its event kind
+        return dict(base(title, key, "edr", det, tactic, name), logsource={"product": "windows", "category": EDR_CAT[src[4:]]})
+    ls = LOGSOURCE[src]
+    if src in ("h1", "h2", "edr"):
+        body = title.split(": ", 1)[1].split(":", 1)[-1] if ": " in title else ""
+        ls = edr_rule(body)[0] if body and not body.startswith("sem") else {"product": "windows", "category": "process_creation"}
     return {"title": title[:100], "id": str(uuid.uuid5(NS, key)), "name": name, "status": "experimental",
-            "description": "Learned from weak bag labels by nesyrule.", "logsource": LOGSOURCE[src],
+            "description": "Learned from weak bag labels by nesyrule.", "logsource": ls,
             "detection": det, "level": "low", "tags": [ATTACK[tactic]], "fields": ["host"]}
 
 
