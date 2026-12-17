@@ -1,0 +1,28 @@
+// class: http_access:* * 4xx
+
+
+// atom: http_access:POST /d0 4xx ua=*
+any where `cs-method`:"POST" and `sc-status`:"4*"
+
+// atom: http_access:GET /d0.pl 4xx ua=*
+any where `cs-method`:"GET" and `sc-status`:"4*" and `cs-uri-stem`:"*.pl"
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:POST /d0.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: cpu:total_b9 user_b0
+
+
+// nesyrule credential_access: http_access:GET /d3.php 2xx ua=* then cpu:total_b9 user_b0
+sequence by host with maxspan=60m 
+ [any where `cs-method`:"GET" and `sc-status`:"2*" and `cs-uri-stem`:"*.php"] 
+ [any where system.cpu.total.norm.pct >= 0.9 and system.cpu.user.norm.pct < 0.1] 

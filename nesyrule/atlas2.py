@@ -284,6 +284,7 @@ def main():
         sparse.save_npz(f"{OUT}/{sc}_A.npz", (A > 0).astype(np.float32).tocsc())
         sparse.save_npz(f"{OUT}/{sc}_Amal.npz", (Am > 0).astype(np.float32).tocsc())
     pickle.dump(dict(names=names, atom_src=np.zeros(V, int), atom_host=np.array(host)), open(f"{OUT}/vocab.pkl", "wb"))
+    json.dump(dict(cut=[float(x) for x in cut], span={k: list(v) for k, v in span.items()}), open(f"{OUT}/folds.json", "w"))
     print("vocab", V, flush=True)
 
 

@@ -1,0 +1,28 @@
+// class: http_access:* * 4xx
+
+
+// nesyrule reconnaissance: >= 3 distinct cs-uri-stem in http_access:* * 4xx
+from * metadata _id, _index, _version | where starts_with(`sc-status`, "4")
+| eval timebucket=date_trunc(1minutes, @timestamp) | stats value_count=count_distinct(`cs-uri-stem`) by timebucket, `host`
+| where value_count >= 3
+
+// atom: http_access:POST /d0 4xx ua=*
+from * metadata _id, _index, _version | where to_lower(`cs-method`)=="post" and starts_with(`sc-status`, "4")
+
+// atom: http_access:GET /d0.pl 4xx ua=*
+from * metadata _id, _index, _version | where to_lower(`cs-method`)=="get" and starts_with(`sc-status`, "4") and ends_with(to_lower(`cs-uri-stem`), ".pl")
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:POST /d0.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: cpu:total_b9 user_b0
+

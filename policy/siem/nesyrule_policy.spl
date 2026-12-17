@@ -1,0 +1,62 @@
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+"php7" OR "error" OR "client" OR "script" OR "not" | table host
+
+// atom: http_access:POST /d0 4xx ua=*
+"cs-method"="POST" "sc-status"="4*" | table host
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// nesyrule correlation: initial_access
+| multisearch
+[ search "php7" OR "error" OR "client" OR "script" OR "not" | eval event_type="nesyrule_initial_access_a" ]
+[ search "cs-method"="GET" "sc-status"="2*" "cs-uri-stem"="*.php" | eval event_type="nesyrule_initial_access_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=5m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_initial_access_a",_sigma_event_time,null()))) as first_nesyrule_initial_access_a min(eval(if(event_type="nesyrule_initial_access_b",_sigma_event_time,null()))) as first_nesyrule_initial_access_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_initial_access_a < first_nesyrule_initial_access_b
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// nesyrule correlation: execution
+| multisearch
+[ search "php7" OR "error" OR "client" OR "script" OR "not" | eval event_type="nesyrule_execution_a" ]
+[ search "cs-method"="GET" "sc-status"="2*" "cs-uri-stem"="*.php" | eval event_type="nesyrule_execution_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=5m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_execution_a",_sigma_event_time,null()))) as first_nesyrule_execution_a min(eval(if(event_type="nesyrule_execution_b",_sigma_event_time,null()))) as first_nesyrule_execution_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_execution_a < first_nesyrule_execution_b
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: cpu:total_b9 user_b0
+
+
+// nesyrule correlation: credential_access
+| multisearch
+[ search "cs-method"="GET" "sc-status"="2*" "cs-uri-stem"="*.php" | eval event_type="nesyrule_credential_access_a" ]
+[ search system.cpu.total.norm.pct>=0.9 system.cpu.user.norm.pct<0.1 | eval event_type="nesyrule_credential_access_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=60m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_credential_access_a",_sigma_event_time,null()))) as first_nesyrule_credential_access_a min(eval(if(event_type="nesyrule_credential_access_b",_sigma_event_time,null()))) as first_nesyrule_credential_access_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_credential_access_a < first_nesyrule_credential_access_b
+
+// atom: auth:su + <path> <u>:<u>
+"su" OR "+" | table host

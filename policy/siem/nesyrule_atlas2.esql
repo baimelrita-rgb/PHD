@@ -1,0 +1,25 @@
+// class: edr:net * out tcp 8080
+from * metadata _id, _index, _version | where to_lower(`Initiated`)=="true" and `DestinationPort`==8080
+
+// class: edr:mod user\*.exe *
+from * metadata _id, _index, _version | where `Image` rlike ".*(\\\\[uU][sS][eE][rR][sS]\\\\[^\\\\]+\\\\[^\\\\]+\\.[eE][xX][eE])"
+
+// class: edr:mod * mshta.exe
+from * metadata _id, _index, _version | where ends_with(to_lower(`ImageLoaded`), "\\mshta.exe")
+
+// class: edr:file * * user\temp\*.dat
+from * metadata _id, _index, _version | where to_lower(`TargetFilename`) like "*\\\\appdata\\\\local\\\\temp\\\\*" and ends_with(to_lower(`TargetFilename`), ".dat")
+
+// class: edr:file * * user\temp\*.zip
+from * metadata _id, _index, _version | where to_lower(`TargetFilename`) like "*\\\\appdata\\\\local\\\\temp\\\\*" and ends_with(to_lower(`TargetFilename`), ".zip")
+
+// class: edr:file * * user\temp\*.pyd
+from * metadata _id, _index, _version | where to_lower(`TargetFilename`) like "*\\\\appdata\\\\local\\\\temp\\\\*" and ends_with(to_lower(`TargetFilename`), ".pyd")
+
+// class: edr:mod user\downloads\*.exe *
+
+
+// nesyrule lateral_movement: >= 20 distinct ImageLoaded in edr:mod user\downloads\*.exe *
+from * metadata _id, _index, _version | where to_lower(`Image`) like "*\\\\users\\\\*" and to_lower(`Image`) like "*\\\\downloads\\\\*" and ends_with(to_lower(`Image`), ".exe")
+| eval timebucket=date_trunc(1minutes, @timestamp) | stats value_count=count_distinct(`ImageLoaded`) by timebucket, `host`
+| where value_count >= 20

@@ -1,0 +1,23 @@
+// class: edr:net * out tcp 8080
+Initiated:true AND DestinationPort:8080
+
+// class: edr:mod user\*.exe *
+Image:/.*(\\[uU][sS][eE][rR][sS]\\[^\\]+\\[^\\]+\.[eE][xX][eE])/
+
+// class: edr:mod * mshta.exe
+ImageLoaded:*\\mshta.exe
+
+// class: edr:file * * user\temp\*.dat
+TargetFilename:*\\AppData\\Local\\Temp\\* AND TargetFilename:*.dat
+
+// class: edr:file * * user\temp\*.zip
+TargetFilename:*\\AppData\\Local\\Temp\\* AND TargetFilename:*.zip
+
+// class: edr:file * * user\temp\*.pyd
+TargetFilename:*\\AppData\\Local\\Temp\\* AND TargetFilename:*.pyd
+
+// class: edr:mod user\downloads\*.exe *
+
+
+// nesyrule lateral_movement: >= 20 distinct ImageLoaded in edr:mod user\downloads\*.exe *
+{'query': {'bool': {'must': [{'query_string': {'query': '((Image:*\\\\Users\\\\* AND Image:*\\\\Downloads\\\\*) AND Image:*.exe)', 'analyze_wildcard': True}}, {'range': {'@timestamp': {'gte': 'now-60s'}}}]}}, 'aggs': {'by_host': {'terms': {'field': 'host', 'size': 10000}, 'aggs': {'distinct_values': {'cardinality': {'field': 'ImageLoaded'}}, 'count_check': {'bucket_selector': {'buckets_path': {'count': 'distinct_values'}, 'script': 'params.count >= 20'}}}}}, 'size': 0}

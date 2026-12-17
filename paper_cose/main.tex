@@ -181,6 +181,13 @@ schema, and they are validated after the fact. \sys{} is complementary: it learn
 \emph{logs}, with only period labels, selects them by their measured false-positive rate on the defender's benign
 traffic, and produces multi-stage correlation rules (ordered pairs, distinct-value counts) that report-to-rule
 generators rarely emit. A natural combination is to use generated rules as candidates for our budgeted selection.
+Earlier, worm-signature generators learned content signatures from suspicious and innocuous traffic pools:
+Autograph~\cite{kim2004autograph} and Polygraph~\cite{newsome2005polygraph} extract invariant byte tokens, conjunctions
+and token subsequences, Hamsa~\cite{li2006hamsa} gives attack-resilience guarantees for greedy token selection under an
+explicit false-positive bound, and Nemean~\cite{yegneswaran2005nemean} generates semantics-aware session signatures.
+Our selection problem is the same in spirit (a pool of weakly labelled positives, a benign pool and a false-positive
+budget), but the units are normalised log atoms and the signatures are multi-stage, host-scoped correlations rather
+than byte patterns in one flow.
 
 \paragraph*{Weak supervision and multiple-instance learning}
 Multiple-instance learning (MIL)~\cite{dietterich1997mil,ilse2018attention} learns from labels on bags of instances, the

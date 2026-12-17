@@ -250,7 +250,7 @@ def main():
     print("classes", len(cls), flush=True)
     if a.setting == "loto":
         data = {tb: S.load_tb(tb) for tb in TESTBEDS}
-        rob = {tb: (S.remap(A, Ms), tac) for tb, (A, tac) in data.items()}
+        rob = {tb: (S.remap(A, Ms), S.train_labels(tac)) for tb, (A, tac) in data.items()}
         folds = [(tb, [rob[x] for x in S.train_of(tb)], {tb: (S.remap(S.remap(data[tb][0], Mev), Ms), data[tb][1])}) for tb in TESTBEDS]
     else:
         from .transfer import load_v2, V2
@@ -261,9 +261,10 @@ def main():
         folds = [(f, [(S.remap(A, Msoft), tac) for A, tac in tr], {tb: (S.remap(A, Msoft), tac) for tb, (A, tac) in te.items()})
                  for f, tr, te in folds]
     R12, R123 = ("r1", "r2"), ("r1", "r2", "r3")
+    B = float(os.environ.get("NESY_BETA", "0.02"))  # FP budget sweep (recall vs alert-rate curve)
     variants = {  # kinds, budget, general, setcover
-        "base": (R12, 0.02, False, False), "lang": (R123, 0.02, False, False), "general": (R123, 0.02, True, False),
-        "set": (R123, 0.02, False, True), "set_general": (R123, 0.02, True, True), "relaxed_set": (R123, 0.10, True, True)}
+        "base": (R12, B, False, False), "lang": (R123, B, False, False), "general": (R123, B, True, False),
+        "set": (R123, B, False, True), "set_general": (R123, B, True, True), "relaxed_set": (R123, 0.10, True, True)}
     posts = [("none", 0), ("corr", 60), ("corr", 360), ("causal", 60), ("causal", 360)]
     NPRED = os.environ.get("NESY_NPRED", "") == "1"
     if NPRED:
@@ -310,6 +311,11 @@ def main():
                         with open(a.out, "a") as fh:
                             fh.write(json.dumps(dict(test=tb, tactic=t, tag=tag, rule=[list(r) for r in rs], desc=desc,
                                                      episodes_per_day=epd, **ev)) + "\n")
+                        if v == "set_general" and kind == "none":  # tactic-agnostic: any rule of the policy counts
+                            ev = S.evaluate_fire(G.any(1), tac, t)
+                            with open(a.out, "a") as fh:
+                                fh.write(json.dumps(dict(test=tb, tactic=t, tag=tag + "+any", episodes_per_day=epd,
+                                                         **ev)) + "\n")
         print(fold, f"{time.time()-t0:.0f}s", {t: [r[0] for r in rules[("set_general", t)]] for t in tactics}, flush=True)
 
 

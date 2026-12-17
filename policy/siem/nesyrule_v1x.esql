@@ -1,0 +1,19 @@
+// class: http_access:* * 4xx
+
+
+// nesyrule reconnaissance: >= 2 distinct cs-uri-stem in http_access:* * 4xx
+from * metadata _id, _index, _version | where starts_with(`sc-status`, "4")
+| eval timebucket=date_trunc(1minutes, @timestamp) | stats value_count=count_distinct(`cs-uri-stem`) by timebucket, `host`
+| where value_count >= 2
+
+// atom: audit:exec root ?>sshd -D -R
+from * metadata _id, _index, _version | where to_lower(`User`)=="root" and ends_with(to_lower(`Image`), "/sshd") and to_lower(`CommandLine`) like "*-d*" and to_lower(`CommandLine`) like "*-r*"
+
+// class: http_access:HEAD * 2xx
+from * metadata _id, _index, _version | where starts_with(`sc-status`, "2") and to_lower(`cs-method`)=="head"
+
+// class: audit:exec www bash>*
+from * metadata _id, _index, _version | where to_lower(`User`)=="www-data" and ends_with(to_lower(`ParentImage`), "/bash")
+
+// atom: audit:exec root dash>dash
+from * metadata _id, _index, _version | where to_lower(`User`)=="root" and ends_with(to_lower(`ParentImage`), "/dash") and ends_with(to_lower(`Image`), "/dash")
