@@ -1,0 +1,20 @@
+// class: edr:net * out tcp 8080
+any where Initiated:"true" and DestinationPort==8080
+
+// class: edr:mod user\*.exe *
+any where Image regex ".*(\\\\[uU][sS][eE][rR][sS]\\\\[^\\\\]+\\\\[^\\\\]+\\.[eE][xX][eE])"
+
+// class: edr:mod * mshta.exe
+any where ImageLoaded:"*\\mshta.exe"
+
+// class: edr:file * * user\temp\*.dat
+any where TargetFilename:"*\\AppData\\Local\\Temp\\*" and TargetFilename:"*.dat"
+
+// class: edr:file * * user\temp\*.zip
+any where TargetFilename:"*\\AppData\\Local\\Temp\\*" and TargetFilename:"*.zip"
+
+// class: edr:file * * user\temp\*.pyd
+any where TargetFilename:"*\\AppData\\Local\\Temp\\*" and TargetFilename:"*.pyd"
+
+// class: edr:mod user\downloads\*.exe *
+

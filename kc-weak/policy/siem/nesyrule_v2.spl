@@ -1,0 +1,91 @@
+// class: http_access:* * 4xx
+
+
+// nesyrule reconnaissance: >= 3 distinct cs-uri-stem in http_access:* * 4xx
+"sc-status"="4*"
+
+| bin _time span=1m
+| stats dc("cs-uri-stem") as value_count by _time host
+
+| search value_count >= 3
+
+// atom: http_access:POST /d0 4xx ua=*
+"cs-method"="POST" "sc-status"="4*" | table host
+
+// atom: http_access:GET /d0.pl 4xx ua=*
+"cs-method"="GET" "sc-status"="4*" "cs-uri-stem"="*.pl" | table host
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// nesyrule initial_access: http_error:php7:error:None [client <ip>] then http_access:GET /d3.php 2xx ua=*
+| multisearch
+[ search "php7" OR "error" OR "client" OR "script" OR "not" | eval event_type="nesyrule_initial_access_0_a" ]
+[ search "cs-method"="GET" "sc-status"="2*" "cs-uri-stem"="*.php" | eval event_type="nesyrule_initial_access_0_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=5m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_initial_access_0_a",_sigma_event_time,null()))) as first_nesyrule_initial_access_0_a min(eval(if(event_type="nesyrule_initial_access_0_b",_sigma_event_time,null()))) as first_nesyrule_initial_access_0_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_initial_access_0_a < first_nesyrule_initial_access_0_b
+
+// atom: http_error:negotiation:error:None [client <ip>] AH0: Negotiation: discovered
+
+
+// atom: http_access:POST /d0.php 2xx ua=*
+
+
+// nesyrule initial_access: http_error:negotiation:error:None [clien then http_access:POST /d0.php 2xx ua=*
+| multisearch
+[ search "negotiation" OR "error" OR "client" OR "AH0" OR "Negotiation" OR "discovered" | eval event_type="nesyrule_initial_access_1_a" ]
+[ search "cs-method"="POST" "sc-status"="2*" "cs-uri-stem"="*.php" | eval event_type="nesyrule_initial_access_1_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=5m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_initial_access_1_a",_sigma_event_time,null()))) as first_nesyrule_initial_access_1_a min(eval(if(event_type="nesyrule_initial_access_1_b",_sigma_event_time,null()))) as first_nesyrule_initial_access_1_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_initial_access_1_a < first_nesyrule_initial_access_1_b
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// nesyrule execution: http_error:php7:error:None [client <ip>] then http_access:GET /d3.php 2xx ua=*
+| multisearch
+[ search "php7" OR "error" OR "client" OR "script" OR "not" | eval event_type="nesyrule_execution_0_a" ]
+[ search "cs-method"="GET" "sc-status"="2*" "cs-uri-stem"="*.php" | eval event_type="nesyrule_execution_0_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=5m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_execution_0_a",_sigma_event_time,null()))) as first_nesyrule_execution_0_a min(eval(if(event_type="nesyrule_execution_0_b",_sigma_event_time,null()))) as first_nesyrule_execution_0_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_execution_0_a < first_nesyrule_execution_0_b
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: cpu:total_b9 user_b0
+
+
+// nesyrule credential_access: http_access:GET /d3.php 2xx ua=* then cpu:total_b9 user_b0
+| multisearch
+[ search "cs-method"="GET" "sc-status"="2*" "cs-uri-stem"="*.php" | eval event_type="nesyrule_credential_access_0_a" ]
+[ search system.cpu.total.norm.pct>=0.9 system.cpu.user.norm.pct<0.1 | eval event_type="nesyrule_credential_access_0_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=60m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_credential_access_0_a",_sigma_event_time,null()))) as first_nesyrule_credential_access_0_a min(eval(if(event_type="nesyrule_credential_access_0_b",_sigma_event_time,null()))) as first_nesyrule_credential_access_0_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_credential_access_0_a < first_nesyrule_credential_access_0_b
+
+// class: auth:su
+"su" | table host

@@ -6,45 +6,45 @@ Database file #1: references.bib
 Warning--empty pages in han2020unicorn
 Warning--empty pages in hassan2019nodoze
 Warning--empty pages in cai2026texts
-You've used 53 entries,
+You've used 58 entries,
             2952 wiz_defined-function locations,
-            990 strings with 16712 characters,
-and the built_in function-call counts, 20235 in all, are:
-= -- 1964
-> -- 653
-< -- 24
-+ -- 253
-- -- 200
-* -- 1371
-:= -- 2543
-add.period$ -- 87
-call.type$ -- 53
-change.case$ -- 55
+            1017 strings with 17674 characters,
+and the built_in function-call counts, 22265 in all, are:
+= -- 2164
+> -- 703
+< -- 28
++ -- 273
+- -- 215
+* -- 1482
+:= -- 2777
+add.period$ -- 94
+call.type$ -- 58
+change.case$ -- 61
 chr.to.int$ -- 0
-cite$ -- 56
-duplicate$ -- 706
-empty$ -- 2279
-format.name$ -- 246
-if$ -- 5321
+cite$ -- 61
+duplicate$ -- 789
+empty$ -- 2526
+format.name$ -- 265
+if$ -- 5878
 int.to.chr$ -- 0
-int.to.str$ -- 53
-missing$ -- 42
-newline$ -- 203
-num.names$ -- 53
-pop$ -- 397
+int.to.str$ -- 58
+missing$ -- 46
+newline$ -- 220
+num.names$ -- 58
+pop$ -- 443
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 1444
+skip$ -- 1605
 stack$ -- 0
-substring$ -- 1158
-swap$ -- 315
-text.length$ -- 24
+substring$ -- 1275
+swap$ -- 352
+text.length$ -- 28
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 3
-while$ -- 149
-width$ -- 55
-write$ -- 527
+while$ -- 166
+width$ -- 60
+write$ -- 576
 (There were 3 warnings)

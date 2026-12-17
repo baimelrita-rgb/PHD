@@ -1,0 +1,42 @@
+// class: sem128:7
+
+
+// class: sem128:5
+
+
+// class: sem128:53
+
+
+// atom: h1:reg dllhost.exe write_value hku\s-N-N-N-N-N-N-N\software\microsoft
+
+
+// atom: h1:proc user csrss.exe>conhost.exe <x>
+
+
+// nesyrule execution: h1:reg dllhost.exe write_value hku\s-N-N then h1:proc user csrss.exe>conhost.exe <x>
+sequence by host with maxspan=5m 
+ [any where Image:"*\\dllhost.exe" and TargetObject:"*s-------\\software\\microsoft*"] 
+ [any where ParentImage:"*\\csrss.exe" and Image:"*\\conhost.exe"] 
+
+// atom: h1:reg dllhost.exe write_value hku\s-N-N-N-N-N-N-N\software\microsoft
+
+
+// atom: h1:mod searchfilterhost.exe sxs.dll
+
+
+// nesyrule command_and_control: h1:reg dllhost.exe write_value hku\s-N-N then h1:mod searchfilterhost.exe sxs.dll
+sequence by host with maxspan=5m 
+ [any where Image:"*\\dllhost.exe" and TargetObject:"*s-------\\software\\microsoft*"] 
+ [any where Image:"*\\searchfilterhost.exe" and ImageLoaded:"*\\sxs.dll"] 
+
+// class: sem128:104
+
+
+// atom: h1:mod sysmon.exe user\*.exe
+any where Image:"*\\sysmon.exe" and ImageLoaded regex ".*(\\\\[uU][sS][eE][rR][sS]\\\\[^\\\\]+\\\\[^\\\\]+\\.[eE][xX][eE])"
+
+// atom: h1:file user\*.exe delete user\temp\*.zip
+any where Image regex ".*(\\\\[uU][sS][eE][rR][sS]\\\\[^\\\\]+\\\\[^\\\\]+\\.[eE][xX][eE])" and TargetFilename:"*\\AppData\\Local\\Temp\\*" and TargetFilename:"*.zip"
+
+// atom: h2:mod firefox.exe user\downloads\*.exe
+any where Image:"*\\firefox.exe" and (ImageLoaded:"*\\Users\\*" and ImageLoaded:"*\\Downloads\\*") and ImageLoaded:"*.exe"

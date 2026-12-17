@@ -10,6 +10,7 @@ from .post import postprocess, episodes_per_day
 
 
 def main():
+    import torch; torch.set_num_threads(1)   # avoid thread stalls on a loaded machine (results unchanged)
     ap = argparse.ArgumentParser(); ap.add_argument("--bag", type=int, default=10); ap.add_argument("--out", default="runs/post_mil.jsonl")
     a = ap.parse_args()
     S.BAG[0], S.BAG[1] = a.bag, max(1, a.bag // 2)
@@ -23,7 +24,7 @@ def main():
     Ms = S.column_map(S.strip_ua_name)
     Mev = S.column_map(S.ua_to_browser) @ (S.column_map(tool_sub) if tools else _sp.identity(len(S.NAMES), format="csr"))
     data = {tb: S.load_tb(tb) for tb in TESTBEDS}
-    rob = {tb: (S.remap(A, Ms), tac) for tb, (A, tac) in data.items()}
+    rob = {tb: (S.remap(A, Ms), S.train_labels(tac)) for tb, (A, tac) in data.items()}
     posts = [("none", 0), ("corr", 60), ("corr", 360), ("causal", 60), ("causal", 360)]
     budgets = [0.02, 0.005, 0.0]
     for test in TESTBEDS:
@@ -45,10 +46,13 @@ def main():
                 G = postprocess(F, kind, H)
                 epd = episodes_per_day(G.any(1), benign)
                 for j, t in enumerate(tactics):
-                    ev = S.evaluate_fire(G[:, j], tac, t)
-                    if ev:
+                    for tagx, f in (("", G[:, j]), ("+any", G.any(1))):
+                      if tagx and kind != "none":
+                        continue
+                      ev = S.evaluate_fire(f, tac, t)
+                      if ev:
                         with open(a.out, "a") as fh:
-                            fh.write(json.dumps(dict(test=test, tactic=t, tag=f"mil{bud:g}|{kind}{H if H else ''}", episodes_per_day=epd, **ev)) + "\n")
+                            fh.write(json.dumps(dict(test=test, tactic=t, tag=f"mil{bud:g}|{kind}{H if H else ''}{tagx}", episodes_per_day=epd, **ev)) + "\n")
         print(test, "done", flush=True)
 
 

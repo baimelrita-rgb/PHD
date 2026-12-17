@@ -1,0 +1,23 @@
+// class: http_access:* * 4xx
+
+
+// nesyrule reconnaissance: >= 2 distinct cs-uri-stem in http_access:* * 4xx
+{'query': {'bool': {'must': [{'query_string': {'query': '(sc-status:4*)', 'analyze_wildcard': True}}, {'range': {'@timestamp': {'gte': 'now-60s'}}}]}}, 'aggs': {'by_host': {'terms': {'field': 'host', 'size': 10000}, 'aggs': {'distinct_values': {'cardinality': {'field': 'cs-uri-stem'}}, 'count_check': {'bucket_selector': {'buckets_path': {'count': 'distinct_values'}, 'script': 'params.count >= 2'}}}}}, 'size': 0}
+
+// atom: audit:exec root ?>sshd -D -R
+User:root AND Image:*\/sshd AND (CommandLine:*\-D* AND CommandLine:*\-R*)
+
+// class: http_access:HEAD * 2xx
+sc-status:2* AND cs-method:HEAD
+
+// class: audit:exec www bash>*
+User:www\-data AND ParentImage:*\/bash
+
+// atom: audit:exec root dash>dash
+User:root AND ParentImage:*\/dash AND Image:*\/dash
+
+// atom: syslog:HORDE [<u>] PHP ERROR: Cannot modify header information
+
+
+// atom: syslog:HORDE [<u>] FAILED LOGIN for <u> to horde
+

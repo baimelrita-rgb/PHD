@@ -1,0 +1,14 @@
+// atom: http_access:POST /d0 4xx ua=*
+from * metadata _id, _index, _version | where to_lower(`cs-method`)=="post" and starts_with(`sc-status`, "4")
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: cpu:total_b9 user_b0
+

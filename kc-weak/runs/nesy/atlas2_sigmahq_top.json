@@ -1,0 +1,127 @@
+[
+ [
+  "Potential Vcruntime140 DLL Sideloading",
+  3,
+  71
+ ],
+ [
+  "Python Initiated Connection",
+  2,
+  21
+ ],
+ [
+  "Potential Network Sniffing Activity Using Network Tools",
+  2,
+  20
+ ],
+ [
+  "Windows Registry Trust Record Modification",
+  2,
+  16
+ ],
+ [
+  "EVTX Created In Uncommon Location",
+  2,
+  15
+ ],
+ [
+  "Office Application Initiated Network Connection Over Uncommon Ports",
+  2,
+  8
+ ],
+ [
+  "Potential Persistence Attempt Via Run Keys Using Reg.EXE",
+  2,
+  6
+ ],
+ [
+  "Direct Autorun Keys Modification",
+  2,
+  6
+ ],
+ [
+  "Potential WWlib.DLL Sideloading",
+  2,
+  5
+ ],
+ [
+  "Potential System DLL Sideloading From Non System Locations",
+  3,
+  5
+ ],
+ [
+  "New Connection Initiated To Potential Dead Drop Resolver Domain",
+  3,
+  5
+ ],
+ [
+  "File With Uncommon Extension Created By An Office Application",
+  3,
+  5
+ ],
+ [
+  "Potential Configuration And Service Reconnaissance Via Reg.EXE",
+  2,
+  4
+ ],
+ [
+  "Suspicious Microsoft Office Child Process",
+  3,
+  4
+ ],
+ [
+  "Potential Binary Or Script Dropper Via PowerShell",
+  2,
+  4
+ ],
+ [
+  "Potential LethalHTA Technique Execution",
+  3,
+  4
+ ],
+ [
+  "Non Interactive PowerShell Process Spawned",
+  1,
+  4
+ ],
+ [
+  "Suspicious PowerShell Parent Process",
+  3,
+  4
+ ],
+ [
+  "Dynamic CSharp Compile Artefact",
+  1,
+  3
+ ],
+ [
+  "Potentially Suspicious Regsvr32 HTTP/FTP Pattern",
+  2,
+  3
+ ],
+ [
+  "Network Connection Initiated By Regsvr32.EXE",
+  2,
+  3
+ ],
+ [
+  "Remote DLL Load Via Rundll32.EXE",
+  2,
+  2
+ ],
+ [
+  "Potentially Suspicious Desktop Background Change Via Registry",
+  2,
+  2
+ ],
+ [
+  "Legitimate Application Writing Files In Uncommon Location",
+  3,
+  2
+ ],
+ [
+  "Gzip Archive Decode Via PowerShell",
+  2,
+  2
+ ]
+]

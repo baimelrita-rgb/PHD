@@ -1,0 +1,38 @@
+// class: http_access:* * 4xx
+
+
+// nesyrule reconnaissance: >= 3 distinct cs-uri-stem in http_access:* * 4xx
+{'query': {'bool': {'must': [{'query_string': {'query': '(sc-status:4*)', 'analyze_wildcard': True}}, {'range': {'@timestamp': {'gte': 'now-60s'}}}]}}, 'aggs': {'by_host': {'terms': {'field': 'host', 'size': 10000}, 'aggs': {'distinct_values': {'cardinality': {'field': 'cs-uri-stem'}}, 'count_check': {'bucket_selector': {'buckets_path': {'count': 'distinct_values'}, 'script': 'params.count >= 3'}}}}}, 'size': 0}
+
+// atom: http_access:POST /d0 4xx ua=*
+cs-method:POST AND sc-status:4*
+
+// atom: http_access:GET /d0.pl 4xx ua=*
+cs-method:GET AND sc-status:4* AND cs-uri-stem:*.pl
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_error:negotiation:error:None [client <ip>] AH0: Negotiation: discovered
+
+
+// atom: http_access:POST /d0.php 2xx ua=*
+
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: cpu:total_b9 user_b0
+
+
+// class: auth:su
+*su*

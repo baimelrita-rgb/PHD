@@ -1,7 +1,6 @@
 Dear Editors of Computers & Security,
 
-We submit the manuscript "Learning Deployable Multi-Stage Detection Rules from Weakly-Labeled Logs with Neural
-Perception and Symbolic Temporal Logic" for consideration as a full research article.
+We submit the manuscript "Learning Multi-Stage Sigma Correlation Rules from Weakly-Labeled Logs" for consideration as a full research article.
 
 Security operations centers rely on hand-written correlation rules, and the rules that capture multi-stage attacks are
 the hardest to write. Machine-learned detectors promise to remove this burden but need labels defenders do not have,
@@ -14,10 +13,15 @@ The main findings are:
   alert episodes per day; a neural multiple-instance detector trained on the same labels finds 42% at a matched alarm
   rate (12/12 testbeds, p = 0.0005) and needs 30-460x more alert episodes to reach the same recall.
 - On an independent Windows dataset with real benign use (ATLASv2), rules learned on one exploit family detect 69% of
-  the attack windows of the other family, against 39% for the neural detector (10/10 scenarios, p = 0.002).
+  the attack windows of the other family, against at most 40% for linear, attention-based and tree-based detectors
+  trained on the same labels (10/10 scenarios, Holm-adjusted p < 0.05).
+- The learned rules match the 1,798-rule SigmaHQ community library at two thirds of its alert volume, name the
+  attack stage, which the library does for only 28% of attack windows, and far exceed the alerts of the
+  commercial EDR that recorded the data.
 - Rules over general event classes are robust to tool substitution, and an observability analysis shows that the
   remaining errors stem from what the logs record rather than from the weak supervision.
-- Every learned policy is exported as standard Sigma correlation rules and validates with pySigma.
+- Every learned policy is exported as standard Sigma correlation rules, validates with pySigma, and converts to
+  Splunk SPL with the official backend; conclusions are stable under perturbed training labels.
 
 We believe the work fits the journal's focus on practical, evidence-based security: it addresses detection
 engineering in SOCs, reports alert rates alongside detection rates, and releases deployable artifacts. All datasets

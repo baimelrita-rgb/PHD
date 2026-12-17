@@ -47,6 +47,33 @@ def load_tb(tb):
     return A, tac
 
 
+def train_labels(tac):
+    """Label-sensitivity perturbations applied to TRAINING labels only (NESY_LABEL); test labels stay as annotated.
+    dilK: every tactic label widened by +-K windows; shiftK: labels K windows late; dropP: P% of each tactic's
+    labelled episodes (maximal runs of labelled windows) removed, i.e. stages the annotator missed."""
+    lab = os.environ.get("NESY_LABEL", "")
+    if not lab:
+        return tac
+    tac, src = tac.copy(), tac.copy()
+    if lab.startswith("dil"):
+        for d in range(1, int(lab[3:]) + 1):
+            tac[d:] |= src[:-d]; tac[:-d] |= src[d:]
+    elif lab.startswith("shift"):
+        k = int(lab[5:]); tac[:] = 0; tac[k:] = src[:-k]
+    elif lab.startswith("drop"):
+        rng = np.random.default_rng(int(src.sum()))
+        for j in range(tac.shape[1]):
+            y = src[:, j] > 0
+            starts = np.where(y & ~np.r_[False, y[:-1]])[0]
+            for s0 in starts:
+                if rng.random() < int(lab[4:]) / 100:
+                    e = s0
+                    while e < len(y) and y[e]:
+                        e += 1
+                    tac[s0:e, j] = 0
+    return tac
+
+
 BAG = [60, 30]
 AMAL = {}
 

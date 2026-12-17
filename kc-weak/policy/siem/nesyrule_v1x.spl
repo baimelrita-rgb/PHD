@@ -1,0 +1,40 @@
+// class: http_access:* * 4xx
+
+
+// nesyrule reconnaissance: >= 2 distinct cs-uri-stem in http_access:* * 4xx
+"sc-status"="4*"
+
+| bin _time span=1m
+| stats dc("cs-uri-stem") as value_count by _time host
+
+| search value_count >= 2
+
+// atom: audit:exec root ?>sshd -D -R
+User="root" Image="*/sshd" CommandLine="*-D*" CommandLine="*-R*" | table host
+
+// class: http_access:HEAD * 2xx
+"sc-status"="2*" "cs-method"="HEAD" | table host
+
+// class: audit:exec www bash>*
+User="www-data" ParentImage="*/bash" | table host
+
+// atom: audit:exec root dash>dash
+User="root" ParentImage="*/dash" Image="*/dash" | table host
+
+// atom: syslog:HORDE [<u>] PHP ERROR: Cannot modify header information
+
+
+// atom: syslog:HORDE [<u>] FAILED LOGIN for <u> to horde
+
+
+// nesyrule credential_access: syslog:HORDE [<u>] PHP ERROR: Cannot mod then syslog:HORDE [<u>] FAILED LOGIN for <u> 
+| multisearch
+[ search "HORDE" OR "PHP" OR "ERROR" OR "Cannot" OR "modify" OR "header" | eval event_type="nesyrule_credential_access_0_a" ]
+[ search "HORDE" OR "FAILED" OR "LOGIN" OR "for" OR "to" OR "horde" | eval event_type="nesyrule_credential_access_0_b" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=5m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="nesyrule_credential_access_0_a",_sigma_event_time,null()))) as first_nesyrule_credential_access_0_a min(eval(if(event_type="nesyrule_credential_access_0_b",_sigma_event_time,null()))) as first_nesyrule_credential_access_0_b by _time host
+
+| search event_type_count >= 2
+| where first_nesyrule_credential_access_0_a < first_nesyrule_credential_access_0_b

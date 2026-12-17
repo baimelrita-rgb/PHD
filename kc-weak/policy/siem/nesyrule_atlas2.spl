@@ -1,0 +1,29 @@
+// class: edr:net * out tcp 8080
+Initiated="true" DestinationPort=8080 | table host
+
+// class: edr:mod user\*.exe *
+*
+| regex Image="(?i)\\\\Users\\\\[^\\\\]+\\\\[^\\\\]+\\.exe$" | table host
+
+// class: edr:mod * mshta.exe
+ImageLoaded="*\\mshta.exe" | table host
+
+// class: edr:file * * user\temp\*.dat
+TargetFilename="*\\AppData\\Local\\Temp\\*" TargetFilename="*.dat" | table host
+
+// class: edr:file * * user\temp\*.zip
+TargetFilename="*\\AppData\\Local\\Temp\\*" TargetFilename="*.zip" | table host
+
+// class: edr:file * * user\temp\*.pyd
+TargetFilename="*\\AppData\\Local\\Temp\\*" TargetFilename="*.pyd" | table host
+
+// class: edr:mod user\downloads\*.exe *
+
+
+// nesyrule lateral_movement: >= 20 distinct ImageLoaded in edr:mod user\downloads\*.exe *
+Image="*\\Users\\*" Image="*\\Downloads\\*" Image="*.exe"
+
+| bin _time span=1m
+| stats dc(ImageLoaded) as value_count by _time host
+
+| search value_count >= 20

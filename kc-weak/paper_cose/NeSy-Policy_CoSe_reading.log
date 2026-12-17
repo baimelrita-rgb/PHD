@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.16)  17 DEC 2026 17:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.16)  17 DEC 2026 21:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -721,6 +721,12 @@ File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
 zlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@layerbox@background=\box77
+\pgf@layerboxsaved@background=\box78
+)
 LaTeX Font Info:    Trying to load font information for T1+lmr on input line 29
 .
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
@@ -750,7 +756,7 @@ LaTeX Font Info:    ... okay on input line 29.
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count346
 \scratchdimen=\dimen295
-\scratchbox=\box77
+\scratchbox=\box79
 \nofMPsegments=\count347
 \nofMParguments=\count348
 \everyMPshowfont=\toks46
@@ -796,52 +802,48 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 5
-5.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 6
+9.
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
-5.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 6
+9.
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-55.
+69.
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-55.
+69.
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 55.
+(Font)              <9> on input line 69.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 55.
+(Font)              <6> on input line 69.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 55.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 55.
+(Font)              <5> on input line 69.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 69.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 55.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 69.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 67.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 67.
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 6
-7.
+9.
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -849,6 +851,10 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 69.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 69.
 
 Overfull \hbox (2.43333pt too wide) has occurred while \output is active
 [] 
@@ -856,38 +862,43 @@ Overfull \hbox (2.43333pt too wide) has occurred while \output is active
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 67.
+(hyperref)                removing `\<def>-command' on input line 69.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\cnotenum' on input line 67.
+(hyperref)                removing `\cnotenum' on input line 69.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 67.
+(hyperref)                removing `\<def>-command' on input line 69.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@corref' on input line 67.
+(hyperref)                removing `\@corref' on input line 69.
 
 [1
 
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
-dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/sha
-re/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/
-lm-rm.enc}] [2]
+dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}] [2]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
-22.
+25.
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [3{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}] [4] [5]
 
 LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
-(Font)              using `T1/lmr/bx/n' instead on input line 228.
+(Font)              using `T1/lmr/bx/n' instead on input line 239.
 
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 270.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 270.
+Package microtype Info: Character `029' is missing
+(microtype)             in font `T1/lmr/m/sc/9'.
+(microtype)             Ignoring protrusion settings for this character.
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 2
-54.
+80.
 (/usr/share/texmf/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -895,123 +906,144 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package microtype Info: Character `029' is missing
-(microtype)             in font `T1/lmr/m/sc/9'.
-(microtype)             Ignoring protrusion settings for this character.
-[6
+[6{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/en
+c/dvips/lm/lm-rm.enc}] [7
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.265 \item \rtwo
-                 $(a,b,D)$: $b$ occurs in $w$ and $a$ occurred on the same h...
-] [7]
+l.302 
+      ]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 304.
+put line 320.
 [8] [9
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.387 
-      ] [10] [11]
-Package microtype Info: Character `029' is missing
-(microtype)             in font `T1/lmr/m/sc/8'.
-(microtype)             Ignoring protrusion settings for this character.
-<figs/pareto.pdf, id=375, 245.718pt x 166.22101pt>
-File: figs/pareto.pdf Graphic file (type pdf)
-<use figs/pareto.pdf>
-Package pdftex.def Info: figs/pareto.pdf  used on input line 479.
-(pdftex.def)             Requested size: 223.19824pt x 150.99501pt.
-[12
 pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.493 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+l.425 
+      ] [10
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.493 
-       <./figs/pareto.pdf>] [13
+l.445 
+      ] [11] [12]
+Package microtype Info: Character `029' is missing
+(microtype)             in font `T1/lmr/m/sc/8'.
+(microtype)             Ignoring protrusion settings for this character.
+<figs/pareto.pdf, id=387, 245.718pt x 166.22101pt>
+File: figs/pareto.pdf Graphic file (type pdf)
+<use figs/pareto.pdf>
+Package pdftex.def Info: figs/pareto.pdf  used on input line 539.
+(pdftex.def)             Requested size: 223.19824pt x 150.99501pt.
+[13
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.545 
+l.553 
       ] [14
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.631 \end{table}
+                  <./figs/pareto.pdf>] [15
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.595 
-      ]
-<figs/tools.pdf, id=453, 245.718pt x 144.54pt>
+l.645 T
+       ool substitution separates general from specific rules. Every command...
+]
+<figs/tools.pdf, id=468, 245.718pt x 144.54pt>
 File: figs/tools.pdf Graphic file (type pdf)
 <use figs/tools.pdf>
-Package pdftex.def Info: figs/tools.pdf  used on input line 621.
+Package pdftex.def Info: figs/tools.pdf  used on input line 681.
 (pdftex.def)             Requested size: 223.19824pt x 131.3pt.
-[15
+[16
 pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.645 
+l.705 
+      ] [17
+pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.705 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.645 
-       <./figs/tools.pdf>] [16]
-<figs/ceiling.pdf, id=525, 505.89pt x 137.313pt>
+l.705 
+       <./figs/tools.pdf>] [18]
+<figs/atlas_curve.pdf, id=547, 505.89pt x 361.35pt>
+File: figs/atlas_curve.pdf Graphic file (type pdf)
+<use figs/atlas_curve.pdf>
+Package pdftex.def Info: figs/atlas_curve.pdf  used on input line 796.
+(pdftex.def)             Requested size: 360.0pt x 257.14474pt.
+<figs/ceiling.pdf, id=549, 505.89pt x 137.313pt>
 File: figs/ceiling.pdf Graphic file (type pdf)
 <use figs/ceiling.pdf>
-Package pdftex.def Info: figs/ceiling.pdf  used on input line 691.
+Package pdftex.def Info: figs/ceiling.pdf  used on input line 817.
 (pdftex.def)             Requested size: 360.0pt x 97.715pt.
-[17
-pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
- been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.711 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.711 
-       <./figs/ceiling.pdf>] [18] [19] [20] [21]
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 844.
-(./policy_atlas2.yml [22]) (./policy_v1x.yml [23] [24]) (./NeSy-Policy_CoSe_rea
-ding.bbl [25
+[19] [20
 pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.11 
-     ] [26] [27] [28]
+l.842 
+      ] [21
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.855 
+       <./figs/atlas_curve.pdf>] [22
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.877 
+       <./figs/ceiling.pdf>] [23] [24] [25]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 994.
+(./policy_atlas2.yml [26] [27]) (./policy_v1x.yml [28] [29]) (./NeSy-Policy_CoS
+e_reading.bbl [30
+pdfTeX warning (ext4): destination with the same identifier (name{table.7}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.23 
+     ] [31] [32] [33]
 Underfull \hbox (badness 10000) in paragraph at lines 215--221
 \T1/lmr/m/n/10.95 (+20) URL []$\T1/lmtt/m/n/10.95 https : / / www . usenix . or
 g / conference / usenixsecurity26 /
  []
 
-[29] [30]
-Underfull \hbox (badness 10000) in paragraph at lines 310--316
+[34] [35]
+Underfull \hbox (badness 10000) in paragraph at lines 335--341
 \T1/lmr/m/n/10.95 (+20) URL []$\T1/lmtt/m/n/10.95 https : / / www . usenix . or
 g / conference / usenixsecurity21 /
  []
 
 
-Underfull \hbox (badness 1215) in paragraph at lines 318--322
+Underfull \hbox (badness 1215) in paragraph at lines 343--347
 \T1/lmr/m/n/10.95 (+20) la-bels for in-tru-sion de-tec-tion datasets, []$\T1/lm
 tt/m/n/10.95 https : / / bitbucket . org /
  []
 
-) [31] (./NeSy-Policy_CoSe_reading.aux)
+
+Underfull \hbox (badness 1496) in paragraph at lines 360--362
+[]\T1/lmr/m/n/10.95 (+20) SigmaHQ, Sigma rule repos-i-tory, []$\T1/lmtt/m/n/10.
+95 https : / / github . com / SigmaHQ /
+ []
+
+) [36] (./NeSy-Policy_CoSe_reading.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1021,14 +1053,14 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `NeSy-Policy_CoSe_reading.out' has not change
 d.
-(rerunfilecheck)             Checksum: 161420D6A6834023FF2973932444A519;4582.
+(rerunfilecheck)             Checksum: BB13BFBAB7F4ECFEBF96B3F988D278D1;4574.
  ) 
 Here is how much of TeX's memory you used:
- 27369 strings out of 476106
- 491400 string characters out of 5793932
- 2230975 words of memory out of 5000000
- 48268 multiletter control sequences out of 15000+600000
- 657977 words of font info for 231 fonts, out of 8000000 for 9000
+ 27534 strings out of 476106
+ 495453 string characters out of 5793932
+ 2260975 words of memory out of 5000000
+ 48404 multiletter control sequences out of 15000+600000
+ 662136 words of font info for 243 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,11n,87p,1021b,2078s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
@@ -1041,20 +1073,18 @@ fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr5.pf
 b></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type
 1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/sha
 re/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/
-lm/lmri7.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texm
-f/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmss1
-0.pfb></usr/share/texmf/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf/fonts
-/type1/public/lm/lmss9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb><
-/usr/share/texmf/fonts/type1/public/lm/lmsy5.pfb></usr/share/texmf/fonts/type1/
-public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/sha
-re/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/l
-m/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/share/texm
-f/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti
-10.pfb>
-Output written on NeSy-Policy_CoSe_reading.pdf (31 pages, 668430 bytes).
+lm/lmri7.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texm
+f/fonts/type1/public/lm/lmss10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss
+9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/font
+s/type1/public/lm/lmsy5.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb><
+/usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/sh
+are/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/share/texmf/fonts/type1/public/
+lm/lmtt9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb>
+Output written on NeSy-Policy_CoSe_reading.pdf (36 pages, 675017 bytes).
 PDF statistics:
- 1111 PDF objects out of 1200 (max. 8388607)
- 876 compressed objects within 9 object streams
- 350 named destinations out of 1000 (max. 500000)
- 55524 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 1231 PDF objects out of 1440 (max. 8388607)
+ 926 compressed objects within 10 object streams
+ 368 named destinations out of 1000 (max. 500000)
+ 57577 words of extra memory for PDF output out of 61914 (max. 10000000)
 

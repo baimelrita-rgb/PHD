@@ -1,0 +1,26 @@
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+*php7* OR *error* OR *client* OR *script* OR *not*
+
+// atom: http_access:POST /d0 4xx ua=*
+cs-method:POST AND sc-status:4*
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_error:php7:error:None [client <ip>] script '<path>' not
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: http_access:GET /d3.php 2xx ua=*
+
+
+// atom: cpu:total_b9 user_b0
+
+
+// atom: auth:su + <path> <u>:<u>
+*su* OR *\+*

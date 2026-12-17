@@ -1,0 +1,12 @@
+# NeSy-Policy (paper_cose) — versions used for the reported runs (Python 3.13)
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.10.0
+pandas==3.0.5
+pyyaml==6.0.5
+torch==2.15.0          # attention-MIL baseline and linear MIL (CPU is sufficient)
+fastembed==0.10.0        # BGE-small-en-v1.5 atom embeddings (neural classes)
+pysigma==2.5.0
+pysigma-backend-splunk==3.3.0
+pysigma-backend-elasticsearch==2.3.0
+remotezip              # scripts/fetch_ait.py (range reads from Zenodo)

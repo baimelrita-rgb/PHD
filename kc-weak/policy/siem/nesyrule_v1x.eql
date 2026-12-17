@@ -1,0 +1,14 @@
+// class: http_access:* * 4xx
+
+
+// atom: audit:exec root ?>sshd -D -R
+any where User:"root" and Image:"*/sshd" and (CommandLine:"*-D*" and CommandLine:"*-R*")
+
+// class: http_access:HEAD * 2xx
+any where `sc-status`:"2*" and `cs-method`:"HEAD"
+
+// class: audit:exec www bash>*
+any where User:"www-data" and ParentImage:"*/bash"
+
+// atom: audit:exec root dash>dash
+any where User:"root" and ParentImage:"*/dash" and Image:"*/dash"
