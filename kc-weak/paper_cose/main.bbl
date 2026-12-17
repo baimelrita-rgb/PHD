@@ -1,0 +1,334 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{sigmaspec}
+{SigmaHQ}, Sigma specification, version 2.0 (including sigma correlation
+  rules), \url{https://github.com/SigmaHQ/sigma-specification} (2024).
+
+\bibitem{sommer2010outside}
+R.~Sommer, V.~Paxson, Outside the closed world: On using machine learning for
+  network intrusion detection, in: 2010 IEEE Symposium on Security and Privacy,
+  2010, pp. 305--316.
+\newblock \href {https://doi.org/10.1109/SP.2010.25}
+  {\path{doi:10.1109/SP.2010.25}}.
+
+\bibitem{arp2022dos}
+D.~Arp, E.~Quiring, F.~Pendlebury, A.~Warnecke, F.~Pierazzi, C.~Wressnegger,
+  L.~Cavallaro, K.~Rieck, Dos and don'ts of machine learning in computer
+  security, in: 31st USENIX Security Symposium, 2022, pp. 3971--3988.
+
+\bibitem{alahmadi2022falsepositives}
+B.~A. Alahmadi, L.~Axon, I.~Martinovic, 99\% false positives: A qualitative
+  study of {SOC} analysts' perspectives on security alarms, in: 31st USENIX
+  Security Symposium, 2022, pp. 2783--2800.
+
+\bibitem{milajerdi2019holmes}
+S.~M. Milajerdi, R.~Gjomemo, B.~Eshete, R.~Sekar, V.~N. Venkatakrishnan,
+  {HOLMES}: Real-time {APT} detection through correlation of suspicious
+  information flows, in: 2019 IEEE Symposium on Security and Privacy (SP),
+  IEEE, 2019, pp. 1137--1152.
+\newblock \href {https://doi.org/10.1109/SP.2019.00026}
+  {\path{doi:10.1109/SP.2019.00026}}.
+
+\bibitem{hossain2017sleuth}
+M.~N. Hossain, S.~M. Milajerdi, J.~Wang, B.~Eshete, R.~Gjomemo, R.~Sekar, S.~D.
+  Stoller, V.~N. Venkatakrishnan, {SLEUTH}: Real-time attack scenario
+  reconstruction from {COTS} audit data, in: 26th USENIX Security Symposium,
+  2017, pp. 487--504.
+
+\bibitem{han2020unicorn}
+X.~Han, T.~Pasquier, A.~Bates, J.~Mickens, M.~Seltzer, {UNICORN}: Runtime
+  provenance-based detector for advanced persistent threats, in: Network and
+  Distributed System Security Symposium (NDSS), 2020.
+\newblock \href {https://doi.org/10.14722/ndss.2020.24046}
+  {\path{doi:10.14722/ndss.2020.24046}}.
+
+\bibitem{zipperle2022provenance}
+M.~Zipperle, F.~Gottwalt, E.~Chang, T.~Dillon, Provenance-based intrusion
+  detection systems: A survey, ACM Computing Surveys 55~(7) (2022) 1--36.
+\newblock \href {https://doi.org/10.1145/3539605} {\path{doi:10.1145/3539605}}.
+
+\bibitem{strom2018attack}
+B.~E. Strom, A.~Applebaum, D.~P. Miller, K.~C. Nickels, A.~G. Pennington, C.~B.
+  Thomas, {MITRE ATT\&CK}: Design and philosophy, Tech. Rep. MP180360, The
+  MITRE Corporation (2018).
+
+\bibitem{reimers2019sbert}
+N.~Reimers, I.~Gurevych, {Sentence-BERT}: Sentence embeddings using {Siamese}
+  {BERT}-networks, in: Proceedings of the 2019 Conference on Empirical Methods
+  in Natural Language Processing (EMNLP-IJCNLP), 2019, pp. 3982--3992.
+\newblock \href {https://doi.org/10.18653/v1/D19-1410}
+  {\path{doi:10.18653/v1/D19-1410}}.
+
+\bibitem{xiao2024cpack}
+S.~Xiao, Z.~Liu, P.~Zhang, N.~Muennighoff, D.~Lian, J.-Y. Nie, {C-Pack}: Packed
+  resources for general {Chinese} embeddings, in: Proceedings of the 47th
+  International ACM SIGIR Conference on Research and Development in Information
+  Retrieval, 2024, pp. 641--649.
+\newblock \href {https://doi.org/10.1145/3626772.3657878}
+  {\path{doi:10.1145/3626772.3657878}}.
+
+\bibitem{scott2005neyman}
+C.~Scott, R.~Nowak, A {Neyman--Pearson} approach to statistical learning, IEEE
+  Transactions on Information Theory 51~(11) (2005) 3806--3819.
+\newblock \href {https://doi.org/10.1109/TIT.2005.856955}
+  {\path{doi:10.1109/TIT.2005.856955}}.
+
+\bibitem{landauer2023maintainable}
+M.~Landauer, F.~Skopik, M.~Frank, W.~Hotwagner, M.~Wurzenberger, A.~Rauber,
+  Maintainable log datasets for evaluation of intrusion detection systems, IEEE
+  Transactions on Dependable and Secure Computing 20~(4) (2023) 3466--3482.
+\newblock \href {https://doi.org/10.1109/TDSC.2022.3201582}
+  {\path{doi:10.1109/TDSC.2022.3201582}}.
+
+\bibitem{landauer2021haveit}
+M.~Landauer, F.~Skopik, M.~Wurzenberger, W.~Hotwagner, A.~Rauber, Have it your
+  way: Generating customized log datasets with a model-driven simulation
+  testbed, IEEE Transactions on Reliability 70~(1) (2021) 402--415.
+\newblock \href {https://doi.org/10.1109/TR.2020.3031317}
+  {\path{doi:10.1109/TR.2020.3031317}}.
+
+\bibitem{riddle2023atlasv2}
+A.~Riddle, K.~Westfall, A.~Bates, {ATLASv2}: {ATLAS} attack engagements,
+  version 2, arXiv:2401.01341 (2023).
+\newblock \href {http://arxiv.org/abs/2401.01341} {\path{arXiv:2401.01341}}.
+
+\bibitem{pysigma}
+{SigmaHQ}, {pySigma}: Python library for parsing and converting sigma rules,
+  version 2.5.0, \url{https://github.com/SigmaHQ/pySigma} (2026).
+
+\bibitem{ning2002constructing}
+P.~Ning, Y.~Cui, D.~S. Reeves, Constructing attack scenarios through
+  correlation of intrusion alerts, in: Proceedings of the 9th ACM Conference on
+  Computer and Communications Security (CCS), 2002, pp. 245--254.
+\newblock \href {https://doi.org/10.1145/586110.586144}
+  {\path{doi:10.1145/586110.586144}}.
+
+\bibitem{valeur2004comprehensive}
+F.~Valeur, G.~Vigna, C.~Kruegel, R.~A. Kemmerer, A comprehensive approach to
+  intrusion detection alert correlation, IEEE Transactions on Dependable and
+  Secure Computing 1~(3) (2004) 146--169.
+\newblock \href {https://doi.org/10.1109/TDSC.2004.21}
+  {\path{doi:10.1109/TDSC.2004.21}}.
+
+\bibitem{wilkens2021kcsm}
+F.~Wilkens, F.~Ortmann, S.~Haas, M.~Vallentin, M.~Fischer, Multi-stage attack
+  detection via kill chain state machines, in: Proceedings of the 3rd Workshop
+  on Cyber-Security Arms Race (CYSARM), 2021, pp. 13--24.
+\newblock \href {https://doi.org/10.1145/3474374.3486918}
+  {\path{doi:10.1145/3474374.3486918}}.
+
+\bibitem{hutchins2011killchain}
+E.~M. Hutchins, M.~J. Cloppert, R.~M. Amin, Intelligence-driven computer
+  network defense informed by analysis of adversary campaigns and intrusion
+  kill chains, Tech. rep., Lockheed Martin Corporation (2011).
+
+\bibitem{landauer2024alertdata}
+M.~Landauer, F.~Skopik, M.~Wurzenberger, Introducing a new alert data set for
+  multi-step attack analysis, in: Proceedings of the 17th Cyber Security
+  Experimentation and Test Workshop (CSET), 2024, pp. 41--53.
+\newblock \href {https://doi.org/10.1145/3675741.3675748}
+  {\path{doi:10.1145/3675741.3675748}}.
+
+\bibitem{milajerdi2019poirot}
+S.~M. Milajerdi, B.~Eshete, R.~Gjomemo, V.~N. Venkatakrishnan, {POIROT}:
+  Aligning attack behavior with kernel audit records for cyber threat hunting,
+  in: Proceedings of the 2019 ACM SIGSAC Conference on Computer and
+  Communications Security (CCS), 2019, pp. 1795--1812.
+\newblock \href {https://doi.org/10.1145/3319535.3363217}
+  {\path{doi:10.1145/3319535.3363217}}.
+
+\bibitem{hassan2019nodoze}
+W.~U. Hassan, S.~Guo, D.~Li, Z.~Chen, K.~Jee, Z.~Li, A.~Bates, {NoDoze}:
+  Combatting threat alert fatigue with automated provenance triage, in: Network
+  and Distributed System Security Symposium (NDSS), 2019.
+\newblock \href {https://doi.org/10.14722/ndss.2019.23349}
+  {\path{doi:10.14722/ndss.2019.23349}}.
+
+\bibitem{hassan2020rapsheet}
+W.~U. Hassan, A.~Bates, D.~Marino, Tactical provenance analysis for endpoint
+  detection and response systems, in: 2020 IEEE Symposium on Security and
+  Privacy (SP), 2020, pp. 1172--1189.
+\newblock \href {https://doi.org/10.1109/SP40000.2020.00096}
+  {\path{doi:10.1109/SP40000.2020.00096}}.
+
+\bibitem{du2017deeplog}
+M.~Du, F.~Li, G.~Zheng, V.~Srikumar, {DeepLog}: Anomaly detection and diagnosis
+  from system logs through deep learning, in: Proceedings of the 2017 ACM
+  SIGSAC Conference on Computer and Communications Security (CCS), 2017, pp.
+  1285--1298.
+\newblock \href {https://doi.org/10.1145/3133956.3134015}
+  {\path{doi:10.1145/3133956.3134015}}.
+
+\bibitem{guo2021logbert}
+H.~Guo, S.~Yuan, X.~Wu, {LogBERT}: Log anomaly detection via {BERT}, in: 2021
+  International Joint Conference on Neural Networks (IJCNN), 2021, pp. 1--8.
+\newblock \href {https://doi.org/10.1109/IJCNN52387.2021.9534113}
+  {\path{doi:10.1109/IJCNN52387.2021.9534113}}.
+
+\bibitem{landauer2023dlsurvey}
+M.~Landauer, S.~Onder, F.~Skopik, M.~Wurzenberger, Deep learning for anomaly
+  detection in log data: A survey, Machine Learning with Applications 12 (2023)
+  100470.
+\newblock \href {https://doi.org/10.1016/j.mlwa.2023.100470}
+  {\path{doi:10.1016/j.mlwa.2023.100470}}.
+
+\bibitem{landauer2020clustering}
+M.~Landauer, F.~Skopik, M.~Wurzenberger, A.~Rauber, System log clustering
+  approaches for cyber security applications: A survey, Computers \& Security
+  92 (2020) 101739.
+\newblock \href {https://doi.org/10.1016/j.cose.2020.101739}
+  {\path{doi:10.1016/j.cose.2020.101739}}.
+
+\bibitem{lee1999datamining}
+W.~Lee, S.~J. Stolfo, K.~W. Mok, A data mining framework for building intrusion
+  detection models, in: Proceedings of the 1999 IEEE Symposium on Security and
+  Privacy, 1999, pp. 120--132.
+\newblock \href {https://doi.org/10.1109/SECPRI.1999.766909}
+  {\path{doi:10.1109/SECPRI.1999.766909}}.
+
+\bibitem{pei2001prefixspan}
+J.~Pei, J.~Han, B.~Mortazavi-Asl, H.~Pinto, Q.~Chen, U.~Dayal, M.-C. Hsu,
+  {PrefixSpan}: Mining sequential patterns efficiently by prefix-projected
+  pattern growth, in: Proceedings of the 17th International Conference on Data
+  Engineering (ICDE), 2001, pp. 215--224.
+\newblock \href {https://doi.org/10.1109/ICDE.2001.914830}
+  {\path{doi:10.1109/ICDE.2001.914830}}.
+
+\bibitem{cohen1995ripper}
+W.~W. Cohen, Fast effective rule induction, in: Proceedings of the Twelfth
+  International Conference on Machine Learning (ICML), 1995, pp. 115--123.
+\newblock \href {https://doi.org/10.1016/B978-1-55860-377-6.50023-2}
+  {\path{doi:10.1016/B978-1-55860-377-6.50023-2}}.
+
+\bibitem{cropper2022ilp30}
+A.~Cropper, S.~Duman{\v{c}}i{\'c}, Inductive logic programming at 30: A new
+  introduction, Journal of Artificial Intelligence Research 74 (2022) 765--850.
+\newblock \href {https://doi.org/10.1613/jair.1.13507}
+  {\path{doi:10.1613/jair.1.13507}}.
+
+\bibitem{cai2026texts}
+Y.~Cai, J.~Qiu, Q.~Li, D.~Cheng, L.~Chen,
+  \href{https://www.usenix.org/conference/usenixsecurity26/presentation/cai}{From
+  texts to rules: Generating {Sigma} rules with large language models from
+  cyber threat reports}, in: 35th USENIX Security Symposium (USENIX Security
+  26), USENIX Association, 2026.
+\newline\urlprefix\url{https://www.usenix.org/conference/usenixsecurity26/presentation/cai}
+
+\bibitem{schwartz2024llmcloudhunter}
+Y.~Schwartz, L.~Benshimol, D.~Mimran, Y.~Elovici, A.~Shabtai, {LLMCloudHunter}:
+  Harnessing {LLMs} for automated extraction of detection rules from
+  cloud-based {CTI}, arXiv:2407.05194 (2024).
+
+\bibitem{xu2024threatpilot}
+M.~Xu, H.~Wang, J.~Liu, X.~Li, Z.~Yu, W.~Han, {ThreatPilot}: Attack-driven
+  threat intelligence extraction, arXiv:2412.10872 (2024).
+
+\bibitem{ghaffarzadegan2026sigma}
+S.~Ghaffarzadegan, B.~Nour, M.~Pourzandi, M.~Debbabi, C.~Assi, From threat
+  intelligence to detection: Knowledge-driven enrichment and template-based
+  rule grounding for automated {Sigma} rule generation, arXiv:2608.19011
+  (2026).
+
+\bibitem{davaslioglu2026sigmahunter}
+K.~Davaslioglu, S.~Kompella, {Sigma-Hunter}: A domain-specific language model
+  for threat hunting and detection engineering, arXiv:2610.09007 (2026).
+
+\bibitem{dietterich1997mil}
+T.~G. Dietterich, R.~H. Lathrop, T.~Lozano-P{\'e}rez, Solving the multiple
+  instance problem with axis-parallel rectangles, Artificial Intelligence
+  89~(1--2) (1997) 31--71.
+\newblock \href {https://doi.org/10.1016/S0004-3702(96)00034-3}
+  {\path{doi:10.1016/S0004-3702(96)00034-3}}.
+
+\bibitem{ilse2018attention}
+M.~Ilse, J.~M. Tomczak, M.~Welling, Attention-based deep multiple instance
+  learning, in: Proceedings of the 35th International Conference on Machine
+  Learning (ICML), Vol.~80 of PMLR, 2018, pp. 2127--2136.
+
+\bibitem{ratner2017snorkel}
+A.~Ratner, S.~H. Bach, H.~Ehrenberg, J.~Fries, S.~Wu, C.~R{\'e}, Snorkel: Rapid
+  training data creation with weak supervision, Proceedings of the VLDB
+  Endowment 11~(3) (2017) 269--282.
+\newblock \href {https://doi.org/10.14778/3157794.3157797}
+  {\path{doi:10.14778/3157794.3157797}}.
+
+\bibitem{garcez2023thirdwave}
+A.~d'Avila Garcez, L.~C. Lamb, Neurosymbolic {AI}: The 3rd wave, Artificial
+  Intelligence Review 56 (2023) 12387--12406.
+\newblock \href {https://doi.org/10.1007/s10462-023-10448-w}
+  {\path{doi:10.1007/s10462-023-10448-w}}.
+
+\bibitem{manhaeve2018deepproblog}
+R.~Manhaeve, S.~Duman{\v{c}}i{\'c}, A.~Kimmig, T.~Demeester, L.~De~Raedt,
+  {DeepProbLog}: Neural probabilistic logic programming, in: Advances in Neural
+  Information Processing Systems 31 (NeurIPS), 2018, pp. 3749--3759.
+
+\bibitem{manhaeve2021deepproblog}
+R.~Manhaeve, S.~Duman{\v{c}}i{\'c}, A.~Kimmig, T.~Demeester, L.~De~Raedt,
+  Neural probabilistic logic programming in {DeepProbLog}, Artificial
+  Intelligence 298 (2021) 103504.
+\newblock \href {https://doi.org/10.1016/j.artint.2021.103504}
+  {\path{doi:10.1016/j.artint.2021.103504}}.
+
+\bibitem{li2023scallop}
+Z.~Li, J.~Huang, M.~Naik, Scallop: A language for neurosymbolic programming,
+  Proceedings of the ACM on Programming Languages 7~(PLDI) (2023) 1463--1487.
+\newblock \href {https://doi.org/10.1145/3591280} {\path{doi:10.1145/3591280}}.
+
+\bibitem{badreddine2022ltn}
+S.~Badreddine, A.~d'Avila Garcez, L.~Serafini, M.~Spranger, Logic tensor
+  networks, Artificial Intelligence 303 (2022) 103649.
+\newblock \href {https://doi.org/10.1016/j.artint.2021.103649}
+  {\path{doi:10.1016/j.artint.2021.103649}}.
+
+\bibitem{evans2018dilp}
+R.~Evans, E.~Grefenstette, Learning explanatory rules from noisy data, Journal
+  of Artificial Intelligence Research 61 (2018) 1--64.
+\newblock \href {https://doi.org/10.1613/jair.5714}
+  {\path{doi:10.1613/jair.5714}}.
+
+\bibitem{yang2017neurallp}
+F.~Yang, Z.~Yang, W.~W. Cohen, Differentiable learning of logical rules for
+  knowledge base reasoning, in: Advances in Neural Information Processing
+  Systems 30 (NeurIPS), 2017, pp. 2319--2328.
+
+\bibitem{rocktaschel2017ntp}
+T.~Rockt{\"a}schel, S.~Riedel, End-to-end differentiable proving, in: Advances
+  in Neural Information Processing Systems 30 (NeurIPS), 2017, pp. 3788--3800.
+
+\bibitem{cve201910149}
+{MITRE}, {CVE-2019-10149}: Exim 4.87--4.91 remote command execution in
+  deliver\_message(), \url{https://www.cve.org/CVERecord?id=CVE-2019-10149}
+  (2019).
+
+\bibitem{alsaheel2021atlas}
+A.~Alsaheel, Y.~Nan, S.~Ma, L.~Yu, G.~Walkup, Z.~B. Celik, X.~Zhang, D.~Xu,
+  \href{https://www.usenix.org/conference/usenixsecurity21/presentation/alsaheel}{{ATLAS}:
+  A sequence-based learning approach for attack investigation}, in: 30th USENIX
+  Security Symposium (USENIX Security 21), USENIX Association, 2021, pp.
+  3005--3022.
+\newline\urlprefix\url{https://www.usenix.org/conference/usenixsecurity21/presentation/alsaheel}
+
+\bibitem{reapr}
+{STS Lab, University of Illinois}, {REAPr}: Standardized ground truth labels
+  for intrusion detection datasets,
+  \url{https://bitbucket.org/sts-lab/reapr-ground-truth}, accessed 2026-12-17
+  (2023).
+
+\bibitem{wilcoxon1945}
+F.~Wilcoxon, Individual comparisons by ranking methods, Biometrics Bulletin
+  1~(6) (1945) 80--83.
+\newblock \href {https://doi.org/10.2307/3001968} {\path{doi:10.2307/3001968}}.
+
+\bibitem{efron1979bootstrap}
+B.~Efron, Bootstrap methods: Another look at the jackknife, The Annals of
+  Statistics 7~(1) (1979) 1--26.
+\newblock \href {https://doi.org/10.1214/aos/1176344552}
+  {\path{doi:10.1214/aos/1176344552}}.
+
+\end{thebibliography}
