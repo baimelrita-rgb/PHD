@@ -32,8 +32,14 @@
 
 \title{Learning Deployable Multi-Stage Detection Rules from Weakly-Labeled Logs with Neural Perception and Symbolic Temporal Logic}
 
-% Author information is removed for double-anonymized review; it is given on the separate title page.
-\author{Anonymous Authors}
+\author[a]{Margarita Baimel\corref{cor1}}
+\author[a]{Eduard Petlenkov}
+\author[b]{Dmitry Baimel}
+\cortext[cor1]{Corresponding author.}
+\affiliation[a]{organization={Department of Computer Systems, Tallinn University of Technology},
+  postcode={19086}, city={Tallinn}, country={Estonia}}
+\affiliation[b]{organization={Department of Electrical and Electronics Engineering, Shamoon College of Engineering},
+  postcode={84100}, city={Beer-Sheva}, country={Israel}}
 
 \begin{abstract}
 Security operations centers detect multi-stage attacks with hand-written correlation rules, which are slow to write,
@@ -803,17 +809,19 @@ General rules keep working when the attacker switches tools; on log sources with
 layer supplies such general classes without an expert, on high-volume endpoint telemetry it does not yet. Where the rules fail, the logs, not the learner, are the limit.
 
 \section*{CRediT authorship contribution statement}
-\textbf{[Author names to be added on the title page.]} Conceptualization; Methodology; Software; Validation; Formal
-analysis; Investigation; Data curation; Writing -- original draft; Writing -- review \& editing; Visualization.
+\textbf{Margarita Baimel:} Conceptualization, Methodology (research idea and system architecture), Investigation,
+Validation, Writing -- review \& editing. \textbf{Eduard Petlenkov:} Supervision, Writing -- review \& editing.
+\textbf{Dmitry Baimel:} Supervision, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have
 appeared to influence the work reported in this paper.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
-During the preparation of this work the authors used an AI assistant (Claude, Anthropic) to implement experiment code
-and to draft and edit text. After using this tool, the authors reviewed and edited the content as needed and take full
-responsibility for the content of the publication.
+The research idea and the system architecture are the authors' own (M.~Baimel). During the preparation of this work
+the authors used Claude Code (Anthropic), an AI coding assistant, to write the implementation and experiment code and
+to write and phrase the text of the manuscript. After using this tool, the authors reviewed and edited the content as
+needed and take full responsibility for the content of the publication.
 
 \section*{Data availability}
 All datasets used are public: AIT-LDS V2~\cite{landauer2023maintainable}, AIT-LDS V1.1~\cite{landauer2021haveit} and
