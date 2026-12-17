@@ -1,0 +1,6 @@
+Highlights
+- Multi-stage Sigma correlation rules are learned from period-level weak labels only
+- A false-positive budget selects rules by their measured alert rate on benign logs
+- Rules find 78% of attack-stage windows at 0.03 false alert episodes per day
+- Across exploit families, rules recall 69% vs. 39% for a neural MIL detector
+- Label-free neural event classes match expert classes on Linux, not on Windows EDR
