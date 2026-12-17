@@ -39,6 +39,10 @@
 \newlabel{sec:related}{{2}{4}{Background and Related Work}{section.2}{}}
 \citation{cai2026texts,schwartz2024llmcloudhunter,xu2024threatpilot,ghaffarzadegan2026sigma}
 \citation{davaslioglu2026sigmahunter}
+\citation{kim2004autograph}
+\citation{newsome2005polygraph}
+\citation{li2006hamsa}
+\citation{yegneswaran2005nemean}
 \citation{dietterich1997mil,ilse2018attention}
 \citation{ratner2017snorkel}
 \citation{garcez2023thirdwave}
@@ -48,99 +52,106 @@
 \citation{evans2018dilp}
 \citation{yang2017neurallp}
 \citation{rocktaschel2017ntp}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Problem Setting}{5}{section.3}\protected@file@percent }
-\newlabel{sec:problem}{{3}{5}{Problem Setting}{section.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of \textsc  {NeSy-Policy}{}. Log lines are normalized into label-free atoms. The neural layer embeds every atom and groups the vocabulary into semantic classes; the symbolic layer searches host-scoped temporal rules over atoms and classes that best explain the weak bag labels under a false-positive budget, and compiles them to Sigma.}}{6}{figure.1}\protected@file@percent }
-\newlabel{fig:overview}{{1}{6}{Overview of \sys {}. Log lines are normalized into label-free atoms. The neural layer embeds every atom and groups the vocabulary into semantic classes; the symbolic layer searches host-scoped temporal rules over atoms and classes that best explain the weak bag labels under a false-positive budget, and compiles them to Sigma}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Problem Setting}{6}{section.3}\protected@file@percent }
+\newlabel{sec:problem}{{3}{6}{Problem Setting}{section.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}\textsc  {NeSy-Policy}{}}{6}{section.4}\protected@file@percent }
 \newlabel{sec:method}{{4}{6}{\sys {}}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Rule language}{6}{subsection.4.1}\protected@file@percent }
 \citation{xiao2024cpack}
-\citation{cohen1995ripper}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of \textsc  {NeSy-Policy}{}. Log lines are normalized into label-free atoms. The neural layer embeds every atom and groups the vocabulary into semantic classes; the symbolic layer searches host-scoped temporal rules over atoms and classes that best explain the weak bag labels under a false-positive budget, and compiles them to Sigma.}}{7}{figure.1}\protected@file@percent }
+\newlabel{fig:overview}{{1}{7}{Overview of \sys {}. Log lines are normalized into label-free atoms. The neural layer embeds every atom and groups the vocabulary into semantic classes; the symbolic layer searches host-scoped temporal rules over atoms and classes that best explain the weak bag labels under a false-positive budget, and compiles them to Sigma}{figure.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Neural perception}{7}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Symbolic rule search under a false-positive budget}{7}{subsection.4.3}\protected@file@percent }
-\citation{li2023scallop}
+\citation{cohen1995ripper}
 \citation{sigmaspec}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Policy search for tactic $t$ (weak labels, FP budget)}}{8}{algorithm.1}\protected@file@percent }
-\newlabel{alg:search}{{1}{8}{Symbolic rule search under a false-positive budget}{algorithm.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Differentiable variant}{8}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}From rules to Sigma}{8}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Symbolic rule search under a false-positive budget}{8}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}From rules to Sigma}{8}{subsection.4.4}\protected@file@percent }
 \citation{cve201910149}
 \citation{cve201910149}
 \citation{landauer2023maintainable}
 \citation{landauer2021haveit}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The learned execution-stage policy (AIT-LDS V1.1 with auditing, expert classes, learned on all four testbeds), as exported to Sigma: any process the web-server user starts from \texttt  {bash}, or a root shell spawned from a shell (the result of the Exim privilege-escalation exploit~\cite  {cve201910149}). With neural classes the first rule becomes the learned ``web-shell command'' class, compiled into 39 explicit selections.}}{9}{figure.2}\protected@file@percent }
-\newlabel{fig:sigma}{{2}{9}{The learned execution-stage policy (AIT-LDS V1.1 with auditing, expert classes, learned on all four testbeds), as exported to Sigma: any process the web-server user starts from \texttt {bash}, or a root shell spawned from a shell (the result of the Exim privilege-escalation exploit~\cite {cve201910149}). With neural classes the first rule becomes the learned ``web-shell command'' class, compiled into 39 explicit selections}{figure.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup}{9}{section.5}\protected@file@percent }
-\newlabel{sec:setup}{{5}{9}{Experimental Setup}{section.5}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Policy search for tactic $t$ (weak labels, FP budget)}}{9}{algorithm.1}\protected@file@percent }
+\newlabel{alg:search}{{1}{9}{Symbolic rule search under a false-positive budget}{algorithm.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Conversion of the exported Sigma policies to SIEM queries with the official pySigma backends (rules converted / rules in policy; correlation rules count as one rule each).}}{9}{table.1}\protected@file@percent }
+\newlabel{tab:siem}{{1}{9}{Conversion of the exported Sigma policies to SIEM queries with the official pySigma backends (rules converted / rules in policy; correlation rules count as one rule each)}{table.1}{}}
 \citation{riddle2023atlasv2}
 \citation{alsaheel2021atlas}
 \citation{reapr}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The learned execution-stage policy (AIT-LDS V1.1 with auditing, expert classes, learned on all four testbeds), as exported to Sigma: any process the web-server user starts from \texttt  {bash}, or a root shell spawned from a shell (the result of the Exim privilege-escalation exploit~\cite  {cve201910149}). With neural classes the first rule becomes the learned ``web-shell command'' class, compiled into 39 explicit selections.}}{10}{figure.2}\protected@file@percent }
+\newlabel{fig:sigma}{{2}{10}{The learned execution-stage policy (AIT-LDS V1.1 with auditing, expert classes, learned on all four testbeds), as exported to Sigma: any process the web-server user starts from \texttt {bash}, or a root shell spawned from a shell (the result of the Exim privilege-escalation exploit~\cite {cve201910149}). With neural classes the first rule becomes the learned ``web-shell command'' class, compiled into 39 explicit selections}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup}{10}{section.5}\protected@file@percent }
+\newlabel{sec:setup}{{5}{10}{Experimental Setup}{section.5}{}}
 \citation{reapr}
 \citation{wilcoxon1945}
 \citation{efron1979bootstrap}
 \citation{dietterich1997mil}
 \citation{pei2001prefixspan}
+\citation{ilse2018attention}
+\citation{sigmahq}
 \citation{wilkens2021kcsm}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{11}{section.6}\protected@file@percent }
-\newlabel{sec:results}{{6}{11}{Results}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Rules versus a neural detector}{11}{subsection.6.1}\protected@file@percent }
-\newlabel{sec:main}{{6.1}{11}{Rules versus a neural detector}{subsection.6.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Pooled comparison over 12 testbeds (AIT-LDS V2, 8; V1.1 with auditing, 4). Unit: testbed. CI: 95\% bootstrap over testbeds; $p$: Wilcoxon signed-rank; W/L: testbeds where \textsc  {NeSy-Policy}{} is better/worse.}}{12}{table.1}\protected@file@percent }
-\newlabel{tab:main}{{1}{12}{Pooled comparison over 12 testbeds (AIT-LDS V2, 8; V1.1 with auditing, 4). Unit: testbed. CI: 95\% bootstrap over testbeds; $p$: Wilcoxon signed-rank; W/L: testbeds where \sys {} is better/worse}{table.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Recall versus benign alert episodes per day (log scale), pooled over 12 testbeds. Grey: the MIL detector at three calibrations, with and without causal kill-chain filtering. Rules with expert and with neural classes both lie above the MIL frontier.}}{12}{figure.3}\protected@file@percent }
-\newlabel{fig:pareto}{{3}{12}{Recall versus benign alert episodes per day (log scale), pooled over 12 testbeds. Grey: the MIL detector at three calibrations, with and without causal kill-chain filtering. Rules with expert and with neural classes both lie above the MIL frontier}{figure.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Window recall per tactic: \textsc  {NeSy-Policy}{} (expert classes, a-priori configuration) vs.\ the MIL detector at its 0\% and 0.5\% operating points. $n$: testbeds or scenarios in which the tactic occurs. ATLASv2 under leave-one-scenario-out (LOSO) and leave-family-out (LFO).}}{13}{table.2}\protected@file@percent }
-\newlabel{tab:tactic}{{2}{13}{Window recall per tactic: \sys {} (expert classes, a-priori configuration) vs.\ the MIL detector at its 0\% and 0.5\% operating points. $n$: testbeds or scenarios in which the tactic occurs. ATLASv2 under leave-one-scenario-out (LOSO) and leave-family-out (LFO)}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}What the rule language contributes}{13}{subsection.6.2}\protected@file@percent }
-\newlabel{sec:ablation}{{6.2}{13}{What the rule language contributes}{subsection.6.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Ablation on AIT-LDS V2 (LOTO, 8 testbeds, UA evasion). Upper block: language and selection (one run, reference: \textsf  {R1}+\textsf  {R2}{} search); lower block: the full language of \S  \ref {sec:method} (expert classes; the size- and $F_1$-based generality preferences coincide on V2).}}{14}{table.3}\protected@file@percent }
-\newlabel{tab:ablation}{{3}{14}{Ablation on AIT-LDS V2 (LOTO, 8 testbeds, UA evasion). Upper block: language and selection (one run, reference: \rone +\rtwo {} search); lower block: the full language of \S \ref {sec:method} (expert classes; the size- and $F_1$-based generality preferences coincide on V2)}{table.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Neural perception: expert-free classes and robustness}{14}{subsection.6.3}\protected@file@percent }
-\newlabel{sec:robust}{{6.3}{14}{Neural perception: expert-free classes and robustness}{subsection.6.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Class vocabularies (LOTO, a-priori configuration unless noted). Exec.: execution-stage recall on V1.1+audit; ``tools'': under tool substitution.}}{15}{table.4}\protected@file@percent }
-\newlabel{tab:neural}{{4}{15}{Class vocabularies (LOTO, a-priori configuration unless noted). Exec.: execution-stage recall on V1.1+audit; ``tools'': under tool substitution}{table.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Execution-stage recall on V1.1 with auditing, with the original commands and under tool substitution: a tool-specific rule, general rules over expert and neural classes, and the MIL detector at 0\%.}}{15}{figure.4}\protected@file@percent }
-\newlabel{fig:tools}{{4}{15}{Execution-stage recall on V1.1 with auditing, with the original commands and under tool substitution: a tool-specific rule, general rules over expert and neural classes, and the MIL detector at 0\%}{figure.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}A third dataset: Windows endpoint telemetry}{15}{subsection.6.4}\protected@file@percent }
-\newlabel{sec:atlas}{{6.4}{15}{A third dataset: Windows endpoint telemetry}{subsection.6.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Observability: the ceiling is in the logs}{16}{subsection.6.5}\protected@file@percent }
-\newlabel{sec:ceiling}{{6.5}{16}{Observability: the ceiling is in the logs}{subsection.6.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces ATLASv2 (Windows EDR, 10 scenarios, 4.1 held-out benign days). Recall: mean over scenarios of the mean window recall over present tactics (45 tactic--scenario pairs). $\Delta $ vs.\ \textsc  {NeSy-Policy}{} (expert classes) with 95\% bootstrap CI; W/L over scenarios; Wilcoxon $^{**}p\le 0.01$.}}{17}{table.5}\protected@file@percent }
-\newlabel{tab:atlas}{{5}{17}{ATLASv2 (Windows EDR, 10 scenarios, 4.1 held-out benign days). Recall: mean over scenarios of the mean window recall over present tactics (45 tactic--scenario pairs). $\Delta $ vs.\ \sys {} (expert classes) with 95\% bootstrap CI; W/L over scenarios; Wilcoxon $^{**}p\le 0.01$}{table.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Rules learned from weak labels versus a single-atom oracle chosen with full labels on the test testbed ($\le $1 benign window/day).}}{17}{figure.5}\protected@file@percent }
-\newlabel{fig:ceiling}{{5}{17}{Rules learned from weak labels versus a single-atom oracle chosen with full labels on the test testbed ($\le $1 benign window/day)}{figure.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Sensitivity}{18}{subsection.6.6}\protected@file@percent }
-\newlabel{sec:sens}{{6.6}{18}{Sensitivity}{subsection.6.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Post-alert processing}{18}{subsection.6.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and Limitations}{18}{section.7}\protected@file@percent }
-\newlabel{sec:discussion}{{7}{18}{Discussion and Limitations}{section.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Pooled comparison over 12 testbeds (AIT-LDS V2, 8; V1.1 with auditing, 4). Unit: testbed. CI: 95\% bootstrap over testbeds; $p$: Wilcoxon signed-rank; W/L: testbeds where \textsc  {NeSy-Policy}{} is better/worse.}}{13}{table.2}\protected@file@percent }
+\newlabel{tab:main}{{2}{13}{Pooled comparison over 12 testbeds (AIT-LDS V2, 8; V1.1 with auditing, 4). Unit: testbed. CI: 95\% bootstrap over testbeds; $p$: Wilcoxon signed-rank; W/L: testbeds where \sys {} is better/worse}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{13}{section.6}\protected@file@percent }
+\newlabel{sec:results}{{6}{13}{Results}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Rules versus a neural detector}{13}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:main}{{6.1}{13}{Rules versus a neural detector}{subsection.6.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Recall versus benign alert episodes per day (log scale), pooled over 12 testbeds. Grey: the MIL detector at three calibrations, with and without causal kill-chain filtering. Rules with expert and with neural classes both lie above the MIL frontier.}}{14}{figure.3}\protected@file@percent }
+\newlabel{fig:pareto}{{3}{14}{Recall versus benign alert episodes per day (log scale), pooled over 12 testbeds. Grey: the MIL detector at three calibrations, with and without causal kill-chain filtering. Rules with expert and with neural classes both lie above the MIL frontier}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}What the rule language contributes}{14}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:ablation}{{6.2}{14}{What the rule language contributes}{subsection.6.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Window recall per tactic: \textsc  {NeSy-Policy}{} (expert classes, a-priori configuration) vs.\ the MIL detector at its 0\% and 0.5\% operating points. $n$: testbeds or scenarios in which the tactic occurs. ATLASv2 under leave-one-scenario-out (LOSO) and leave-family-out (LFO).}}{15}{table.3}\protected@file@percent }
+\newlabel{tab:tactic}{{3}{15}{Window recall per tactic: \sys {} (expert classes, a-priori configuration) vs.\ the MIL detector at its 0\% and 0.5\% operating points. $n$: testbeds or scenarios in which the tactic occurs. ATLASv2 under leave-one-scenario-out (LOSO) and leave-family-out (LFO)}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Neural perception: expert-free classes and robustness}{15}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:robust}{{6.3}{15}{Neural perception: expert-free classes and robustness}{subsection.6.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Ablation on AIT-LDS V2 (LOTO, 8 testbeds, UA evasion). Upper block: language and selection (one run, reference: \textsf  {R1}+\textsf  {R2}{} search); lower block: the full language of \S  \ref {sec:method} (expert classes; the size- and $F_1$-based generality preferences coincide on V2).}}{16}{table.4}\protected@file@percent }
+\newlabel{tab:ablation}{{4}{16}{Ablation on AIT-LDS V2 (LOTO, 8 testbeds, UA evasion). Upper block: language and selection (one run, reference: \rone +\rtwo {} search); lower block: the full language of \S \ref {sec:method} (expert classes; the size- and $F_1$-based generality preferences coincide on V2)}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}A third dataset: Windows endpoint telemetry}{16}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:atlas}{{6.4}{16}{A third dataset: Windows endpoint telemetry}{subsection.6.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Class vocabularies (LOTO, a-priori configuration unless noted). Exec.: execution-stage recall on V1.1+audit; ``tools'': under tool substitution.}}{17}{table.5}\protected@file@percent }
+\newlabel{tab:neural}{{5}{17}{Class vocabularies (LOTO, a-priori configuration unless noted). Exec.: execution-stage recall on V1.1+audit; ``tools'': under tool substitution}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Execution-stage recall on V1.1 with auditing, with the original commands and under tool substitution: a tool-specific rule, general rules over expert and neural classes, and the MIL detector at 0\%.}}{17}{figure.4}\protected@file@percent }
+\newlabel{fig:tools}{{4}{17}{Execution-stage recall on V1.1 with auditing, with the original commands and under tool substitution: a tool-specific rule, general rules over expert and neural classes, and the MIL detector at 0\%}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Observability: the ceiling is in the logs}{19}{subsection.6.5}\protected@file@percent }
+\newlabel{sec:ceiling}{{6.5}{19}{Observability: the ceiling is in the logs}{subsection.6.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces ATLASv2 (Windows EDR, 10 scenarios, 4.1 held-out benign days). Recall: mean over scenarios of the mean window recall over present tactics (45 tactic--scenario pairs). Upper block: per-tactic scoring (a detector is credited for a tactic only by its rules for that tactic, or by rules tagged with it). Lower block: tactic-agnostic scoring (any firing counts for every tactic). Significance of the difference to \textsc  {NeSy-Policy}{} (expert classes) in the same block and protocol: Wilcoxon over scenarios, Holm-adjusted within each block and protocol, $^{*}p\le 0.05$; n.s.\ otherwise. Detectors marked $\dagger $ need no training data, so both protocols are identical for them. Tactic-agnostic MIL rows come from a re-training with a single CPU thread (see text); boosted trees, far below the others, are omitted there.}}{20}{table.6}\protected@file@percent }
+\newlabel{tab:atlas}{{6}{20}{ATLASv2 (Windows EDR, 10 scenarios, 4.1 held-out benign days). Recall: mean over scenarios of the mean window recall over present tactics (45 tactic--scenario pairs). Upper block: per-tactic scoring (a detector is credited for a tactic only by its rules for that tactic, or by rules tagged with it). Lower block: tactic-agnostic scoring (any firing counts for every tactic). Significance of the difference to \sys {} (expert classes) in the same block and protocol: Wilcoxon over scenarios, Holm-adjusted within each block and protocol, $^{*}p\le 0.05$; n.s.\ otherwise. Detectors marked $\dagger $ need no training data, so both protocols are identical for them. Tactic-agnostic MIL rows come from a re-training with a single CPU thread (see text); boosted trees, far below the others, are omitted there}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Sensitivity}{20}{subsection.6.6}\protected@file@percent }
+\newlabel{sec:sens}{{6.6}{20}{Sensitivity}{subsection.6.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces ATLASv2: window recall against benign alert episodes per day (log scale) for every detector and operating point (rules: false-positive budgets 0.005--0.05; learned detectors: budgets 0, 0.5 and 2\%; SigmaHQ: all, medium+ and high+ severity; Carbon Black: alert time and alert time minus two minutes). Top: per-tactic scoring; bottom: tactic-agnostic scoring.}}{21}{figure.5}\protected@file@percent }
+\newlabel{fig:curve}{{5}{21}{ATLASv2: window recall against benign alert episodes per day (log scale) for every detector and operating point (rules: false-positive budgets 0.005--0.05; learned detectors: budgets 0, 0.5 and 2\%; SigmaHQ: all, medium+ and high+ severity; Carbon Black: alert time and alert time minus two minutes). Top: per-tactic scoring; bottom: tactic-agnostic scoring}{figure.5}{}}
 \citation{rocktaschel2017ntp}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Rules learned from weak labels versus a single-atom oracle chosen with full labels on the test testbed ($\le $1 benign window/day).}}{22}{figure.6}\protected@file@percent }
+\newlabel{fig:ceiling}{{6}{22}{Rules learned from weak labels versus a single-atom oracle chosen with full labels on the test testbed ($\le $1 benign window/day)}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Post-alert processing}{22}{subsection.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and Limitations}{22}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{22}{Discussion and Limitations}{section.7}{}}
 \citation{landauer2021haveit,landauer2023maintainable}
 \citation{reapr}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Threats to Validity}{20}{section.8}\protected@file@percent }
-\newlabel{sec:threats}{{8}{20}{Threats to Validity}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Threats to Validity}{24}{section.8}\protected@file@percent }
+\newlabel{sec:threats}{{8}{24}{Threats to Validity}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{25}{section.9}\protected@file@percent }
 \citation{landauer2023maintainable}
 \citation{landauer2021haveit}
 \citation{riddle2023atlasv2}
 \citation{reapr}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{21}{section.9}\protected@file@percent }
 \citation{pysigma}
 \@writefile{toc}{\let\numberline\tmptocnumberline}
-\@writefile{toc}{\contentsline {section}{\numberline {Appendix ~A}Learned Sigma policies}{22}{appendix.A}\protected@file@percent }
-\newlabel{app:policies}{{Appendix ~A}{22}{Learned Sigma policies}{appendix.A}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix ~A.1}ATLASv2 (Windows EDR, expert classes)}{22}{subsection.A.1}\protected@file@percent }
-\@writefile{lol}{\contentsline {lstlisting}{policy\textunderscore atlas2.yml}{22}{lstlisting.-3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix ~A.2}AIT-LDS V1.1 with auditing (Linux, expert classes)}{23}{subsection.A.2}\protected@file@percent }
-\@writefile{lol}{\contentsline {lstlisting}{policy\textunderscore v1x.yml}{24}{lstlisting.-4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {Appendix ~A}Learned Sigma policies}{26}{appendix.A}\protected@file@percent }
+\newlabel{app:policies}{{Appendix ~A}{26}{Learned Sigma policies}{appendix.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix ~A.1}ATLASv2 (Windows EDR, expert classes)}{27}{subsection.A.1}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{policy\textunderscore atlas2.yml}{27}{lstlisting.-2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix ~A.2}AIT-LDS V1.1 with auditing (Linux, expert classes)}{28}{subsection.A.2}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{policy\textunderscore v1x.yml}{28}{lstlisting.-3}\protected@file@percent }
+\citation{li2023scallop}
 \bibstyle{elsarticle-num}
 \bibdata{references}
 \bibcite{sigmaspec}{{1}{}{{}}{{}}}
-\@writefile{toc}{\contentsline {section}{\numberline {Appendix ~B}Configuration}{25}{appendix.B}\protected@file@percent }
-\newlabel{app:config}{{Appendix ~B}{25}{Configuration}{appendix.B}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {B.6}{\ignorespaces Configuration used for every dataset (fixed a priori).}}{25}{table.6}\protected@file@percent }
 \bibcite{sommer2010outside}{{2}{}{{}}{{}}}
 \bibcite{arp2022dos}{{3}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {Appendix ~B}Differentiable selector}{30}{appendix.B}\protected@file@percent }
+\newlabel{app:diff}{{Appendix ~B}{30}{Differentiable selector}{appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {Appendix ~C}Configuration}{30}{appendix.C}\protected@file@percent }
+\newlabel{app:config}{{Appendix ~C}{30}{Configuration}{appendix.C}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {C.7}{\ignorespaces Configuration used for every dataset (fixed a priori).}}{30}{table.7}\protected@file@percent }
 \bibcite{alahmadi2022falsepositives}{{4}{}{{}}{{}}}
 \bibcite{milajerdi2019holmes}{{5}{}{{}}{{}}}
 \bibcite{hossain2017sleuth}{{6}{}{{}}{{}}}
@@ -175,21 +186,26 @@
 \bibcite{xu2024threatpilot}{{35}{}{{}}{{}}}
 \bibcite{ghaffarzadegan2026sigma}{{36}{}{{}}{{}}}
 \bibcite{davaslioglu2026sigmahunter}{{37}{}{{}}{{}}}
-\bibcite{dietterich1997mil}{{38}{}{{}}{{}}}
-\bibcite{ilse2018attention}{{39}{}{{}}{{}}}
-\bibcite{ratner2017snorkel}{{40}{}{{}}{{}}}
-\bibcite{garcez2023thirdwave}{{41}{}{{}}{{}}}
-\bibcite{manhaeve2018deepproblog}{{42}{}{{}}{{}}}
-\bibcite{manhaeve2021deepproblog}{{43}{}{{}}{{}}}
-\bibcite{li2023scallop}{{44}{}{{}}{{}}}
-\bibcite{badreddine2022ltn}{{45}{}{{}}{{}}}
-\bibcite{evans2018dilp}{{46}{}{{}}{{}}}
-\bibcite{yang2017neurallp}{{47}{}{{}}{{}}}
-\bibcite{rocktaschel2017ntp}{{48}{}{{}}{{}}}
-\bibcite{cve201910149}{{49}{}{{}}{{}}}
-\bibcite{alsaheel2021atlas}{{50}{}{{}}{{}}}
-\bibcite{reapr}{{51}{}{{}}{{}}}
-\bibcite{wilcoxon1945}{{52}{}{{}}{{}}}
-\bibcite{efron1979bootstrap}{{53}{}{{}}{{}}}
+\bibcite{kim2004autograph}{{38}{}{{}}{{}}}
+\bibcite{newsome2005polygraph}{{39}{}{{}}{{}}}
+\bibcite{li2006hamsa}{{40}{}{{}}{{}}}
+\bibcite{yegneswaran2005nemean}{{41}{}{{}}{{}}}
+\bibcite{dietterich1997mil}{{42}{}{{}}{{}}}
+\bibcite{ilse2018attention}{{43}{}{{}}{{}}}
+\bibcite{ratner2017snorkel}{{44}{}{{}}{{}}}
+\bibcite{garcez2023thirdwave}{{45}{}{{}}{{}}}
+\bibcite{manhaeve2018deepproblog}{{46}{}{{}}{{}}}
+\bibcite{manhaeve2021deepproblog}{{47}{}{{}}{{}}}
+\bibcite{li2023scallop}{{48}{}{{}}{{}}}
+\bibcite{badreddine2022ltn}{{49}{}{{}}{{}}}
+\bibcite{evans2018dilp}{{50}{}{{}}{{}}}
+\bibcite{yang2017neurallp}{{51}{}{{}}{{}}}
+\bibcite{rocktaschel2017ntp}{{52}{}{{}}{{}}}
+\bibcite{cve201910149}{{53}{}{{}}{{}}}
+\bibcite{alsaheel2021atlas}{{54}{}{{}}{{}}}
+\bibcite{reapr}{{55}{}{{}}{{}}}
+\bibcite{wilcoxon1945}{{56}{}{{}}{{}}}
+\bibcite{efron1979bootstrap}{{57}{}{{}}{{}}}
+\bibcite{sigmahq}{{58}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\gdef \@abspage@last{31}
+\gdef \@abspage@last{36}

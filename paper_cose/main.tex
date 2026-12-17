@@ -17,7 +17,7 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
 
 \lstdefinestyle{yaml}{basicstyle=\ttfamily\scriptsize,columns=fullflexible,breaklines=true,frame=single,
   framerule=0.3pt,rulecolor=\color{gray},xleftmargin=2pt,xrightmargin=2pt,aboveskip=4pt,belowskip=2pt}
@@ -242,26 +242,31 @@ seen in training (\texttt{lsof}, \texttt{groups}, \texttt{pgrep}, \ldots).
 \begin{figure}[t]
 \centering
 \resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[font=\scriptsize, node distance=4mm and 5mm,
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=white},
+\begin{tikzpicture}[font=\small, node distance=6mm and 7mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, minimum width=30mm, inner sep=4pt, fill=white},
   nbox/.style={box, fill=blue!6, draw=blue!50!black},
   sbox/.style={box, fill=gray!10},
-  arr/.style={-{Stealth[length=2mm]}, semithick}]
-\node[sbox] (logs) {heterogeneous logs\\(web, auth, syslog,\\mail, audit, DNS, \ldots)};
-\node[sbox, right=of logs] (norm) {normalizer\\$\rightarrow$ atoms $a$\\(masked templates)};
-\node[nbox, above right=1mm and 5mm of norm] (enc) {render + sentence\\encoder $e(a)$};
-\node[nbox, right=of enc] (clu) {$k$-means\\semantic classes\\(label-free)};
-\node[sbox, below right=1mm and 5mm of norm] (win) {1-min windows\\per host $A_h$};
-\node[sbox, right=of win] (bags) {10-min bags\\weak labels $y_{b,t}$};
-\node[sbox, right=13mm of $(clu)!0.5!(bags)$] (search) {symbolic search\\\rone/\rtwo/\rthree, rule sets\\FP budget $\beta$};
-\node[sbox, right=of search] (sigma) {Sigma rules\\(\texttt{temporal\_ordered},\\\texttt{value\_count})};
-\node[sbox, right=of sigma] (siem) {SIEM /\\SOC};
-\draw[arr] (logs) -- (norm); \draw[arr] (norm) |- (enc); \draw[arr] (norm) |- (win);
-\draw[arr] (enc) -- (clu); \draw[arr] (win) -- (bags);
-\draw[arr] (clu) -| ([xshift=-3mm]search.north); \draw[arr] (bags) -| ([xshift=-3mm]search.south);
-\draw[arr] (search) -- (sigma); \draw[arr] (sigma) -- (siem);
-\node[font=\scriptsize\itshape, text=blue!50!black, above=0.5mm of clu] {neural perception};
-\node[font=\scriptsize\itshape, text=black!70, above=4mm of search, xshift=6mm] {symbolic reasoning};
+  arr/.style={-{Stealth[length=2.2mm]}, semithick}]
+% row 1: data and perception
+\node[sbox] (logs) {heterogeneous logs\\(web, auth, audit,\\EDR, DNS, \ldots)};
+\node[sbox, right=of logs] (norm) {normalizer\\$\rightarrow$ label-free\\atoms $a$};
+\node[nbox, right=of norm] (enc) {phrase rendering +\\sentence encoder\\$e(a)$};
+\node[nbox, right=of enc] (clu) {$k$-means over\\the vocabulary\\$\rightarrow$ semantic classes};
+% row 2: supervision, search, deployment
+\node[sbox, below=9mm of norm] (win) {1-min windows\\per host};
+\node[sbox, below=9mm of logs] (lab) {period labels\\(10-min bags,\\weak)};
+\node[sbox, below=9mm of enc] (search) {symbolic search\\R1 / R2 / R3, rule sets\\FP budget $\beta$};
+\node[sbox, below=9mm of clu] (sigma) {Sigma rules\\$\rightarrow$ Splunk / Elastic\\(SOC)};
+\draw[arr] (logs) -- (norm); \draw[arr] (norm) -- (enc); \draw[arr] (enc) -- (clu);
+\draw[arr] (norm) -- (win); \draw[arr] (win) -- (search); \draw[arr] (lab.south) |- ++(0,-4mm) -| (search.south);
+\draw[arr] (clu) -- node[right, font=\footnotesize]{classes} (search.north east);
+\draw[arr] (search) -- (sigma);
+\begin{scope}[on background layer]
+\node[draw=blue!50!black, dashed, rounded corners, fit=(enc)(clu), inner sep=2.5mm,
+      label={[font=\footnotesize\itshape, text=blue!50!black]above:neural perception (label-free)}] {};
+\node[draw=black!60, dashed, rounded corners, fit=(search)(sigma), inner sep=2.5mm,
+      label={[font=\footnotesize\itshape, text=black!70]below:symbolic reasoning and deployment}] {};
+\end{scope}
 \end{tikzpicture}}
 \caption{Overview of \sys{}. Log lines are normalized into label-free atoms. The neural layer embeds every atom and
 groups the vocabulary into semantic classes; the symbolic layer searches host-scoped temporal rules over atoms and

@@ -238,6 +238,31 @@ S.~Ghaffarzadegan, B.~Nour, M.~Pourzandi, M.~Debbabi, C.~Assi, From threat
 K.~Davaslioglu, S.~Kompella, {Sigma-Hunter}: A domain-specific language model
   for threat hunting and detection engineering, arXiv:2610.09007 (2026).
 
+\bibitem{kim2004autograph}
+H.-A. Kim, B.~Karp, Autograph: Toward automated, distributed worm signature
+  detection, in: Proceedings of the 13th USENIX Security Symposium, 2004, pp.
+  271--286.
+
+\bibitem{newsome2005polygraph}
+J.~Newsome, B.~Karp, D.~Song, Polygraph: Automatically generating signatures
+  for polymorphic worms, in: Proceedings of the 2005 IEEE Symposium on Security
+  and Privacy, 2005, pp. 226--241.
+\newblock \href {https://doi.org/10.1109/SP.2005.15}
+  {\path{doi:10.1109/SP.2005.15}}.
+
+\bibitem{li2006hamsa}
+Z.~Li, M.~Sanghi, Y.~Chen, M.-Y. Kao, B.~Chavez, Hamsa: Fast signature
+  generation for zero-day polymorphic worms with provable attack resilience,
+  in: Proceedings of the 2006 IEEE Symposium on Security and Privacy, 2006, pp.
+  32--47.
+\newblock \href {https://doi.org/10.1109/SP.2006.18}
+  {\path{doi:10.1109/SP.2006.18}}.
+
+\bibitem{yegneswaran2005nemean}
+V.~Yegneswaran, J.~T. Giffin, P.~Barford, S.~Jha, An architecture for
+  generating semantics-aware signatures, in: Proceedings of the 14th USENIX
+  Security Symposium, 2005, pp. 97--112.
+
 \bibitem{dietterich1997mil}
 T.~G. Dietterich, R.~H. Lathrop, T.~Lozano-P{\'e}rez, Solving the multiple
   instance problem with axis-parallel rectangles, Artificial Intelligence
@@ -330,5 +355,9 @@ B.~Efron, Bootstrap methods: Another look at the jackknife, The Annals of
   Statistics 7~(1) (1979) 1--26.
 \newblock \href {https://doi.org/10.1214/aos/1176344552}
   {\path{doi:10.1214/aos/1176344552}}.
+
+\bibitem{sigmahq}
+{SigmaHQ}, Sigma rule repository, \url{https://github.com/SigmaHQ/sigma},
+  commit 9860d0e, accessed December 2026 (2026).
 
 \end{thebibliography}
