@@ -23,8 +23,11 @@ We believe the work fits the journal's focus on practical, evidence-based securi
 engineering in SOCs, reports alert rates alongside detection rates, and releases deployable artifacts. All datasets
 are public, and code, configurations and policies will be released.
 
-The manuscript is not under consideration elsewhere. An AI assistant was used for implementing experiment code and
-drafting text, as declared in the manuscript.
+The manuscript is not under consideration elsewhere. The research idea and architecture are the authors' own; the AI
+coding assistant Claude Code was used to write the implementation code and to write and phrase the text, as declared
+in the manuscript.
 
 Sincerely,
-[Corresponding author name, affiliation, e-mail]
+Margarita Baimel (corresponding author), Department of Computer Systems, Tallinn University of Technology, Estonia
+Eduard Petlenkov, Department of Computer Systems, Tallinn University of Technology, Estonia
+Dmitry Baimel, Department of Electrical and Electronics Engineering, Shamoon College of Engineering, Israel
