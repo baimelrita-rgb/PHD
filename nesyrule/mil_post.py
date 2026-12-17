@@ -10,6 +10,7 @@ from .post import postprocess, episodes_per_day
 
 
 def main():
+    import torch; torch.set_num_threads(1)   # avoid thread stalls on a loaded machine (results unchanged)
     ap = argparse.ArgumentParser(); ap.add_argument("--bag", type=int, default=10); ap.add_argument("--out", default="runs/post_mil.jsonl")
     a = ap.parse_args()
     S.BAG[0], S.BAG[1] = a.bag, max(1, a.bag // 2)

@@ -41,12 +41,22 @@ BASE = [("NeSy neural classes", "{pre}semall", "set_general|none"),
         ("linear MIL 0%", "{pre}mil", "mil0|none"), ("linear MIL 0.5%", "{pre}mil", "mil0.005|none"),
         ("linear MIL 2%", "{pre}mil", "mil0.02|none"),
         ("attention MIL 0%", "{pre}att", "att0|none"), ("attention MIL 0.5%", "{pre}att", "att0.005|none"),
+        ("attention MIL 2%", "{pre}att", "att0.02|none"),
         ("boosted trees 0%", "{pre}gbt", "gbt0|none"), ("boosted trees 0.5%", "{pre}gbt", "gbt0.005|none"),
+        ("boosted trees 2%", "{pre}gbt", "gbt0.02|none"),
         ("SigmaHQ high+, any tactic", "atlas2_sigmahq", "sigmahq_any_high+|none"),
         ("SigmaHQ all, any tactic", "atlas2_sigmahq", "sigmahq_any_all|none"),
         ("SigmaHQ all, ATT&CK-tagged", "atlas2_sigmahq", "sigmahq_tagged_all|none"),
         ("Carbon Black alerts, any", "atlas2_cbc", "cbc_all_any_lag2|none"),
         ("Carbon Black EDR, tagged", "atlas2_cbc", "cbc_edr_tagged_lag2|none")]
+ANY = [("linear MIL 0%", "{pre}mil_any", "mil0|none+any"), ("attention MIL 0%", "{pre}att", "att0|none+any"),
+       ("boosted trees 0%", "{pre}gbt", "gbt0|none+any"),
+       ("SigmaHQ high+", "atlas2_sigmahq", "sigmahq_any_high+|none"),
+       ("SigmaHQ all", "atlas2_sigmahq", "sigmahq_any_all|none"),
+       ("Carbon Black alerts", "atlas2_cbc", "cbc_all_any_lag2|none")]
+SENS = [("FP budget 0.005", "{pre}hand_b0.005"), ("FP budget 0.01", "{pre}hand_b0.01"), ("FP budget 0.05", "{pre}hand_b0.05"),
+        ("labels dilated +-1", "{pre}hand_dil1"), ("labels dilated +-2", "{pre}hand_dil2"),
+        ("labels 2 windows late", "{pre}hand_shift2"), ("30% of episodes dropped", "{pre}hand_drop30")]
 
 if __name__ == "__main__":
     out = []
@@ -58,4 +68,17 @@ if __name__ == "__main__":
         for n, rb, eb, d, lo, hi, w, l, p, ph in table(ref, others):
             out.append(f"{n:30s} recall {rb:.3f} ep/day {eb:5.2f} | delta {d:+.3f} [{lo:+.3f}, {hi:+.3f}] "
                        f"W/L {w}/{l} p={p:.4f} holm={ph:.4f}")
+        refa = per_test(f"runs/nesy/{pre}hand_any.jsonl", "set_general|none+any")
+        if refa:
+            others = [(n, r) for n, f, tag in ANY if (r := per_test(f"runs/nesy/{f.format(pre=pre)}.jsonl", tag))]
+            out.append(f"# tactic-agnostic (any firing counts for every tactic): NeSy expert recall "
+                       f"{np.mean(list(refa[0].values())):.3f} ep/day {np.mean(list(refa[1].values())):.2f}")
+            for n, rb, eb, d, lo, hi, w, l, p, ph in table(refa, others):
+                out.append(f"  {n:28s} recall {rb:.3f} ep/day {eb:5.2f} | delta {d:+.3f} [{lo:+.3f}, {hi:+.3f}] "
+                           f"W/L {w}/{l} p={p:.4f} holm={ph:.4f}")
+        others = [(n, r) for n, f in SENS if (r := per_test(f"runs/nesy/{f.format(pre=pre)}.jsonl", "set_general|none"))]
+        if others:
+            out.append("# sensitivity of the rules (training labels perturbed / budget changed; test labels as annotated)")
+            for n, rb, eb, d, lo, hi, w, l, p, ph in table(ref, others):
+                out.append(f"  {n:28s} recall {rb:.3f} ep/day {eb:5.2f} | delta {d:+.3f} [{lo:+.3f}, {hi:+.3f}] W/L {w}/{l}")
     print("\n".join(out)); open("runs/pooled_stats_atlas2.txt", "w").write("\n".join(out) + "\n")

@@ -30,7 +30,7 @@
 
 \begin{frontmatter}
 
-\title{Learning Deployable Multi-Stage Detection Rules from Weakly-Labeled Logs with Neural Perception and Symbolic Temporal Logic}
+\title{Learning Multi-Stage Sigma Correlation Rules from Weakly-Labeled Logs}
 
 \author[a]{Margarita Baimel\corref{cor1}}
 \ead{baimelrita@gmail.com}
@@ -45,18 +45,20 @@
 \begin{abstract}
 Security operations centers detect multi-stage attacks with hand-written correlation rules, which are slow to write,
 while machine-learned detectors are hard to deploy and raise too many false alarms. We present \sys{}, a
-neuro-symbolic method that learns correlation rules directly in the Sigma rule language from \emph{weak} labels: the
-defender only states which ten-minute periods contain an attack stage. A neural perception layer embeds normalized log
-events with a pretrained sentence encoder and groups them into semantic classes without labels; a symbolic layer
-searches a host-scoped temporal rule language (single events, ordered pairs, distinct-value counts over classes, small
-rule sets) under an explicit false-positive budget and exports standard Sigma correlation rules. We evaluate on three
-datasets: two families of the AIT Log Data Sets (twelve Linux testbeds) and ATLASv2 (Windows endpoint telemetry with
-real benign use). On AIT, \sys{} detects 78\% of attack-stage windows at 0.03 benign alert episodes per day, against
-42\% for a multiple-instance neural detector at a matched alarm rate (12/12 testbeds, $p=0.0005$); the detector needs
-30--460$\times$ more alert episodes to reach the same recall. On ATLASv2, rules learned on Flash-exploit attacks detect
-69\% of the windows of Office-exploit attacks and vice versa, against 39\% for the neural detector (10/10 scenarios,
-$p=0.002$). Rules over general event classes survive tool substitution unchanged. Label-free neural classes reach 97\%
-of expert-class recall on Linux logs but not on endpoint telemetry. All learned policies validate as Sigma.
+neuro-symbolic method that learns correlation rules in the Sigma language from \emph{weak} labels: the defender only
+states which ten-minute periods contain an attack stage. A neural layer embeds normalized log events with a
+pretrained sentence encoder and clusters them into semantic classes without labels; a symbolic layer searches a
+host-scoped temporal rule language (single events, ordered pairs, distinct-value counts, small rule sets) under an
+explicit false-positive budget and exports standard Sigma correlation rules. On twelve Linux testbeds of the AIT Log
+Data Sets, \sys{} detects 78\% of attack-stage windows at 0.03 benign alert episodes per day, against 42\% for a
+multiple-instance detector at a matched alarm rate (12/12 testbeds); on eight of them the public SigmaHQ library
+detects 32\%. On
+ATLASv2 Windows endpoint telemetry, rules learned on Flash-exploit attacks detect 69\% of the windows of
+Office-exploit attacks and vice versa, against at most 40\% for linear, attention-based and tree-based detectors at
+comparable alarm rates (10/10 scenarios); they match the 1{,}798-rule SigmaHQ library at two thirds of its alert
+volume while naming the attack stage. Results are robust to perturbed training labels. Label-free neural classes
+reach 97\% of expert-class recall on Linux logs but not on endpoint telemetry. Every learned policy validates as
+Sigma and converts to Splunk queries.
 \end{abstract}
 
 \begin{keyword}
@@ -113,8 +115,9 @@ SOC can absorb, and how do they compare with a neural detector trained on the sa
 (\S\ref{sec:ablation})?
 \textbf{RQ3} Can label-free neural classes replace expert-written event classes, and do rules over general classes
 resist an attacker who changes tools (\S\ref{sec:robust})?
-\textbf{RQ4} Do the findings hold on an independent dataset from a different platform, and when do rules generalize
-better than the neural detector (\S\ref{sec:atlas})?
+\textbf{RQ4} Do the findings hold on an independent dataset from a different platform, when do rules generalize
+better than learned detectors, and how do they compare with curated community rules and the alerts of a commercial
+EDR (\S\ref{sec:atlas})?
 \textbf{RQ5} Are the remaining errors due to weak supervision or to what the logs record (\S\ref{sec:ceiling})?
 
 \paragraph*{Contributions}
@@ -128,9 +131,10 @@ with leave-one-testbed-out protocol, showing that the learned rules dominate a m
 both axes that matter to a SOC---recall at a matched alarm rate (+0.35, 12/12 testbeds) and alert episodes at matched
 recall (30--460$\times$ fewer)---and that post-alert kill-chain filtering does not close the gap (\S\ref{sec:results}).
 \item A third, independent evaluation on Windows EDR telemetry (ATLASv2~\cite{riddle2023atlasv2}) with real benign
-use, showing where the advantage comes from: rules and the neural detector are on par when held-out attacks nearly
-duplicate training attacks, and rules are far better (+0.30 recall, 10/10 scenarios) when the exploit family changes
-(\S\ref{sec:atlas}).
+use, against linear, attention-based and tree-based detectors, the SigmaHQ community rules and the EDR product's own alerts,
+showing where the advantage comes from: rules and the linear detector are on par when held-out attacks nearly
+duplicate training attacks, rules are far better (+0.30 recall, 10/10 scenarios) when the exploit family changes,
+and they match the community library at a lower alert rate while naming the stage (\S\ref{sec:atlas}).
 \item An analysis of the neural layer: label-free semantic classes rediscover the most useful expert-written class
 (``any command the web-server user runs from a shell'') and reach 97\% of the expert classes' recall without expert
 input; rules over general classes of either origin are robust to tool substitution, whereas tool-specific rules and
@@ -140,7 +144,7 @@ remaining errors stem from what the logs record rather than from weak supervisio
 that delimit the approach (cross-dataset transfer, end-to-end neural predicates) (\S\ref{sec:ceiling},
 \S\ref{sec:discussion}).
 \item An open implementation that exports every learned policy as Sigma; all policies validate with pySigma with zero
-errors~\cite{pysigma}.
+errors~\cite{pysigma} and all 72 exported rules convert to Splunk SPL with the official backend.
 \end{itemize}
 
 \section{Background and Related Work}
@@ -329,15 +333,8 @@ takes 50--145\,s on a single CPU core.
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Differentiable variant}
-As an alternative to the combinatorial search, the selector can be implemented as a Scallop program~\cite{li2023scallop}
-whose rule-selection weights are learned by gradient descent through differentiable top-$k$ proofs, with a temporal
-index relation \texttt{rec(a,w,d)} encoding ``$a$ occurred $d$ windows before $w$'':
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,frame=none,aboveskip=2pt,belowskip=2pt]
-rel fire() = sel1(a), occ(a, w)
-rel fire() = sel2(a, b, i), rec(a, w, i), occ(b, w)
-\end{lstlisting}
-followed by a top-$k$ symbolic verifier that re-scores the $k$ highest-weighted rules on the training bags.
+A differentiable alternative to the combinatorial selector, a Scallop program whose rule-selection weights are
+learned by gradient descent, is described in \ref{app:diff} and compared in the ablation (\S\ref{sec:ablation}).
 
 \subsection{From rules to Sigma}
 Every policy is compiled deterministically to Sigma~\cite{sigmaspec}: an \rone{} rule becomes a base rule;
@@ -348,6 +345,35 @@ an \rtwo{} rule two base rules plus a \texttt{temporal\_ordered} correlation gro
 \texttt{CommandLine}. Neural classes are compiled to the explicit list of their member atoms at export time, so the
 deployed rule needs no model; re-exporting after re-clustering extends it to new variants. Fig.~\ref{fig:sigma} shows
 a learned execution policy.
+Because the output is standard Sigma, the official pySigma backends translate it to the query languages of
+common SIEMs. All 72 rules of the six exported policies (AIT and ATLASv2, expert and neural classes), correlation
+rules included, convert to Splunk SPL (\texttt{temporal\_ordered} becomes a \texttt{stats} search that compares the first occurrence times of the two
+base rules per host and time bucket, \texttt{value\_count} a \texttt{stats dc()} per host and minute). The ATLASv2 policy converts completely to
+Elasticsearch ES|QL and Lucene as well; on the other targets the losses are backend limitations, not properties of
+the rules: ES|QL and Lucene do not support ordered temporal correlations and free-text keyword selections (used for
+syslog atoms), and EQL does not support distinct-value counts (Table~\ref{tab:siem}).
+
+\begin{table}[t]
+\centering
+\caption{Conversion of the exported Sigma policies to SIEM queries with the official pySigma backends
+(rules converted / rules in policy; correlation rules count as one rule each).}
+\label{tab:siem}
+\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Policy & Rules & Splunk SPL & ES$|$QL & EQL & Lucene \\
+\midrule
+AIT-LDS V2 (expert) & 17 & 17 & 9 & 9 & 13 \\
+AIT-LDS V2 (one rule per tactic) & 12 & 12 & 5 & 6 & 9 \\
+AIT-LDS V1.1+audit (expert) & 9 & 9 & 6 & 5 & 8 \\
+AIT-LDS V1.1+audit (neural) & 9 & 9 & 6 & 5 & 8 \\
+ATLASv2 (expert) & 8 & 8 & 8 & 7 & 8 \\
+ATLASv2 (neural) & 17 & 17 & 15 & 13 & 15 \\
+\midrule
+Total & 72 & 72 (100\%) & 49 (68\%) & 45 (63\%) & 61 (85\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{figure}[t]
 \begin{lstlisting}[style=yaml]
@@ -422,6 +448,15 @@ harder leave-family-out protocol, in which the policy for a Flash scenario is le
 and vice versa. The latter guards against the redundancy of the scenarios, which REAPr's authors caution
 about~\cite{reapr}.
 
+\paragraph*{Development and confirmation data}
+All design decisions---the rule language, the selection criterion and budget, the size preference, the
+distinct-count thresholds, the post-alert processes and the embedding model---were made on AIT-LDS V2. AIT-LDS V1.1
+and ATLASv2 serve as confirmation data: on both, the configuration was fixed before any result was computed and was
+not tuned afterwards. The only dataset-specific work on ATLASv2 was atomization (field normalization) and window
+labeling. The labeling rules were revised once during data preparation, after inspecting the labeled events showed that
+REAPr marks the desktop shell, and hence the operators' own programs, as attacker-influenced; \S\ref{sec:atlas} shows that the conclusions are stable under several
+perturbations of the training labels.
+
 \paragraph*{Metrics}
 \emph{Window recall}: fraction of a tactic's labeled windows in which its policy fires. \emph{FP/day}: benign windows
 (no tactic active) with a firing, per day. \emph{Benign alert episodes/day}: benign firings merged when less than ten
@@ -435,6 +470,19 @@ windows~\cite{dietterich1997mil}, with its threshold calibrated on training bags
 or 0\% (three operating points). (ii) \emph{PrefixSpan}~\cite{pei2001prefixspan}: frequent patterns of length $\le 2$
 in positive bags (minimum support 0.5), selected under the same budget. (iii) Ablations of the rule language and of
 the selector (single-atom rules only; neural proposer; Scallop selector with and without verifier).
+On ATLASv2 we add four stronger or deployed comparators. (iv) \emph{Attention MIL}~\cite{ilse2018attention}: a
+gated-attention deep MIL network (64-unit window embedding) trained on the bag labels, with per-window scores
+calibrated to the same three budgets. (v) \emph{Boosted trees}: gradient-boosted decision trees on single windows,
+each window labeled by its bag (the standard single-instance-learning reduction of MIL), with class reweighting and
+the same calibration. (vi) \emph{SigmaHQ}~\cite{sigmahq}: all 1{,}798 community Windows rules of the
+categories the EDR stream can observe (process creation, network connection, file, registry, image load, process
+access), evaluated on the Carbon Black events mapped to Sigma's Windows field names, with the condition semantics of
+pySigma; we report all rules, and medium- and high-severity subsets. (vii) \emph{Carbon Black}: the alerts the EDR
+product itself raised during the recording (1{,}149 watchlist hits, including its ATT\&CK watchlist, and 42
+behavioral NGAV alerts). Neither (vi) nor (vii) uses training data. A rule of (vi) or (vii) is credited to a tactic
+when its ATT\&CK tag names it (\emph{tagged}); since many hits are not tagged or tagged with a neighboring tactic, we
+also report a generous \emph{tactic-agnostic} score in which any firing counts for every tactic, and score our
+policies and the MIL detectors the same way for comparison.
 
 \paragraph*{Post-alert processes}
 On top of any detector we evaluate: \emph{corroboration} (keep a tactic alert only if another tactic's policy fired
@@ -650,37 +698,103 @@ training family and therefore misses Office attacks. The MIL detector does bette
 (initial access 0.50 vs.\ 0.00, execution 0.51 vs.\ 0.45, command and control 0.72 vs.\ 0.22, exfiltration 1.00 vs.\
 0.65, lateral movement 0.83 vs.\ 0.83).
 
-Two caveats. Alert rates are higher than on AIT (about two benign episodes per day for both detectors at their
-default points): real operators install software, unpack archives and run programs from their profile, which the
-budget, defined on 0.4-day benign slices, tolerates. And on EDR telemetry the neural classes fail (0.59 and 0.25):
-module-load and registry atoms make up most of the vocabulary, and even 128 clusters merge the few
-attack-relevant events with benign system activity. Offering expert and neural classes together reproduces the
-expert recall exactly (0.84 / 0.69), so the neural layer is safe to add but, on this source, contributes nothing.
+\paragraph*{Stronger learners and deployed detectors}
+Table~\ref{tab:atlas} adds the comparators of \S\ref{sec:setup}. More capacity does not help. With
+leave-one-scenario-out, attention MIL needs the 2\% budget (7.1 benign episodes per day) to reach the recall of the
+linear detector (0.90), and boosted trees reach 0.71 at 7.9 episodes per day; at the budgets that keep alert volume
+near ours they detect less (0.40 and 0.77 for attention MIL at 0\% and 0.5\%). With leave-family-out both collapse
+further than the linear detector (attention MIL 0.16 / 0.29 / 0.62, boosted trees 0.04 / 0.09 / 0.42 at 0 / 0.5 /
+2\%): with five to nine training scenarios, a more flexible learner fits the training exploits more closely.
+The linear detector therefore remains the strongest learned baseline. Scored tactic-agnostically it matches our
+policy with leave-one-scenario-out (0.94 at 0.8 episodes per day against 0.94 at 2.3), so on near-duplicate attacks
+the only advantage of the rules is attribution to stages and deployability; with leave-family-out the rules
+remain far ahead (0.76 against 0.47, 10/0, Holm-adjusted $p=0.01$). The budget-0 thresholds of the learned detectors
+are fragile: re-training the linear detector with a different number of CPU threads, which changes only the
+floating-point summation order, left its recall unchanged but moved its alert rate from 0.8 to 1.9 episodes per day,
+because its threshold sits on the single highest-scoring negative bag.
+The two detectors that need no training behave differently. The alerts
+Carbon Black raised during the recording are too noisy and too coarse to compete (0.25 recall when an alert's
+ATT\&CK tag must name the tactic, at 15 benign episodes per day). The SigmaHQ library is the strongest comparator
+when its tags are ignored: credited for every tactic whenever any rule fires, its high-severity rules reach 0.81
+recall at 3.3 episodes per day. Scored the same way, our policy reaches 0.94 at 2.3 episodes per day with
+leave-one-scenario-out (+0.14, 8/0 scenarios, Holm-adjusted $p=0.04$) and 0.76 at 2.1 with leave-family-out
+(on par: $-0.05$, 5/5, n.s.). That is, rules learned from five scenarios of a different exploit family, with period
+labels only, match a library curated by the community over years, at two thirds of its alert volume, and---unlike
+the library, which names the right tactic for only 0.28 of the attack windows---they attribute each alert to a stage.
+On AIT-LDS V2, whose web, authentication and audit logs SigmaHQ covers with 95 applicable rules, the library detects
+little (0.32 recall even when scored tactic-agnostically, 0.08 when tagged) against 0.74 for the learned policy
+(8/0 testbeds, $p=0.008$): community rules encode known tools and techniques, and much of what an intrusion leaves
+in a specific environment's logs is not among them.
+
+Fig.~\ref{fig:curve} shows every operating point. The rules form a nearly flat point: lowering the false-positive
+budget from 0.05 to 0.005 changes no selected rule, because the selected rules already fire on far fewer negative
+bags than the budget allows. More alerts do not buy the learned detectors recall when the family changes.
+
+\paragraph*{Label sensitivity}
+We perturbed the \emph{training} labels while scoring against the annotated test labels: every tactic label
+widened by $\pm1$ or $\pm2$ windows (imprecise boundaries), shifted two windows late (delayed annotation), and 30\%
+of each tactic's labeled episodes removed (stages the annotator missed). With leave-one-scenario-out the rules lose
+at most 0.09 recall (0.75--0.87 against 0.84); with leave-family-out at most 0.17 (0.52--0.72 against 0.69); under
+every perturbation they remain above the linear MIL detector without perturbation (0.39), which itself degrades
+under perturbed labels (0.31 with $\pm2$ windows). Missing episodes hurt most, as expected for a learner that needs
+at least one positive bag per behavior.
+
+\paragraph*{Caveats}
+Alert rates are higher than on AIT (about one benign episode per host and day): real operators install software,
+unpack archives and run programs from their profile, which the budget, defined on 0.4-day benign slices, tolerates.
+On EDR telemetry the neural classes fail (0.59 and 0.25): module-load and registry atoms make up most of the
+vocabulary, and even 128 clusters merge the few attack-relevant events with benign system activity. Offering expert
+and neural classes together reproduces the expert recall exactly (0.84 / 0.69), so the neural layer is safe to add
+but, on this source, contributes nothing.
 
 \begin{table}[t]
 \centering
 \caption{ATLASv2 (Windows EDR, 10 scenarios, 4.1 held-out benign days). Recall: mean over scenarios of the mean
-window recall over present tactics (45 tactic--scenario pairs). $\Delta$ vs.\ \sys{} (expert classes) with 95\%
-bootstrap CI; W/L over scenarios; Wilcoxon $^{**}p\le0.01$.}
+window recall over present tactics (45 tactic--scenario pairs). Upper block: per-tactic scoring (a detector is
+credited for a tactic only by its rules for that tactic, or by rules tagged with it). Lower block: tactic-agnostic
+scoring (any firing counts for every tactic). Significance of the difference to \sys{} (expert classes) in the same
+block and protocol: Wilcoxon over scenarios, Holm-adjusted within each block and protocol, $^{*}p\le0.05$;
+n.s.\ otherwise. Detectors marked $\dagger$ need no training data, so both protocols are identical for them.
+Tactic-agnostic MIL rows come from a re-training with a single CPU thread (see text); boosted trees, far below the others, are omitted
+there.}
 \label{tab:atlas}
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{3pt}
 \footnotesize
-\begin{tabular}{lcccc}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Leave-one-scenario-out} & \multicolumn{2}{c}{Leave-family-out} \\
 Detector & Recall & Ep./day & Recall & Ep./day \\
 \midrule
-\sys{} (expert cl.) & 0.841 & 2.28 & \textbf{0.694} & 2.08 \\
-\sys{} (neural cl.) & 0.588 & 2.68 & 0.247 & 0.80 \\
+\multicolumn{5}{l}{\emph{Per-tactic scoring}} \\
+\sys{} (expert classes) & 0.841 & 2.28 & \textbf{0.694} & 2.08 \\
+\sys{} (neural classes) & 0.588$^{*}$ & 2.68 & 0.247$^{*}$ & 0.80 \\
 \sys{} (expert + neural) & 0.841 & 2.28 & 0.694 & 2.89 \\
-MIL 0\% & 0.869 & 1.23 & 0.390$^{**}$ & 0.82 \\
-MIL 0.5\% & 0.898 & 5.37 & 0.403$^{**}$ & 2.87 \\
-MIL 2\% & \textbf{0.906} & 8.03 & 0.403$^{**}$ & 5.56 \\
+Linear MIL 0\% / 0.5\% / 2\% & 0.869 / 0.898 / \textbf{0.906} & 1.2 / 5.4 / 8.0 & 0.390$^{*}$ / 0.403$^{*}$ / 0.403$^{*}$ & 0.8 / 2.9 / 5.6 \\
+Attention MIL 0\% / 0.5\% / 2\% & 0.397$^{*}$ / 0.771 / 0.904 & 0.8 / 2.9 / 7.1 & 0.157$^{*}$ / 0.285 / 0.621 & 0.8 / 2.3 / 6.7 \\
+Boosted trees 0\% / 0.5\% / 2\% & 0.115$^{*}$ / 0.574 / 0.714 & 1.1 / 4.6 / 7.9 & 0.037$^{*}$ / 0.090$^{*}$ / 0.417 & 0.2 / 3.7 / 10.6 \\
+SigmaHQ$^{\dagger}$ (all rules, ATT\&CK tag) & 0.281$^{*}$ & 5.00 & 0.281$^{*}$ & 5.00 \\
+Carbon Black$^{\dagger}$ (EDR, ATT\&CK tag) & 0.246$^{*}$ & 14.6 & 0.246$^{*}$ & 14.6 \\
+\midrule
+\multicolumn{5}{l}{\emph{Tactic-agnostic scoring}} \\
+\sys{} (expert classes) & \textbf{0.942} & 2.28 & 0.761 & 2.08 \\
+Linear MIL 0\% & 0.941 & 0.82 & 0.467$^{*}$ & 1.86 \\
+Attention MIL 0\% & 0.596$^{*}$ & 0.84 & 0.213 & 0.84 \\
+SigmaHQ$^{\dagger}$ (high/critical) & 0.806$^{*}$ & 3.32 & 0.806 & 3.32 \\
+SigmaHQ$^{\dagger}$ (all rules) & 0.851 & 8.92 & \textbf{0.851} & 8.92 \\
+Carbon Black$^{\dagger}$ (all alerts) & 0.636$^{*}$ & 16.6 & 0.636 & 16.6 \\
 \bottomrule
-\end{tabular}\\[1pt]
-{\scriptsize Leave-family-out vs.\ MIL 0\%: $\Delta=+0.304$ [+0.24, +0.37], 10/0. Leave-one-scenario-out: all MIL
-differences n.s.}
+\end{tabular}}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/atlas_curve.pdf}
+\caption{ATLASv2: window recall against benign alert episodes per day (log scale) for every detector and operating
+point (rules: false-positive budgets 0.005--0.05; learned detectors: budgets 0, 0.5 and 2\%; SigmaHQ: all,
+medium+ and high+ severity; Carbon Black: alert time and alert time minus two minutes). Top: per-tactic scoring;
+bottom: tactic-agnostic scoring.}
+\label{fig:curve}
+\end{figure}
 
 \subsection{Observability: the ceiling is in the logs}
 \label{sec:ceiling}
@@ -765,6 +879,28 @@ re-learned or the vocabulary grows, which takes minutes on a CPU. Weak labels ca
 already have---incident timelines, red-team logs, or purple-team exercise schedules---and re-learning a policy for a
 new environment requires only those period labels and a few days of benign traffic. Because the false-positive
 budget is explicit, a SOC can trade recall for alert volume per tactic, and every resulting rule remains readable.
+All exported rules convert to Splunk SPL with the official pySigma backend, and most to Elastic query languages
+(Table~\ref{tab:siem}).
+
+\paragraph*{Alert volume per host}
+Our alert rates are per monitored environment: an AIT testbed (a handful of servers) or the two ATLASv2 hosts.
+Because rules are host-scoped, benign episodes grow roughly linearly with the number of hosts that run the same
+software. At ATLASv2 rates (about one benign episode per host and day, against 1.7 for the high-severity SigmaHQ
+rules and 8 for the Carbon Black alerts) a fleet of a thousand endpoints would still produce too many episodes to
+triage individually. Two factors mitigate this: the ATLASv2 operators install software and run programs from their
+profiles, which is noisier than a managed fleet, and identical episodes on many hosts are aggregated into one case
+by standard SOC tooling. Nonetheless, the budget should be re-estimated on the target fleet's own benign traffic
+before deployment, which \sys{} supports directly, since selection needs only benign logs and period labels.
+
+\paragraph*{Relation to curated rule libraries}
+On ATLASv2 the community SigmaHQ library is a strong comparator: it needs no training and, scored generously
+(any rule counts for every tactic), reaches 0.81 recall at 3.3 episodes per day with its high-severity rules. It
+names the tactic correctly far less often (0.28 recall when only rules tagged with the right ATT\&CK tactic count),
+because its rules describe techniques, not the stages of a particular intrusion. Learned rules and curated
+libraries are complementary: SigmaHQ encodes community knowledge of known techniques; \sys{} encodes the defender's
+own environment, selects only what is rare in that environment's benign traffic, and attaches each rule to a
+stage. SigmaHQ rules can also be offered to \sys{} as candidate atoms, so that the budgeted selector chooses among
+them.
 
 \paragraph*{Limitations}
 Two of the three dataset families come from the same simulation framework~\cite{landauer2021haveit,landauer2023maintainable},
@@ -774,9 +910,9 @@ the parent process or the user would require classes over more fields. The FP bu
 an unseen network the realized FP rate depends on how representative the benign training traffic is. Finally, rules
 are learned per tactic; cross-stage policies (``credential access followed by execution'') are expressible in Sigma but
 not yet searched. The number of semantic classes $K$ matters (\S\ref{sec:sens}); we therefore offer the symbolic layer
-several granularities at once and let it choose on training data. Our MIL baseline is linear; deeper neural
-detectors may reach higher recall at a given alarm rate, but they share the MIL detector's dependence on weak labels
-and its lack of a deployable artifact.
+several granularities at once and let it choose on training data. Our learned baselines are a linear MIL detector, attention MIL and boosted trees on the same atoms; sequence models
+over raw event streams might extract more from the logs, but they share the dependence on weak labels and the lack
+of a deployable, reviewable artifact.
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -812,7 +948,9 @@ report paired Wilcoxon tests and bootstrap confidence intervals, and state which
 perceives what log events mean; a symbolic layer decides how they must co-occur, on which host and within which
 time, under an explicit false-alarm budget. The result is a set of short Sigma rules that find more of an attack than
 a neural detector at the same alarm rate and raise 30--460$\times$ fewer benign alert episodes at the same recall,
-and on Windows endpoint data they carry over to attacks with a different exploit, where the neural detector does not.
+and on Windows endpoint data they carry over to attacks with a different exploit, where linear, attention-based and
+tree-based detectors trained on the same labels do not. They match a curated community rule library at a lower alert
+rate, and unlike it they name the attack stage, because they are learned from the defender's own environment.
 General rules keep working when the attacker switches tools; on log sources with a compact vocabulary the neural
 layer supplies such general classes without an expert, on high-volume endpoint telemetry it does not yet. Where the rules fail, the logs, not the learner, are the limit.
 
@@ -852,6 +990,17 @@ without errors.
 
 \subsection{AIT-LDS V1.1 with auditing (Linux, expert classes)}
 \lstinputlisting[style=yaml]{policy_v1x.yml}
+
+\section{Differentiable selector}
+\label{app:diff}
+As an alternative to the combinatorial search, the selector can be implemented as a Scallop program~\cite{li2023scallop}
+whose rule-selection weights are learned by gradient descent through differentiable top-$k$ proofs, with a temporal
+index relation \texttt{rec(a,w,d)} encoding ``$a$ occurred $d$ windows before $w$'':
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,frame=none,aboveskip=2pt,belowskip=2pt]
+rel fire() = sel1(a), occ(a, w)
+rel fire() = sel2(a, b, i), rec(a, w, i), occ(b, w)
+\end{lstlisting}
+followed by a top-$k$ symbolic verifier that re-scores the $k$ highest-weighted rules on the training bags.
 
 \section{Configuration}
 \label{app:config}

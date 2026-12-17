@@ -33,7 +33,7 @@ def fit_att(train, t, cols, steps=300, dim=64, seed=0):
     W1 = torch.nn.Linear(d, dim); V = torch.nn.Linear(dim, 32); U = torch.nn.Linear(dim, 32); u = torch.nn.Linear(32, 1)
     c = torch.nn.Linear(dim, 1)
     params = [p for m in (W1, V, U, u, c) for p in m.parameters()]
-    opt = torch.optim.Adam(params, lr=0.005, weight_decay=1e-4)
+    opt = torch.optim.Adam(params, lr=0.005, weight_decay=1e-4, foreach=False)
     npos = sum(float(y.sum()) for y in Ys); nneg = sum(len(y) for y in Ys) - npos
     pw = torch.tensor(min(nneg / max(npos, 1), 50.0))
     for _ in range(steps):
@@ -77,9 +77,11 @@ def fit_gbt(train, t, cols, seed=0):
 
 
 def main():
+    torch.set_num_threads(1)   # small models: multi-threaded ops only add synchronization cost (and stall under load)
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["att", "gbt"], required=True)
     ap.add_argument("--bag", type=int, default=10); ap.add_argument("--out", required=True)
+    ap.add_argument("--resume", action="store_true", help="keep finished folds of --out and run the rest")
     a = ap.parse_args()
     S.BAG[0], S.BAG[1] = a.bag, max(1, a.bag // 2)
     S.ensure_vocab([S.strip_ua_name(n) for n in S.NAMES] + [S.ua_to_browser(n) for n in S.NAMES])
@@ -89,9 +91,19 @@ def main():
     rob = {tb: (S.remap(A, Ms), S.train_labels(tac)) for tb, (A, tac) in data.items()}
     posts = [("none", 0), ("causal", 60)]
     budgets = [0.02, 0.005, 0.0]
-    open(a.out, "w").close()
+    done = set()
+    if a.resume and os.path.exists(a.out):
+        done = {json.loads(l)["test"] for l in open(a.out)}
+        last = [json.loads(l)["test"] for l in open(a.out)][-1:]   # the last fold may be partial: redo it
+        done -= set(last)
+        keep = [l for l in open(a.out) if json.loads(l)["test"] in done]
+        open(a.out, "w").writelines(keep)
+    else:
+        open(a.out, "w").close()
     fit = fit_att if a.model == "att" else fit_gbt
     for test in TESTBEDS:
+        if test in done:
+            continue
         train = [rob[tb] for tb in S.train_of(test)]
         At, tac = S.remap(S.remap(data[test][0], Mev), Ms).tocsr(), data[test][1]
         train = [(A.tocsr(), tc) for A, tc in train]
