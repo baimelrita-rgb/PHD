@@ -12,3 +12,10 @@ paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+paper_tops/*.aux
+paper_tops/*.bbl
+paper_tops/*.blg
+paper_tops/*.fdb_latexmk
+paper_tops/*.fls
+paper_tops/*.log
+paper_tops/*.out
