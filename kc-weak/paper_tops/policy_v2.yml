@@ -1,0 +1,161 @@
+title: 'class: http_access:* * 4xx'
+name: nesyrule_reconnaissance_0_c
+logsource: {category: webserver}
+detection:
+  selection: {sc-status|startswith: '4'}
+  condition: selection
+level: low
+tags: [attack.reconnaissance]
+---
+title: 'nesyrule reconnaissance: >= 3 distinct cs-uri-stem in http_access:* * 4xx'
+name: nesyrule_reconnaissance_0
+tags: [attack.reconnaissance]
+level: high
+correlation:
+  type: value_count
+  rules: [nesyrule_reconnaissance_0_c]
+  group-by: [host]
+  timespan: 1m
+  condition: {field: cs-uri-stem, gte: 3}
+---
+title: 'atom: http_access:POST /d0 4xx ua=*'
+name: nesyrule_discovery_0
+logsource: {category: webserver}
+detection:
+  selection: {cs-method: POST, sc-status|startswith: '4'}
+  condition: selection
+level: high
+tags: [attack.discovery]
+---
+title: 'atom: http_access:GET /d0.pl 4xx ua=*'
+name: nesyrule_discovery_1
+logsource: {category: webserver}
+detection:
+  selection: {cs-method: GET, sc-status|startswith: '4', cs-uri-stem|endswith: .pl}
+  condition: selection
+level: high
+tags: [attack.discovery]
+---
+title: 'atom: http_error:php7:error:None [client <ip>] script ''<path>'' not'
+name: nesyrule_initial_access_0_a
+logsource: {product: apache, service: error}
+detection:
+  keywords: [php7, error, client, script, not]
+  condition: keywords
+level: low
+tags: [attack.initial-access]
+---
+title: 'atom: http_access:GET /d3.php 2xx ua=*'
+name: nesyrule_initial_access_0_b
+logsource: {category: webserver}
+detection:
+  selection: {cs-method: GET, sc-status|startswith: '2', cs-uri-stem|endswith: .php}
+  condition: selection
+level: low
+tags: [attack.initial-access]
+---
+title: 'nesyrule initial_access: http_error:php7:error:None [client <ip>] then http_access:GET /d3.php
+  2xx ua=*'
+name: nesyrule_initial_access_0
+tags: [attack.initial-access]
+level: high
+correlation:
+  type: temporal_ordered
+  rules: [nesyrule_initial_access_0_a, nesyrule_initial_access_0_b]
+  group-by: [host]
+  timespan: 5m
+---
+title: 'atom: http_error:negotiation:error:None [client <ip>] AH0: Negotiation: discovered'
+name: nesyrule_initial_access_1_a
+logsource: {product: apache, service: error}
+detection:
+  keywords: [negotiation, error, client, AH0, Negotiation, discovered]
+  condition: keywords
+level: low
+tags: [attack.initial-access]
+---
+title: 'atom: http_access:POST /d0.php 2xx ua=*'
+name: nesyrule_initial_access_1_b
+logsource: {category: webserver}
+detection:
+  selection: {cs-method: POST, sc-status|startswith: '2', cs-uri-stem|endswith: .php}
+  condition: selection
+level: low
+tags: [attack.initial-access]
+---
+title: 'nesyrule initial_access: http_error:negotiation:error:None [clien then http_access:POST /d0.php
+  2xx ua=*'
+name: nesyrule_initial_access_1
+tags: [attack.initial-access]
+level: high
+correlation:
+  type: temporal_ordered
+  rules: [nesyrule_initial_access_1_a, nesyrule_initial_access_1_b]
+  group-by: [host]
+  timespan: 5m
+---
+title: 'atom: http_error:php7:error:None [client <ip>] script ''<path>'' not'
+name: nesyrule_execution_0_a
+logsource: {product: apache, service: error}
+detection:
+  keywords: [php7, error, client, script, not]
+  condition: keywords
+level: low
+tags: [attack.execution]
+---
+title: 'atom: http_access:GET /d3.php 2xx ua=*'
+name: nesyrule_execution_0_b
+logsource: {category: webserver}
+detection:
+  selection: {cs-method: GET, sc-status|startswith: '2', cs-uri-stem|endswith: .php}
+  condition: selection
+level: low
+tags: [attack.execution]
+---
+title: 'nesyrule execution: http_error:php7:error:None [client <ip>] then http_access:GET /d3.php 2xx
+  ua=*'
+name: nesyrule_execution_0
+tags: [attack.execution]
+level: high
+correlation:
+  type: temporal_ordered
+  rules: [nesyrule_execution_0_a, nesyrule_execution_0_b]
+  group-by: [host]
+  timespan: 5m
+---
+title: 'atom: http_access:GET /d3.php 2xx ua=*'
+name: nesyrule_credential_access_0_a
+logsource: {category: webserver}
+detection:
+  selection: {cs-method: GET, sc-status|startswith: '2', cs-uri-stem|endswith: .php}
+  condition: selection
+level: low
+tags: [attack.credential-access]
+---
+title: 'atom: cpu:total_b9 user_b0'
+name: nesyrule_credential_access_0_b
+logsource: {product: metricbeat, service: system.cpu}
+detection:
+  selection: {system.cpu.total.norm.pct|gte: 0.9, system.cpu.user.norm.pct|lt: 0.1}
+  condition: selection
+level: low
+tags: [attack.credential-access]
+---
+title: 'nesyrule credential_access: http_access:GET /d3.php 2xx ua=* then cpu:total_b9 user_b0'
+name: nesyrule_credential_access_0
+tags: [attack.credential-access]
+level: high
+correlation:
+  type: temporal_ordered
+  rules: [nesyrule_credential_access_0_a, nesyrule_credential_access_0_b]
+  group-by: [host]
+  timespan: 60m
+---
+title: 'class: auth:su'
+name: nesyrule_privilege_escalation_0
+logsource: {product: linux, service: auth}
+detection:
+  keywords: [su]
+  condition: keywords
+level: high
+tags: [attack.privilege-escalation]
