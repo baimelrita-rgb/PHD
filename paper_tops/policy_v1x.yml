@@ -1,0 +1,87 @@
+title: 'class: http_access:* * 4xx'
+name: nesyrule_reconnaissance_0_c
+logsource: {category: webserver}
+detection:
+  selection: {sc-status|startswith: '4'}
+  condition: selection
+level: low
+tags: [attack.reconnaissance]
+---
+title: 'nesyrule reconnaissance: >= 2 distinct cs-uri-stem in http_access:* * 4xx'
+name: nesyrule_reconnaissance_0
+tags: [attack.reconnaissance]
+level: high
+correlation:
+  type: value_count
+  rules: [nesyrule_reconnaissance_0_c]
+  group-by: [host]
+  timespan: 1m
+  condition: {field: cs-uri-stem, gte: 2}
+---
+title: 'atom: audit:exec root ?>sshd -D -R'
+name: nesyrule_discovery_0
+logsource: {category: process_creation, product: linux}
+detection:
+  selection:
+    User: root
+    Image|endswith: /sshd
+    CommandLine|contains|all: [-D, -R]
+  condition: selection
+level: high
+tags: [attack.discovery]
+---
+title: 'class: http_access:HEAD * 2xx'
+name: nesyrule_initial_access_0
+logsource: {category: webserver}
+detection:
+  selection: {sc-status|startswith: '2', cs-method: HEAD}
+  condition: selection
+level: high
+tags: [attack.initial-access]
+---
+title: 'class: audit:exec www bash>*'
+name: nesyrule_execution_0
+logsource: {category: process_creation, product: linux}
+detection:
+  selection: {User: www-data, ParentImage|endswith: /bash}
+  condition: selection
+level: high
+tags: [attack.execution]
+---
+title: 'atom: audit:exec root dash>dash'
+name: nesyrule_execution_1
+logsource: {category: process_creation, product: linux}
+detection:
+  selection: {User: root, ParentImage|endswith: /dash, Image|endswith: /dash}
+  condition: selection
+level: high
+tags: [attack.execution]
+---
+title: 'atom: syslog:HORDE [<u>] PHP ERROR: Cannot modify header information'
+name: nesyrule_credential_access_0_a
+logsource: {product: linux, service: syslog}
+detection:
+  keywords: [HORDE, PHP, ERROR, Cannot, modify, header]
+  condition: keywords
+level: low
+tags: [attack.credential-access]
+---
+title: 'atom: syslog:HORDE [<u>] FAILED LOGIN for <u> to horde'
+name: nesyrule_credential_access_0_b
+logsource: {product: linux, service: syslog}
+detection:
+  keywords: [HORDE, FAILED, LOGIN, for, to, horde]
+  condition: keywords
+level: low
+tags: [attack.credential-access]
+---
+title: 'nesyrule credential_access: syslog:HORDE [<u>] PHP ERROR: Cannot mod then syslog:HORDE [<u>] FAILED
+  LOGIN for <u> '
+name: nesyrule_credential_access_0
+tags: [attack.credential-access]
+level: high
+correlation:
+  type: temporal_ordered
+  rules: [nesyrule_credential_access_0_a, nesyrule_credential_access_0_b]
+  group-by: [host]
+  timespan: 5m
