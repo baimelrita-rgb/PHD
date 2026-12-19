@@ -19,3 +19,4 @@ paper_tops/*.fdb_latexmk
 paper_tops/*.fls
 paper_tops/*.log
 paper_tops/*.out
+paper_tops/comment.cut
