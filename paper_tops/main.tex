@@ -58,7 +58,8 @@ detector at a matched alarm rate (12/12 testbeds) and 32\% for the public SigmaH
 ATLASv2 Windows endpoint telemetry, rules learned on Flash-exploit attacks detect 69\% of the windows of
 Office-exploit attacks and vice versa, against at most 40\% for linear MIL, attention MIL and boosted trees at
 comparable alarm rates (10/10 scenarios); scored without regard to the tactic, they are statistically on par with
-the 1{,}798-rule SigmaHQ library at two thirds of its alert volume, while also naming the attack stage. The ranking
+the 1{,}798-rule SigmaHQ library at two thirds of its alert volume, while also naming the attack stage. Used as a
+confirmation filter, they remove 37--48\% of the library's benign alerts without losing a detected window. The ranking
 is unchanged under perturbed training labels. Label-free classes reach 97\% of expert-class recall on Linux logs but
 not on endpoint telemetry. Every learned policy validates as Sigma and converts to Splunk queries.
 \end{abstract}
@@ -143,7 +144,9 @@ detector raises 30--460$\times$ more benign alert episodes; post-alert kill-chai
 use, against linear, attention-based and tree-based detectors, the SigmaHQ community rules and the EDR product's own alerts,
 showing where the advantage comes from: rules and the linear detector are on par when held-out attacks nearly
 duplicate training attacks, rules are far better (+0.30 recall, 10/10 scenarios) when the exploit family changes,
-and they match the community library at a lower alert rate while naming the stage (\S\ref{sec:atlas}).
+and they are on par with the community library at a lower alert rate while naming the stage (\S\ref{sec:atlas}).
+Combined with the library, the learned rules act as a confirmation filter that removes 37--48\% of its benign alerts
+without losing a detected window, and the union dominates the library in recall and alert volume (\S\ref{sec:combo}).
 \item An analysis of the neural layer: label-free semantic classes rediscover the most useful expert-written class
 (``any command the web-server user runs from a shell'') and reach 97\% of the expert classes' recall without
 expert-written classes; rules over general classes of either origin are robust to tool substitution, whereas tool-specific rules and
@@ -813,6 +816,54 @@ bottom: tactic-agnostic scoring.}
 \label{fig:curve}
 \end{figure}
 
+\subsection{Learned rules and the library together}
+\label{sec:combo}
+A SOC that adopts learned rules keeps its curated library, so the operational question is what the combination
+yields. We combine the learned policy with SigmaHQ on the same window grid in two ways, both fixed before looking at
+the results. \emph{Union}: an alert fires if either source fires. \emph{Confirmation}: a library alert is kept only
+if a learned rule fired within $\pm60$ minutes, the corroboration window of the post-alert processing in
+Section~\ref{sec:post}; the learned rules then act as a triage filter for the library. Table~\ref{tab:combo} reports
+both protocols.
+
+\begin{table}[t]
+\caption{ATLASv2: learned rules combined with the SigmaHQ library (mean over ten held-out scenarios). Tactic-agnostic
+scoring unless marked per-tactic. ``Confirmed'': library alerts kept only if a learned rule fired within $\pm60$
+min. In the last column, $\Delta$ alerts is the change in benign alert episodes per day relative to the full library (leave-one-scenario-out / leave-family-out).
+Paired tests over scenarios (Wilcoxon) are given in the text.}
+\label{tab:combo}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Leave-one-scenario-out} & \multicolumn{2}{c}{Leave-family-out} & \\
+Detector & Recall & Ep./day & Recall & Ep./day & $\Delta$ alerts \\
+\midrule
+SigmaHQ (all rules) & 0.851 & 8.92 & 0.851 & 8.92 & --- \\
+SigmaHQ (high/critical) & 0.806 & 3.32 & 0.806 & 3.32 & \\
+Learned rules & 0.942 & 2.28 & 0.761 & 2.08 & \\
+Rules $\cup$ SigmaHQ high/critical & 0.948 & 4.97 & 0.920 & 4.55 & \\
+SigmaHQ all, rule-confirmed & 0.851 & 4.62 & 0.851 & 5.63 & $-$48\% / $-$37\% \\
+Rules $\cup$ SigmaHQ all rule-confirmed & \textbf{0.948} & 5.43 & \textbf{0.965} & 6.46 & $-$39\% / $-$28\% \\
+\midrule
+\emph{Per-tactic:} learned rules & 0.841 & 2.28 & 0.694 & 2.08 & \\
+\emph{Per-tactic:} rules $\cup$ SigmaHQ tagged & 0.899 & 6.02 & 0.877 & 6.02 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three results stand out. First, confirmation by the learned rules removes 48\% (leave-one-scenario-out) and 37\%
+(leave-family-out) of the library's benign alert episodes without losing a single detected attack window: recall
+stays at 0.851 in every scenario, and the alert volume falls in 8 of 10 scenarios and rises in none ($p=0.008$ in
+both protocols). With a $\pm30$-minute window the reduction is 53\% and 39\% at unchanged recall; with $\pm15$
+minutes it reaches 62\% and 63\%, at a small recall cost in the leave-family-out protocol (0.838). Second, the union of the
+learned rules and the confirmed library dominates the full library on both axes: higher recall (0.948 and 0.965
+against 0.851; 5 wins, 0 losses, 5 ties in each protocol) at fewer alerts (5.4 and 6.5 against 8.9 episodes per day;
+$p=0.008$ and $p=0.031$). Third, the two sources are complementary exactly where the learned rules are weakest: when
+the exploit family is unseen, adding the high-severity library raises recall from 0.761 to 0.920, and per-tactic
+recall rises from 0.694 to 0.877 when library rules tagged with the right tactic are added (7 wins, 0 losses, Holm
+$p=0.016$). In-distribution the library adds little (0.942 to 0.948), because the learned rules already cover almost
+every window. With ten scenarios and many ties, the recall gains over a single source reach $p=0.06$, the smallest
+attainable value with five untied scenarios; we report them as consistent in direction rather than significant.
+
 \subsection{Observability: the ceiling is in the logs}
 \label{sec:ceiling}
 To separate learning errors from observability limits we compute, for every testbed and tactic, a \emph{single-atom
@@ -859,6 +910,7 @@ Weak labels at a finer granularity help, coarser ones hurt (neural classes, $K$=
 30 minutes shows the limit of how vague the supervision may be.
 
 \subsection{Post-alert processing}
+\label{sec:post}
 Post-alert corroboration and causal filtering are popular ways to reduce alert fatigue. For the rules they only cost
 recall (V2: 0.738$\rightarrow$0.728 with corroboration, 0.720 with causal filtering; V1.1: up to $-$0.16), because the rules
 raise almost no benign alerts to filter. For the MIL detector causal filtering is effective (benign episodes
@@ -916,8 +968,9 @@ names the tactic correctly far less often (0.28 recall when only rules tagged wi
 because its rules describe techniques, not the stages of a particular intrusion. Learned rules and curated
 libraries are complementary: SigmaHQ encodes community knowledge of known techniques; \sys{} encodes the defender's
 own environment, selects only what is rare in that environment's benign traffic, and attaches each rule to a
-stage. SigmaHQ rules can also be offered to \sys{} as candidate atoms, so that the budgeted selector chooses among
-them.
+stage. Section~\ref{sec:combo} measures this complementarity: the learned rules remove 37--48\% of the library's benign alerts
+as a confirmation filter at no recall cost, and the library fills the learned rules' gaps on unseen exploit families.
+SigmaHQ rules could also be offered to \sys{} as candidate atoms, so that the budgeted selector chooses among them.
 
 \paragraph{Limitations}
 Two of the three dataset families come from the same simulation framework~\cite{landauer2021haveit,landauer2023maintainable},
@@ -968,7 +1021,8 @@ a MIL detector at the same alarm rate, while the detector needs 30--460$\times$ 
 their recall,
 and on Windows endpoint data they carry over to attacks with a different exploit, where linear, attention-based and
 tree-based detectors trained on the same labels do not. Scored without regard to the stage, they are on par with a curated community rule library at a lower alert rate,
-and unlike it they name the attack stage.
+and unlike it they name the attack stage; deployed next to the library, they remove 37--48\% of its benign alerts as a
+confirmation filter, while the library covers the exploit families the learned rules have not seen.
 General rules keep working when the attacker switches tools; on log sources with a compact vocabulary the neural
 layer supplies such general classes without an expert, on high-volume endpoint telemetry it does not yet. Where the rules fall short, the oracle analysis indicates that the logs, more often than the learner, are the limit.
 

@@ -1,0 +1,50 @@
+## leave-one-scenario-out, tactic-agnostic scoring
+  rules                                    recall 0.942 ep/day  2.28
+  SigmaHQ high+                            recall 0.806 ep/day  3.32
+  SigmaHQ all                              recall 0.851 ep/day  8.92
+  rules | SigmaHQ high+                    recall 0.948 ep/day  4.97
+  rules | SigmaHQ all                      recall 0.948 ep/day  9.73
+  SigmaHQ all, rule-confirmed (60 min)     recall 0.851 ep/day  4.62
+  rules | SigmaHQ all rule-confirmed       recall 0.948 ep/day  5.43
+  SigmaHQ all, rule-confirmed (15 min)     recall 0.851 ep/day  3.35
+  SigmaHQ all, rule-confirmed (30 min)     recall 0.851 ep/day  4.19
+    rules | SigmaHQ high+ vs rules: delta +0.007 W/L 1/0 p=1.0000 holm=1.0000
+    rules | SigmaHQ high+ vs SigmaHQ high+: delta +0.142 W/L 8/0 p=0.0078 holm=0.0547
+    rules | SigmaHQ all vs rules: delta +0.007 W/L 1/0 p=1.0000 holm=1.0000
+    rules | SigmaHQ all vs SigmaHQ all: delta +0.097 W/L 5/0 p=0.0625 holm=0.3750
+    SigmaHQ all, rule-confirmed (60 min) vs SigmaHQ all: delta +0.000 W/L 0/0 p=1.0000 holm=1.0000
+    rules | SigmaHQ all rule-confirmed vs rules: delta +0.007 W/L 1/0 p=1.0000 holm=1.0000
+    rules | SigmaHQ all rule-confirmed vs SigmaHQ all: delta +0.097 W/L 5/0 p=0.0625 holm=0.3750
+## leave-one-scenario-out, per-tactic scoring
+  rules                                    recall 0.841 ep/day  2.28
+  SigmaHQ all, tagged                      recall 0.281 ep/day  5.00
+  rules | SigmaHQ tagged                   recall 0.899 ep/day  6.02
+    rules | SigmaHQ tagged vs rules: delta +0.058 W/L 4/0 p=0.1250 holm=0.1250
+    rules | SigmaHQ tagged vs SigmaHQ all, tagged: delta +0.618 W/L 10/0 p=0.0020 holm=0.0039
+  [leave-one-scenario-out, tactic-agnostic] alerts: SigmaHQ all minus SigmaHQ all, rule-confirmed (60 min): +4.30 ep/day, fewer in 8/10, more in 0/10, p=0.0078
+  [leave-one-scenario-out, tactic-agnostic] alerts: SigmaHQ all minus rules | SigmaHQ all rule-confirmed: +3.48 ep/day, fewer in 8/10, more in 0/10, p=0.0078
+## leave-family-out, tactic-agnostic scoring
+  rules                                    recall 0.761 ep/day  2.08
+  SigmaHQ high+                            recall 0.806 ep/day  3.32
+  SigmaHQ all                              recall 0.851 ep/day  8.92
+  rules | SigmaHQ high+                    recall 0.920 ep/day  4.55
+  rules | SigmaHQ all                      recall 0.965 ep/day  9.75
+  SigmaHQ all, rule-confirmed (60 min)     recall 0.851 ep/day  5.63
+  rules | SigmaHQ all rule-confirmed       recall 0.965 ep/day  6.46
+  SigmaHQ all, rule-confirmed (15 min)     recall 0.838 ep/day  3.33
+  SigmaHQ all, rule-confirmed (30 min)     recall 0.851 ep/day  5.41
+    rules | SigmaHQ high+ vs rules: delta +0.159 W/L 5/0 p=0.0625 holm=0.4375
+    rules | SigmaHQ high+ vs SigmaHQ high+: delta +0.114 W/L 5/0 p=0.0625 holm=0.4375
+    rules | SigmaHQ all vs rules: delta +0.204 W/L 5/0 p=0.0625 holm=0.4375
+    rules | SigmaHQ all vs SigmaHQ all: delta +0.114 W/L 5/0 p=0.0625 holm=0.4375
+    SigmaHQ all, rule-confirmed (60 min) vs SigmaHQ all: delta +0.000 W/L 0/0 p=1.0000 holm=1.0000
+    rules | SigmaHQ all rule-confirmed vs rules: delta +0.204 W/L 5/0 p=0.0625 holm=0.4375
+    rules | SigmaHQ all rule-confirmed vs SigmaHQ all: delta +0.114 W/L 5/0 p=0.0625 holm=0.4375
+## leave-family-out, per-tactic scoring
+  rules                                    recall 0.694 ep/day  2.08
+  SigmaHQ all, tagged                      recall 0.281 ep/day  5.00
+  rules | SigmaHQ tagged                   recall 0.877 ep/day  6.02
+    rules | SigmaHQ tagged vs rules: delta +0.183 W/L 7/0 p=0.0156 holm=0.0156
+    rules | SigmaHQ tagged vs SigmaHQ all, tagged: delta +0.596 W/L 10/0 p=0.0020 holm=0.0039
+  [leave-family-out, tactic-agnostic] alerts: SigmaHQ all minus SigmaHQ all, rule-confirmed (60 min): +3.29 ep/day, fewer in 8/10, more in 0/10, p=0.0078
+  [leave-family-out, tactic-agnostic] alerts: SigmaHQ all minus rules | SigmaHQ all rule-confirmed: +2.45 ep/day, fewer in 6/10, more in 1/10, p=0.0312

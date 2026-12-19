@@ -1,0 +1,12 @@
+rules 1798 {'file_change': 1, 'file_delete': 12, 'file_event': 167, 'file_rename': 1, 'image_load': 101, 'network_connection': 51, 'process_access': 23, 'process_creation': 1193, 'registry_add': 1, 'registry_delete': 10, 'registry_event': 31, 'registry_set': 207} skipped {'category': 628}
+events 200000 hit windows 13
+events 400000 hit windows 16
+events 600000 hit windows 22
+events 800000 hit windows 24
+events 1000000 hit windows 34
+events 1200000 hit windows 64
+events 1400000 hit windows 88
+events 1600000 hit windows 110
+events 1800000 hit windows 159
+rules that fired 41
+wrote runs/combo/sigmahq.jsonl

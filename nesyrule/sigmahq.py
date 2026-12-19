@@ -202,6 +202,10 @@ def main():
                         for t in S.ATT:
                             if any(TAG[t] in rules[i]["tags"] for i in ids):
                                 perf[t][w] = True
+                if os.environ.get("NESY_DUMPF"):  # per-window firings, for combination with the learned rules
+                    d = os.environ["NESY_DUMPF"]; os.makedirs(d, exist_ok=True)
+                    np.savez_compressed(f"{d}/{tb}_{lvl_name}.npz", any=anyf, tagged=np.stack([perf[t] for t in S.ATT], 1),
+                                        tactics=np.array(S.ATT))
                 for mode, getf in (("tagged", lambda t: perf[t]), ("any", lambda t: anyf)):
                     G = np.stack([getf(t) for t in S.ATT], 1)
                     epd = episodes_per_day(G.any(1), benign)
