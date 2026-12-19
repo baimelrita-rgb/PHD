@@ -42,3 +42,12 @@ Environment knobs: `NESY_DS` (ait / v1x / atlas2), `NESY_SEM` (hand / semK / com
 Rule search is deterministic. k-means, MIL and bootstrap use seed 0; attention-MIL uses torch seed 0 on CPU with one
 thread (`torch.set_num_threads(1)`). Learned detectors at the 0 % budget put their threshold on the single highest
 negative-bag score, so their alert rate can move with floating-point summation order (thread count); recall does not.
+
+## Learned rules combined with SigmaHQ (ATLASv2, Section "Learned rules and the library together")
+```
+export NESY_DS=atlas2 NESY_GEN=size NESY_NS=1,2,3,5,10,20 NESY_SEM=hand
+NESY_DUMPF=runs/combo/rules_loso python -m nesyrule.post --out runs/combo/hand_loso.jsonl
+NESY_FAMILY=1 NESY_DUMPF=runs/combo/rules_fam python -m nesyrule.post --out runs/combo/hand_fam.jsonl
+NESY_DUMPF=runs/combo/sigmahq python -m nesyrule.sigmahq --out runs/combo/sigmahq.jsonl
+python -m nesyrule.combo_atlas      # -> runs/combo_atlas2.txt
+```

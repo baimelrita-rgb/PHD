@@ -1,0 +1,11 @@
+classes 1695
+s1 7s {'initial_access': ['r3'], 'execution': ['r3', 'r3', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+s2 7s {'initial_access': ['r3'], 'execution': ['r3', 'r3', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+s3 7s {'initial_access': ['r3'], 'execution': ['r2', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+s4 8s {'initial_access': ['r3'], 'execution': ['r3', 'r3', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+m1 7s {'initial_access': ['r3'], 'execution': ['r3', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3', 'r3'], 'lateral_movement': ['r3']}
+m2 7s {'initial_access': ['r3'], 'execution': ['r3', 'r3', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+m3 7s {'initial_access': ['r3'], 'execution': ['r3', 'r3', 'r3'], 'command_and_control': ['r3', 'r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+m4 8s {'initial_access': ['r3'], 'execution': ['r3', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+m5 8s {'initial_access': ['r3'], 'execution': ['r3', 'r3'], 'command_and_control': ['r3', 'r3'], 'exfil': ['r3'], 'lateral_movement': ['r3']}
+m6 10s {'initial_access': ['r3'], 'execution': ['r3', 'r3'], 'command_and_control': ['r3'], 'exfil': ['r3', 'r3'], 'lateral_movement': ['r3']}

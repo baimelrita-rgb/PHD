@@ -297,6 +297,10 @@ def main():
                 for j, t in enumerate(tactics):
                     for r in rules[(v, t)]:
                         F[:, j] |= fire(A, C, r)
+                DUMP = os.environ.get("NESY_DUMPF", "")
+                if DUMP and v == "set_general":  # per-window firings, for combination with other detectors
+                    os.makedirs(DUMP, exist_ok=True)
+                    np.savez_compressed(f"{DUMP}/{tb}.npz", F=F, tactics=np.array(tactics))
                 for kind, H in posts:
                     G = postprocess(F, kind, H)
                     tag = f"{a.prefix}{v}|{kind}{H if H else ''}"
