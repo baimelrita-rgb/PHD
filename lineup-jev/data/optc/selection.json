@@ -1,0 +1,6611 @@
+{
+ "seed": 20261229,
+ "report_hosts": [
+  "0005",
+  "0010",
+  "0051",
+  "0069",
+  "0104",
+  "0170",
+  "0201",
+  "0203",
+  "0205",
+  "0255",
+  "0321",
+  "0351",
+  "0355",
+  "0358",
+  "0402",
+  "0419",
+  "0462",
+  "0501",
+  "0503",
+  "0559",
+  "0609",
+  "0618",
+  "0660",
+  "0771",
+  "0811",
+  "0851",
+  "0874",
+  "0955",
+  "0974"
+ ],
+ "other_hosts": [
+  "0053",
+  "0067",
+  "0106",
+  "0107",
+  "0114",
+  "0117",
+  "0124",
+  "0153",
+  "0160",
+  "0165",
+  "0166",
+  "0172",
+  "0175",
+  "0202",
+  "0208",
+  "0218",
+  "0251",
+  "0252",
+  "0256",
+  "0258",
+  "0264",
+  "0271",
+  "0301",
+  "0314",
+  "0315",
+  "0322",
+  "0353",
+  "0360",
+  "0367",
+  "0415",
+  "0418",
+  "0420",
+  "0421",
+  "0425",
+  "0456",
+  "0459",
+  "0460",
+  "0463",
+  "0469",
+  "0474",
+  "0511",
+  "0513",
+  "0521",
+  "0523",
+  "0525",
+  "0552",
+  "0556",
+  "0563",
+  "0570",
+  "0572",
+  "0601",
+  "0604",
+  "0613",
+  "0615",
+  "0616",
+  "0620",
+  "0622",
+  "0623",
+  "0655",
+  "0657",
+  "0659",
+  "0663",
+  "0665",
+  "0667",
+  "0673",
+  "0702",
+  "0703",
+  "0705",
+  "0710",
+  "0712",
+  "0724",
+  "0752",
+  "0753",
+  "0754",
+  "0757",
+  "0760",
+  "0761",
+  "0762",
+  "0764",
+  "0768",
+  "0769",
+  "0773",
+  "0775",
+  "0805",
+  "0814",
+  "0815",
+  "0821",
+  "0852",
+  "0856",
+  "0858",
+  "0872",
+  "0907",
+  "0909",
+  "0910",
+  "0912",
+  "0952",
+  "0953",
+  "0972",
+  "0973",
+  "0975"
+ ],
+ "hosts_per_day": {
+  "17": 350,
+  "18": 595,
+  "19": 475,
+  "20": 475,
+  "21": 473,
+  "22": 475,
+  "23": 500,
+  "24": 500,
+  "25": 500
+ },
+ "files": {
+  "17_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-17-sysclient0051.parquet",
+    81723118
+   ]
+  ],
+  "17_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-17-sysclient0069.parquet",
+    130302187
+   ]
+  ],
+  "17_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-17-sysclient0104.parquet",
+    97863716
+   ]
+  ],
+  "17_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-17-sysclient0170.parquet",
+    201505110
+   ]
+  ],
+  "17_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-17-sysclient0201.parquet",
+    217525988
+   ]
+  ],
+  "17_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-17-sysclient0203.parquet",
+    166503123
+   ]
+  ],
+  "17_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-17-sysclient0205.parquet",
+    141615838
+   ]
+  ],
+  "17_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-17-sysclient0255.parquet",
+    136827455
+   ]
+  ],
+  "17_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-17-sysclient0321.parquet",
+    55452090
+   ]
+  ],
+  "17_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-17-sysclient0351.parquet",
+    204393887
+   ]
+  ],
+  "17_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-17-sysclient0355.parquet",
+    158104342
+   ]
+  ],
+  "17_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-17-sysclient0358.parquet",
+    165267969
+   ]
+  ],
+  "17_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-17-sysclient0402.parquet",
+    127995994
+   ]
+  ],
+  "17_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-17-sysclient0419.parquet",
+    201810973
+   ]
+  ],
+  "17_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-17-sysclient0462.parquet",
+    158765963
+   ]
+  ],
+  "17_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-17-sysclient0053.parquet",
+    96524027
+   ]
+  ],
+  "17_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-17-sysclient0067.parquet",
+    128219080
+   ]
+  ],
+  "17_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-17-sysclient0106.parquet",
+    95724017
+   ]
+  ],
+  "17_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-17-sysclient0107.parquet",
+    92967872
+   ]
+  ],
+  "17_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-17-sysclient0114.parquet",
+    79551126
+   ]
+  ],
+  "17_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-17-sysclient0117.parquet",
+    120616833
+   ]
+  ],
+  "17_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-17-sysclient0124.parquet",
+    120225601
+   ]
+  ],
+  "17_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-17-sysclient0153.parquet",
+    96144816
+   ]
+  ],
+  "17_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-17-sysclient0160.parquet",
+    160745115
+   ]
+  ],
+  "17_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-17-sysclient0165.parquet",
+    165919767
+   ]
+  ],
+  "17_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-17-sysclient0166.parquet",
+    122466914
+   ]
+  ],
+  "17_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-17-sysclient0172.parquet",
+    121197953
+   ]
+  ],
+  "17_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-17-sysclient0175.parquet",
+    170282885
+   ]
+  ],
+  "17_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-17-sysclient0202.parquet",
+    213613063
+   ]
+  ],
+  "17_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-17-sysclient0208.parquet",
+    54492998
+   ]
+  ],
+  "17_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-17-sysclient0218.parquet",
+    120674523
+   ]
+  ],
+  "17_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-17-sysclient0251.parquet",
+    208289544
+   ]
+  ],
+  "17_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-17-sysclient0252.parquet",
+    212037882
+   ]
+  ],
+  "17_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-17-sysclient0256.parquet",
+    162380003
+   ]
+  ],
+  "17_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-17-sysclient0258.parquet",
+    98478483
+   ]
+  ],
+  "17_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-17-sysclient0264.parquet",
+    98036550
+   ]
+  ],
+  "17_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-17-sysclient0271.parquet",
+    137644909
+   ]
+  ],
+  "17_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-17-sysclient0301.parquet",
+    159402875
+   ]
+  ],
+  "17_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-17-sysclient0314.parquet",
+    141148633
+   ]
+  ],
+  "17_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-17-sysclient0315.parquet",
+    156992090
+   ]
+  ],
+  "17_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-17-sysclient0322.parquet",
+    203920751
+   ]
+  ],
+  "17_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-17-sysclient0353.parquet",
+    161355235
+   ]
+  ],
+  "17_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-17-sysclient0360.parquet",
+    95843681
+   ]
+  ],
+  "17_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-17-sysclient0367.parquet",
+    84581558
+   ]
+  ],
+  "17_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-17-sysclient0415.parquet",
+    204820592
+   ]
+  ],
+  "17_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-17-sysclient0418.parquet",
+    203538417
+   ]
+  ],
+  "17_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-17-sysclient0420.parquet",
+    121919948
+   ]
+  ],
+  "17_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-17-sysclient0421.parquet",
+    213753166
+   ]
+  ],
+  "17_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-17-sysclient0425.parquet",
+    130831027
+   ]
+  ],
+  "17_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-17-sysclient0456.parquet",
+    96456468
+   ]
+  ],
+  "17_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-17-sysclient0459.parquet",
+    166894955
+   ]
+  ],
+  "17_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-17-sysclient0460.parquet",
+    162115082
+   ]
+  ],
+  "17_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-17-sysclient0463.parquet",
+    155991193
+   ]
+  ],
+  "17_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-17-sysclient0469.parquet",
+    207111132
+   ]
+  ],
+  "17_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-17-sysclient0474.parquet",
+    116162147
+   ]
+  ],
+  "18_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-18-sysclient0051.parquet",
+    77924089
+   ]
+  ],
+  "18_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-18-sysclient0069.parquet",
+    115835534
+   ]
+  ],
+  "18_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-18-sysclient0104.parquet",
+    96128248
+   ]
+  ],
+  "18_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-18-sysclient0170.parquet",
+    117683211
+   ]
+  ],
+  "18_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-18-sysclient0201.parquet",
+    112487383
+   ]
+  ],
+  "18_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-18-sysclient0203.parquet",
+    91451639
+   ]
+  ],
+  "18_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-18-sysclient0205.parquet",
+    92754566
+   ]
+  ],
+  "18_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-18-sysclient0255.parquet",
+    94091797
+   ]
+  ],
+  "18_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-18-sysclient0321.parquet",
+    34235109
+   ]
+  ],
+  "18_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-18-sysclient0351.parquet",
+    113813855
+   ]
+  ],
+  "18_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-18-sysclient0355.parquet",
+    85750496
+   ]
+  ],
+  "18_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-18-sysclient0358.parquet",
+    83771907
+   ]
+  ],
+  "18_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-18-sysclient0402.parquet",
+    89962348
+   ]
+  ],
+  "18_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-18-sysclient0419.parquet",
+    120253665
+   ]
+  ],
+  "18_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-18-sysclient0462.parquet",
+    91055611
+   ]
+  ],
+  "18_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-18-sysclient0501.parquet",
+    30468913
+   ]
+  ],
+  "18_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-18-sysclient0503.parquet",
+    22873464
+   ]
+  ],
+  "18_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-18-sysclient0559.parquet",
+    22829236
+   ]
+  ],
+  "18_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0609.parquet",
+    22843720
+   ]
+  ],
+  "18_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0618.parquet",
+    31108989
+   ]
+  ],
+  "18_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0660.parquet",
+    23967686
+   ]
+  ],
+  "18_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0771.parquet",
+    28264639
+   ]
+  ],
+  "18_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-18-sysclient0811.parquet",
+    22826882
+   ]
+  ],
+  "18_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-18-sysclient0851.parquet",
+    27333301
+   ]
+  ],
+  "18_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-18-sysclient0874.parquet",
+    24906661
+   ]
+  ],
+  "18_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-18-sysclient0955.parquet",
+    21641799
+   ]
+  ],
+  "18_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-18-sysclient0974.parquet",
+    27711221
+   ]
+  ],
+  "18_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-18-sysclient0053.parquet",
+    91894811
+   ]
+  ],
+  "18_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-18-sysclient0067.parquet",
+    114945830
+   ]
+  ],
+  "18_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-18-sysclient0106.parquet",
+    93365841
+   ]
+  ],
+  "18_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-18-sysclient0107.parquet",
+    92868007
+   ]
+  ],
+  "18_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-18-sysclient0114.parquet",
+    84411863
+   ]
+  ],
+  "18_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-18-sysclient0117.parquet",
+    113633292
+   ]
+  ],
+  "18_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-18-sysclient0124.parquet",
+    116200912
+   ]
+  ],
+  "18_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-18-sysclient0153.parquet",
+    96916884
+   ]
+  ],
+  "18_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-18-sysclient0160.parquet",
+    90420117
+   ]
+  ],
+  "18_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-18-sysclient0165.parquet",
+    114478748
+   ]
+  ],
+  "18_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-18-sysclient0166.parquet",
+    112585082
+   ]
+  ],
+  "18_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-18-sysclient0172.parquet",
+    115564966
+   ]
+  ],
+  "18_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-18-sysclient0175.parquet",
+    120497342
+   ]
+  ],
+  "18_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-18-sysclient0202.parquet",
+    120112276
+   ]
+  ],
+  "18_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-18-sysclient0208.parquet",
+    27346538
+   ]
+  ],
+  "18_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-18-sysclient0218.parquet",
+    117501114
+   ]
+  ],
+  "18_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-18-sysclient0251.parquet",
+    110525646
+   ]
+  ],
+  "18_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-18-sysclient0252.parquet",
+    118410599
+   ]
+  ],
+  "18_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-18-sysclient0256.parquet",
+    93371233
+   ]
+  ],
+  "18_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-18-sysclient0258.parquet",
+    88784662
+   ]
+  ],
+  "18_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-18-sysclient0264.parquet",
+    89636522
+   ]
+  ],
+  "18_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-18-sysclient0271.parquet",
+    79454568
+   ]
+  ],
+  "18_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-18-sysclient0301.parquet",
+    114665084
+   ]
+  ],
+  "18_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-18-sysclient0314.parquet",
+    90836117
+   ]
+  ],
+  "18_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-18-sysclient0315.parquet",
+    113128632
+   ]
+  ],
+  "18_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-18-sysclient0322.parquet",
+    103913389
+   ]
+  ],
+  "18_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-18-sysclient0353.parquet",
+    94443323
+   ]
+  ],
+  "18_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-18-sysclient0360.parquet",
+    88465221
+   ]
+  ],
+  "18_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-18-sysclient0367.parquet",
+    91673738
+   ]
+  ],
+  "18_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-18-sysclient0415.parquet",
+    116793161
+   ]
+  ],
+  "18_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-18-sysclient0418.parquet",
+    115754020
+   ]
+  ],
+  "18_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-18-sysclient0420.parquet",
+    114858150
+   ]
+  ],
+  "18_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-18-sysclient0421.parquet",
+    108856778
+   ]
+  ],
+  "18_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-18-sysclient0425.parquet",
+    114738736
+   ]
+  ],
+  "18_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-18-sysclient0456.parquet",
+    91425920
+   ]
+  ],
+  "18_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-18-sysclient0459.parquet",
+    92647125
+   ]
+  ],
+  "18_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-18-sysclient0460.parquet",
+    90326651
+   ]
+  ],
+  "18_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-18-sysclient0463.parquet",
+    94954541
+   ]
+  ],
+  "18_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-18-sysclient0469.parquet",
+    115792867
+   ]
+  ],
+  "18_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-18-sysclient0474.parquet",
+    119160973
+   ]
+  ],
+  "18_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-18-sysclient0511.parquet",
+    23497689
+   ]
+  ],
+  "18_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-18-sysclient0513.parquet",
+    23834689
+   ]
+  ],
+  "18_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-18-sysclient0521.parquet",
+    28658038
+   ]
+  ],
+  "18_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-18-sysclient0523.parquet",
+    29521287
+   ]
+  ],
+  "18_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-18-sysclient0525.parquet",
+    30947645
+   ]
+  ],
+  "18_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-18-sysclient0552.parquet",
+    31242532
+   ]
+  ],
+  "18_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-18-sysclient0556.parquet",
+    22847413
+   ]
+  ],
+  "18_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-18-sysclient0563.parquet",
+    22905090
+   ]
+  ],
+  "18_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-18-sysclient0570.parquet",
+    30944803
+   ]
+  ],
+  "18_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-18-sysclient0572.parquet",
+    26357573
+   ]
+  ],
+  "18_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0601.parquet",
+    26742450
+   ]
+  ],
+  "18_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0604.parquet",
+    22300833
+   ]
+  ],
+  "18_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0613.parquet",
+    22535414
+   ]
+  ],
+  "18_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0615.parquet",
+    28860633
+   ]
+  ],
+  "18_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0616.parquet",
+    32522978
+   ]
+  ],
+  "18_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0620.parquet",
+    31376281
+   ]
+  ],
+  "18_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0622.parquet",
+    29102717
+   ]
+  ],
+  "18_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-18-sysclient0623.parquet",
+    30027918
+   ]
+  ],
+  "18_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0655.parquet",
+    23321780
+   ]
+  ],
+  "18_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0657.parquet",
+    23031228
+   ]
+  ],
+  "18_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0659.parquet",
+    22378790
+   ]
+  ],
+  "18_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0663.parquet",
+    21964061
+   ]
+  ],
+  "18_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0665.parquet",
+    28541789
+   ]
+  ],
+  "18_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0667.parquet",
+    30422505
+   ]
+  ],
+  "18_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-18-sysclient0673.parquet",
+    29264860
+   ]
+  ],
+  "18_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-18-sysclient0702.parquet",
+    28658839
+   ]
+  ],
+  "18_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-18-sysclient0703.parquet",
+    22839419
+   ]
+  ],
+  "18_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-18-sysclient0705.parquet",
+    23072172
+   ]
+  ],
+  "18_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-18-sysclient0710.parquet",
+    22442150
+   ]
+  ],
+  "18_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-18-sysclient0712.parquet",
+    22583631
+   ]
+  ],
+  "18_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-18-sysclient0724.parquet",
+    27249132
+   ]
+  ],
+  "18_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0752.parquet",
+    27447428
+   ]
+  ],
+  "18_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0753.parquet",
+    21393551
+   ]
+  ],
+  "18_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0754.parquet",
+    21311454
+   ]
+  ],
+  "18_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0757.parquet",
+    22612698
+   ]
+  ],
+  "18_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0760.parquet",
+    21887615
+   ]
+  ],
+  "18_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0761.parquet",
+    22942970
+   ]
+  ],
+  "18_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0762.parquet",
+    21863470
+   ]
+  ],
+  "18_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0764.parquet",
+    22255095
+   ]
+  ],
+  "18_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0768.parquet",
+    28953925
+   ]
+  ],
+  "18_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0769.parquet",
+    31103103
+   ]
+  ],
+  "18_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0773.parquet",
+    26576577
+   ]
+  ],
+  "18_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-18-sysclient0775.parquet",
+    29493568
+   ]
+  ],
+  "18_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-18-sysclient0805.parquet",
+    22634232
+   ]
+  ],
+  "18_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-18-sysclient0814.parquet",
+    22314504
+   ]
+  ],
+  "18_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-18-sysclient0815.parquet",
+    25354261
+   ]
+  ],
+  "18_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-18-sysclient0821.parquet",
+    27455822
+   ]
+  ],
+  "18_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-18-sysclient0852.parquet",
+    28537687
+   ]
+  ],
+  "18_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-18-sysclient0856.parquet",
+    20450591
+   ]
+  ],
+  "18_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-18-sysclient0858.parquet",
+    21638002
+   ]
+  ],
+  "18_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-18-sysclient0872.parquet",
+    26966235
+   ]
+  ],
+  "18_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-18-sysclient0907.parquet",
+    20346358
+   ]
+  ],
+  "18_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-18-sysclient0909.parquet",
+    20201144
+   ]
+  ],
+  "18_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-18-sysclient0910.parquet",
+    21100719
+   ]
+  ],
+  "18_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-18-sysclient0912.parquet",
+    20753115
+   ]
+  ],
+  "18_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-18-sysclient0952.parquet",
+    29316745
+   ]
+  ],
+  "18_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-18-sysclient0953.parquet",
+    21636065
+   ]
+  ],
+  "18_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-18-sysclient0972.parquet",
+    28587354
+   ]
+  ],
+  "18_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-18-sysclient0973.parquet",
+    28494263
+   ]
+  ],
+  "18_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-18-sysclient0975.parquet",
+    26872062
+   ]
+  ],
+  "19_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-19-sysclient0051.parquet",
+    138995516
+   ]
+  ],
+  "19_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-19-sysclient0069.parquet",
+    151545428
+   ]
+  ],
+  "19_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-19-sysclient0104.parquet",
+    121913826
+   ]
+  ],
+  "19_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-19-sysclient0170.parquet",
+    143561968
+   ]
+  ],
+  "19_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-19-sysclient0201.parquet",
+    144356162
+   ]
+  ],
+  "19_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-19-sysclient0203.parquet",
+    121356921
+   ]
+  ],
+  "19_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-19-sysclient0205.parquet",
+    120988233
+   ]
+  ],
+  "19_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-19-sysclient0255.parquet",
+    122809800
+   ]
+  ],
+  "19_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-19-sysclient0321.parquet",
+    121578774
+   ]
+  ],
+  "19_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-19-sysclient0351.parquet",
+    153230701
+   ]
+  ],
+  "19_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-19-sysclient0355.parquet",
+    120913929
+   ]
+  ],
+  "19_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-19-sysclient0358.parquet",
+    114094522
+   ]
+  ],
+  "19_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-19-sysclient0402.parquet",
+    156033028
+   ]
+  ],
+  "19_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-19-sysclient0419.parquet",
+    150712418
+   ]
+  ],
+  "19_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-19-sysclient0462.parquet",
+    121482477
+   ]
+  ],
+  "19_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-19-sysclient0501.parquet",
+    143329466
+   ]
+  ],
+  "19_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-19-sysclient0503.parquet",
+    95971936
+   ]
+  ],
+  "19_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-19-sysclient0559.parquet",
+    119326433
+   ]
+  ],
+  "19_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0609.parquet",
+    120877922
+   ]
+  ],
+  "19_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0618.parquet",
+    147190989
+   ]
+  ],
+  "19_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0660.parquet",
+    124165253
+   ]
+  ],
+  "19_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0771.parquet",
+    159355572
+   ]
+  ],
+  "19_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-19-sysclient0811.parquet",
+    121324145
+   ]
+  ],
+  "19_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-19-sysclient0851.parquet",
+    146086762
+   ]
+  ],
+  "19_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-19-sysclient0874.parquet",
+    148663538
+   ]
+  ],
+  "19_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-19-sysclient0955.parquet",
+    120955531
+   ]
+  ],
+  "19_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-19-sysclient0974.parquet",
+    152672905
+   ]
+  ],
+  "19_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-19-sysclient0053.parquet",
+    122322537
+   ]
+  ],
+  "19_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-19-sysclient0067.parquet",
+    153297859
+   ]
+  ],
+  "19_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-19-sysclient0106.parquet",
+    121861036
+   ]
+  ],
+  "19_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-19-sysclient0107.parquet",
+    122259303
+   ]
+  ],
+  "19_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-19-sysclient0114.parquet",
+    120219945
+   ]
+  ],
+  "19_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-19-sysclient0117.parquet",
+    149399642
+   ]
+  ],
+  "19_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-19-sysclient0124.parquet",
+    130664465
+   ]
+  ],
+  "19_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-19-sysclient0153.parquet",
+    123385178
+   ]
+  ],
+  "19_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-19-sysclient0160.parquet",
+    119279119
+   ]
+  ],
+  "19_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-19-sysclient0165.parquet",
+    154733052
+   ]
+  ],
+  "19_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-19-sysclient0166.parquet",
+    150996326
+   ]
+  ],
+  "19_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-19-sysclient0172.parquet",
+    155940174
+   ]
+  ],
+  "19_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-19-sysclient0175.parquet",
+    149156291
+   ]
+  ],
+  "19_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-19-sysclient0202.parquet",
+    154299325
+   ]
+  ],
+  "19_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-19-sysclient0208.parquet",
+    124916731
+   ]
+  ],
+  "19_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-19-sysclient0218.parquet",
+    150270465
+   ]
+  ],
+  "19_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-19-sysclient0251.parquet",
+    124942016
+   ]
+  ],
+  "19_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-19-sysclient0252.parquet",
+    153868367
+   ]
+  ],
+  "19_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-19-sysclient0256.parquet",
+    122371903
+   ]
+  ],
+  "19_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-19-sysclient0258.parquet",
+    122211049
+   ]
+  ],
+  "19_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-19-sysclient0264.parquet",
+    123685179
+   ]
+  ],
+  "19_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-19-sysclient0271.parquet",
+    126514439
+   ]
+  ],
+  "19_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-19-sysclient0301.parquet",
+    148741491
+   ]
+  ],
+  "19_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-19-sysclient0314.parquet",
+    120900530
+   ]
+  ],
+  "19_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-19-sysclient0315.parquet",
+    146484696
+   ]
+  ],
+  "19_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-19-sysclient0322.parquet",
+    126026427
+   ]
+  ],
+  "19_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-19-sysclient0353.parquet",
+    123398568
+   ]
+  ],
+  "19_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-19-sysclient0360.parquet",
+    125896278
+   ]
+  ],
+  "19_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-19-sysclient0367.parquet",
+    125203733
+   ]
+  ],
+  "19_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-19-sysclient0415.parquet",
+    153864664
+   ]
+  ],
+  "19_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-19-sysclient0418.parquet",
+    153914522
+   ]
+  ],
+  "19_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-19-sysclient0420.parquet",
+    150639337
+   ]
+  ],
+  "19_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-19-sysclient0421.parquet",
+    151766586
+   ]
+  ],
+  "19_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-19-sysclient0425.parquet",
+    152183586
+   ]
+  ],
+  "19_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-19-sysclient0456.parquet",
+    122815707
+   ]
+  ],
+  "19_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-19-sysclient0459.parquet",
+    121978189
+   ]
+  ],
+  "19_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-19-sysclient0460.parquet",
+    123389736
+   ]
+  ],
+  "19_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-19-sysclient0463.parquet",
+    122309503
+   ]
+  ],
+  "19_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-19-sysclient0469.parquet",
+    151597904
+   ]
+  ],
+  "19_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-19-sysclient0474.parquet",
+    148402452
+   ]
+  ],
+  "19_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-19-sysclient0511.parquet",
+    121569517
+   ]
+  ],
+  "19_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-19-sysclient0513.parquet",
+    123990769
+   ]
+  ],
+  "19_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-19-sysclient0521.parquet",
+    119169963
+   ]
+  ],
+  "19_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-19-sysclient0523.parquet",
+    125656442
+   ]
+  ],
+  "19_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-19-sysclient0525.parquet",
+    152337159
+   ]
+  ],
+  "19_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-19-sysclient0552.parquet",
+    155179617
+   ]
+  ],
+  "19_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-19-sysclient0556.parquet",
+    121759968
+   ]
+  ],
+  "19_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-19-sysclient0563.parquet",
+    119943543
+   ]
+  ],
+  "19_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-19-sysclient0570.parquet",
+    117342279
+   ]
+  ],
+  "19_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-19-sysclient0572.parquet",
+    149079368
+   ]
+  ],
+  "19_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0601.parquet",
+    139571570
+   ]
+  ],
+  "19_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0604.parquet",
+    120510873
+   ]
+  ],
+  "19_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0613.parquet",
+    121099937
+   ]
+  ],
+  "19_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0615.parquet",
+    150001511
+   ]
+  ],
+  "19_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0616.parquet",
+    150330892
+   ]
+  ],
+  "19_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0620.parquet",
+    149189069
+   ]
+  ],
+  "19_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0622.parquet",
+    153210357
+   ]
+  ],
+  "19_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-19-sysclient0623.parquet",
+    150962319
+   ]
+  ],
+  "19_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0655.parquet",
+    118287410
+   ]
+  ],
+  "19_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0657.parquet",
+    120004232
+   ]
+  ],
+  "19_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0659.parquet",
+    117616183
+   ]
+  ],
+  "19_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0663.parquet",
+    122761094
+   ]
+  ],
+  "19_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0665.parquet",
+    147263863
+   ]
+  ],
+  "19_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0667.parquet",
+    150764276
+   ]
+  ],
+  "19_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-19-sysclient0673.parquet",
+    153314068
+   ]
+  ],
+  "19_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-19-sysclient0702.parquet",
+    158209752
+   ]
+  ],
+  "19_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-19-sysclient0703.parquet",
+    124482253
+   ]
+  ],
+  "19_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-19-sysclient0705.parquet",
+    122401700
+   ]
+  ],
+  "19_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-19-sysclient0710.parquet",
+    123141917
+   ]
+  ],
+  "19_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-19-sysclient0712.parquet",
+    120550819
+   ]
+  ],
+  "19_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-19-sysclient0724.parquet",
+    155240767
+   ]
+  ],
+  "19_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0752.parquet",
+    154083961
+   ]
+  ],
+  "19_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0753.parquet",
+    122665686
+   ]
+  ],
+  "19_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0754.parquet",
+    120498058
+   ]
+  ],
+  "19_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0757.parquet",
+    122262779
+   ]
+  ],
+  "19_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0760.parquet",
+    122934438
+   ]
+  ],
+  "19_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0761.parquet",
+    120152158
+   ]
+  ],
+  "19_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0762.parquet",
+    120371272
+   ]
+  ],
+  "19_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0764.parquet",
+    122314112
+   ]
+  ],
+  "19_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0768.parquet",
+    154458112
+   ]
+  ],
+  "19_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0769.parquet",
+    73620082
+   ]
+  ],
+  "19_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0773.parquet",
+    150903059
+   ]
+  ],
+  "19_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-19-sysclient0775.parquet",
+    154795300
+   ]
+  ],
+  "19_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-19-sysclient0805.parquet",
+    120713529
+   ]
+  ],
+  "19_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-19-sysclient0814.parquet",
+    121337315
+   ]
+  ],
+  "19_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-19-sysclient0815.parquet",
+    156441587
+   ]
+  ],
+  "19_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-19-sysclient0821.parquet",
+    150134949
+   ]
+  ],
+  "19_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-19-sysclient0852.parquet",
+    154214453
+   ]
+  ],
+  "19_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-19-sysclient0856.parquet",
+    125453136
+   ]
+  ],
+  "19_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-19-sysclient0858.parquet",
+    121890260
+   ]
+  ],
+  "19_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-19-sysclient0872.parquet",
+    146346775
+   ]
+  ],
+  "19_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-19-sysclient0907.parquet",
+    121002258
+   ]
+  ],
+  "19_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-19-sysclient0909.parquet",
+    98432578
+   ]
+  ],
+  "19_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-19-sysclient0910.parquet",
+    122674870
+   ]
+  ],
+  "19_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-19-sysclient0912.parquet",
+    124289204
+   ]
+  ],
+  "19_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-19-sysclient0952.parquet",
+    155325547
+   ]
+  ],
+  "19_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-19-sysclient0953.parquet",
+    101315240
+   ]
+  ],
+  "19_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-19-sysclient0972.parquet",
+    157496012
+   ]
+  ],
+  "19_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-19-sysclient0973.parquet",
+    149320406
+   ]
+  ],
+  "19_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-19-sysclient0975.parquet",
+    131008121
+   ]
+  ],
+  "20_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-20-sysclient0051.parquet",
+    105428804
+   ]
+  ],
+  "20_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-20-sysclient0069.parquet",
+    108837460
+   ]
+  ],
+  "20_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-20-sysclient0104.parquet",
+    91102589
+   ]
+  ],
+  "20_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-20-sysclient0170.parquet",
+    93989466
+   ]
+  ],
+  "20_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-20-sysclient0201.parquet",
+    105363107
+   ]
+  ],
+  "20_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-20-sysclient0203.parquet",
+    90785267
+   ]
+  ],
+  "20_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-20-sysclient0205.parquet",
+    100652046
+   ]
+  ],
+  "20_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-20-sysclient0255.parquet",
+    100461040
+   ]
+  ],
+  "20_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-20-sysclient0321.parquet",
+    90342617
+   ]
+  ],
+  "20_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-20-sysclient0351.parquet",
+    106554232
+   ]
+  ],
+  "20_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-20-sysclient0355.parquet",
+    91777247
+   ]
+  ],
+  "20_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-20-sysclient0358.parquet",
+    99664035
+   ]
+  ],
+  "20_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-20-sysclient0402.parquet",
+    109820153
+   ]
+  ],
+  "20_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-20-sysclient0419.parquet",
+    98442992
+   ]
+  ],
+  "20_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-20-sysclient0462.parquet",
+    90311463
+   ]
+  ],
+  "20_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-20-sysclient0501.parquet",
+    105433003
+   ]
+  ],
+  "20_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-20-sysclient0503.parquet",
+    73851272
+   ]
+  ],
+  "20_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-20-sysclient0559.parquet",
+    89952408
+   ]
+  ],
+  "20_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0609.parquet",
+    100638984
+   ]
+  ],
+  "20_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0618.parquet",
+    109702504
+   ]
+  ],
+  "20_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0660.parquet",
+    90303782
+   ]
+  ],
+  "20_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0771.parquet",
+    95554324
+   ]
+  ],
+  "20_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-20-sysclient0811.parquet",
+    89457704
+   ]
+  ],
+  "20_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-20-sysclient0851.parquet",
+    90300605
+   ]
+  ],
+  "20_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-20-sysclient0874.parquet",
+    95586613
+   ]
+  ],
+  "20_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-20-sysclient0955.parquet",
+    89973254
+   ]
+  ],
+  "20_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-20-sysclient0974.parquet",
+    94696420
+   ]
+  ],
+  "20_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-20-sysclient0053.parquet",
+    101599924
+   ]
+  ],
+  "20_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-20-sysclient0067.parquet",
+    108118009
+   ]
+  ],
+  "20_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-20-sysclient0106.parquet",
+    91047525
+   ]
+  ],
+  "20_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-20-sysclient0107.parquet",
+    101390918
+   ]
+  ],
+  "20_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-20-sysclient0114.parquet",
+    99803775
+   ]
+  ],
+  "20_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-20-sysclient0117.parquet",
+    103832482
+   ]
+  ],
+  "20_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-20-sysclient0124.parquet",
+    79524461
+   ]
+  ],
+  "20_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-20-sysclient0153.parquet",
+    100359946
+   ]
+  ],
+  "20_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-20-sysclient0160.parquet",
+    100003480
+   ]
+  ],
+  "20_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-20-sysclient0165.parquet",
+    107271945
+   ]
+  ],
+  "20_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-20-sysclient0166.parquet",
+    96622141
+   ]
+  ],
+  "20_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-20-sysclient0172.parquet",
+    97104472
+   ]
+  ],
+  "20_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-20-sysclient0175.parquet",
+    109276273
+   ]
+  ],
+  "20_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-20-sysclient0202.parquet",
+    99069644
+   ]
+  ],
+  "20_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-20-sysclient0208.parquet",
+    100495661
+   ]
+  ],
+  "20_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-20-sysclient0218.parquet",
+    95324902
+   ]
+  ],
+  "20_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-20-sysclient0251.parquet",
+    97246950
+   ]
+  ],
+  "20_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-20-sysclient0252.parquet",
+    96885043
+   ]
+  ],
+  "20_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-20-sysclient0256.parquet",
+    91301164
+   ]
+  ],
+  "20_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-20-sysclient0258.parquet",
+    90804639
+   ]
+  ],
+  "20_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-20-sysclient0264.parquet",
+    91500642
+   ]
+  ],
+  "20_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-20-sysclient0271.parquet",
+    99652112
+   ]
+  ],
+  "20_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-20-sysclient0301.parquet",
+    106422147
+   ]
+  ],
+  "20_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-20-sysclient0314.parquet",
+    100659752
+   ]
+  ],
+  "20_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-20-sysclient0315.parquet",
+    109787540
+   ]
+  ],
+  "20_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-20-sysclient0322.parquet",
+    108677775
+   ]
+  ],
+  "20_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-20-sysclient0353.parquet",
+    90640348
+   ]
+  ],
+  "20_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-20-sysclient0360.parquet",
+    90977721
+   ]
+  ],
+  "20_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-20-sysclient0367.parquet",
+    89482408
+   ]
+  ],
+  "20_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-20-sysclient0415.parquet",
+    96231275
+   ]
+  ],
+  "20_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-20-sysclient0418.parquet",
+    96642089
+   ]
+  ],
+  "20_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-20-sysclient0420.parquet",
+    95358443
+   ]
+  ],
+  "20_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-20-sysclient0421.parquet",
+    98364526
+   ]
+  ],
+  "20_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-20-sysclient0425.parquet",
+    95296383
+   ]
+  ],
+  "20_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-20-sysclient0456.parquet",
+    90971744
+   ]
+  ],
+  "20_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-20-sysclient0459.parquet",
+    92377428
+   ]
+  ],
+  "20_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-20-sysclient0460.parquet",
+    90380990
+   ]
+  ],
+  "20_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-20-sysclient0463.parquet",
+    90679500
+   ]
+  ],
+  "20_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-20-sysclient0469.parquet",
+    109442738
+   ]
+  ],
+  "20_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-20-sysclient0474.parquet",
+    93097595
+   ]
+  ],
+  "20_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-20-sysclient0511.parquet",
+    90738177
+   ]
+  ],
+  "20_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-20-sysclient0513.parquet",
+    100900550
+   ]
+  ],
+  "20_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-20-sysclient0521.parquet",
+    89936081
+   ]
+  ],
+  "20_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-20-sysclient0523.parquet",
+    91808153
+   ]
+  ],
+  "20_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-20-sysclient0525.parquet",
+    97929299
+   ]
+  ],
+  "20_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-20-sysclient0552.parquet",
+    97772437
+   ]
+  ],
+  "20_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-20-sysclient0556.parquet",
+    90215377
+   ]
+  ],
+  "20_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-20-sysclient0563.parquet",
+    90307573
+   ]
+  ],
+  "20_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-20-sysclient0570.parquet",
+    77068774
+   ]
+  ],
+  "20_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-20-sysclient0572.parquet",
+    95019089
+   ]
+  ],
+  "20_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0601.parquet",
+    92026195
+   ]
+  ],
+  "20_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0604.parquet",
+    101167720
+   ]
+  ],
+  "20_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0613.parquet",
+    89828520
+   ]
+  ],
+  "20_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0615.parquet",
+    97159376
+   ]
+  ],
+  "20_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0616.parquet",
+    94422429
+   ]
+  ],
+  "20_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0620.parquet",
+    98632233
+   ]
+  ],
+  "20_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0622.parquet",
+    94679347
+   ]
+  ],
+  "20_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-20-sysclient0623.parquet",
+    96206285
+   ]
+  ],
+  "20_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0655.parquet",
+    89997982
+   ]
+  ],
+  "20_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0657.parquet",
+    90392272
+   ]
+  ],
+  "20_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0659.parquet",
+    88859808
+   ]
+  ],
+  "20_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0663.parquet",
+    89941180
+   ]
+  ],
+  "20_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0665.parquet",
+    92412755
+   ]
+  ],
+  "20_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0667.parquet",
+    97020927
+   ]
+  ],
+  "20_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-20-sysclient0673.parquet",
+    95637438
+   ]
+  ],
+  "20_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-20-sysclient0702.parquet",
+    112568064
+   ]
+  ],
+  "20_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-20-sysclient0703.parquet",
+    89009080
+   ]
+  ],
+  "20_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-20-sysclient0705.parquet",
+    93226336
+   ]
+  ],
+  "20_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-20-sysclient0710.parquet",
+    89344937
+   ]
+  ],
+  "20_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-20-sysclient0712.parquet",
+    101814721
+   ]
+  ],
+  "20_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-20-sysclient0724.parquet",
+    93770659
+   ]
+  ],
+  "20_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0752.parquet",
+    96975472
+   ]
+  ],
+  "20_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0753.parquet",
+    89519854
+   ]
+  ],
+  "20_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0754.parquet",
+    91308686
+   ]
+  ],
+  "20_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0757.parquet",
+    89372635
+   ]
+  ],
+  "20_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0760.parquet",
+    89414494
+   ]
+  ],
+  "20_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0761.parquet",
+    87144114
+   ]
+  ],
+  "20_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0762.parquet",
+    90053863
+   ]
+  ],
+  "20_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0764.parquet",
+    89588889
+   ]
+  ],
+  "20_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0768.parquet",
+    95233831
+   ]
+  ],
+  "20_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0769.parquet",
+    29394860
+   ]
+  ],
+  "20_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0773.parquet",
+    95112366
+   ]
+  ],
+  "20_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-20-sysclient0775.parquet",
+    95175674
+   ]
+  ],
+  "20_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-20-sysclient0805.parquet",
+    89220863
+   ]
+  ],
+  "20_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-20-sysclient0814.parquet",
+    89142449
+   ]
+  ],
+  "20_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-20-sysclient0815.parquet",
+    94361615
+   ]
+  ],
+  "20_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-20-sysclient0821.parquet",
+    94559239
+   ]
+  ],
+  "20_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-20-sysclient0852.parquet",
+    97130560
+   ]
+  ],
+  "20_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-20-sysclient0856.parquet",
+    89178813
+   ]
+  ],
+  "20_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-20-sysclient0858.parquet",
+    89536603
+   ]
+  ],
+  "20_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-20-sysclient0872.parquet",
+    96325901
+   ]
+  ],
+  "20_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-20-sysclient0907.parquet",
+    90062067
+   ]
+  ],
+  "20_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-20-sysclient0909.parquet",
+    73615478
+   ]
+  ],
+  "20_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-20-sysclient0910.parquet",
+    88883814
+   ]
+  ],
+  "20_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-20-sysclient0912.parquet",
+    89204830
+   ]
+  ],
+  "20_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-20-sysclient0952.parquet",
+    94332979
+   ]
+  ],
+  "20_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-20-sysclient0953.parquet",
+    73181785
+   ]
+  ],
+  "20_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-20-sysclient0972.parquet",
+    96212437
+   ]
+  ],
+  "20_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-20-sysclient0973.parquet",
+    93501634
+   ]
+  ],
+  "20_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-20-sysclient0975.parquet",
+    79299107
+   ]
+  ],
+  "21_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-21-sysclient0051.parquet",
+    136848508
+   ]
+  ],
+  "21_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-21-sysclient0069.parquet",
+    112144300
+   ]
+  ],
+  "21_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-21-sysclient0104.parquet",
+    120487695
+   ]
+  ],
+  "21_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-21-sysclient0170.parquet",
+    158615435
+   ]
+  ],
+  "21_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-21-sysclient0201.parquet",
+    137944614
+   ]
+  ],
+  "21_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-21-sysclient0203.parquet",
+    119927256
+   ]
+  ],
+  "21_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-21-sysclient0205.parquet",
+    126527352
+   ]
+  ],
+  "21_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-21-sysclient0255.parquet",
+    124716576
+   ]
+  ],
+  "21_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-21-sysclient0321.parquet",
+    155588868
+   ]
+  ],
+  "21_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-21-sysclient0351.parquet",
+    144855972
+   ]
+  ],
+  "21_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-21-sysclient0355.parquet",
+    120549703
+   ]
+  ],
+  "21_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-21-sysclient0358.parquet",
+    122457249
+   ]
+  ],
+  "21_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-21-sysclient0402.parquet",
+    156657843
+   ]
+  ],
+  "21_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-21-sysclient0419.parquet",
+    158049556
+   ]
+  ],
+  "21_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-21-sysclient0462.parquet",
+    122723632
+   ]
+  ],
+  "21_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-21-sysclient0501.parquet",
+    144400231
+   ]
+  ],
+  "21_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-21-sysclient0503.parquet",
+    120654437
+   ]
+  ],
+  "21_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-21-sysclient0559.parquet",
+    120559898
+   ]
+  ],
+  "21_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0609.parquet",
+    123201145
+   ]
+  ],
+  "21_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0618.parquet",
+    145403938
+   ]
+  ],
+  "21_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0660.parquet",
+    122483159
+   ]
+  ],
+  "21_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0771.parquet",
+    152527141
+   ]
+  ],
+  "21_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-21-sysclient0811.parquet",
+    119419246
+   ]
+  ],
+  "21_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-21-sysclient0851.parquet",
+    144068438
+   ]
+  ],
+  "21_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-21-sysclient0874.parquet",
+    146008937
+   ]
+  ],
+  "21_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-21-sysclient0955.parquet",
+    119875916
+   ]
+  ],
+  "21_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-21-sysclient0974.parquet",
+    152022270
+   ]
+  ],
+  "21_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-21-sysclient0053.parquet",
+    121617211
+   ]
+  ],
+  "21_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-21-sysclient0067.parquet",
+    148212637
+   ]
+  ],
+  "21_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-21-sysclient0106.parquet",
+    121149127
+   ]
+  ],
+  "21_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-21-sysclient0107.parquet",
+    125134383
+   ]
+  ],
+  "21_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-21-sysclient0114.parquet",
+    121021865
+   ]
+  ],
+  "21_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-21-sysclient0117.parquet",
+    158126221
+   ]
+  ],
+  "21_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-21-sysclient0124.parquet",
+    158898115
+   ]
+  ],
+  "21_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-21-sysclient0153.parquet",
+    120895510
+   ]
+  ],
+  "21_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-21-sysclient0160.parquet",
+    120301336
+   ]
+  ],
+  "21_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-21-sysclient0165.parquet",
+    146689840
+   ]
+  ],
+  "21_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-21-sysclient0166.parquet",
+    152039632
+   ]
+  ],
+  "21_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-21-sysclient0172.parquet",
+    151639397
+   ]
+  ],
+  "21_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-21-sysclient0175.parquet",
+    144132385
+   ]
+  ],
+  "21_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-21-sysclient0202.parquet",
+    159231485
+   ]
+  ],
+  "21_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-21-sysclient0208.parquet",
+    122240744
+   ]
+  ],
+  "21_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-21-sysclient0218.parquet",
+    150066125
+   ]
+  ],
+  "21_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-21-sysclient0251.parquet",
+    141585523
+   ]
+  ],
+  "21_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-21-sysclient0252.parquet",
+    158485540
+   ]
+  ],
+  "21_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-21-sysclient0256.parquet",
+    119345939
+   ]
+  ],
+  "21_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-21-sysclient0258.parquet",
+    125569857
+   ]
+  ],
+  "21_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-21-sysclient0264.parquet",
+    122055275
+   ]
+  ],
+  "21_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-21-sysclient0271.parquet",
+    153630455
+   ]
+  ],
+  "21_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-21-sysclient0301.parquet",
+    142158834
+   ]
+  ],
+  "21_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-21-sysclient0314.parquet",
+    118404751
+   ]
+  ],
+  "21_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-21-sysclient0315.parquet",
+    144514300
+   ]
+  ],
+  "21_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-21-sysclient0322.parquet",
+    156533761
+   ]
+  ],
+  "21_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-21-sysclient0353.parquet",
+    124556442
+   ]
+  ],
+  "21_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-21-sysclient0360.parquet",
+    121911273
+   ]
+  ],
+  "21_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-21-sysclient0367.parquet",
+    151572887
+   ]
+  ],
+  "21_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-21-sysclient0415.parquet",
+    147220217
+   ]
+  ],
+  "21_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-21-sysclient0418.parquet",
+    158821745
+   ]
+  ],
+  "21_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-21-sysclient0420.parquet",
+    152628516
+   ]
+  ],
+  "21_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-21-sysclient0421.parquet",
+    144521874
+   ]
+  ],
+  "21_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-21-sysclient0425.parquet",
+    151160911
+   ]
+  ],
+  "21_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-21-sysclient0456.parquet",
+    120669226
+   ]
+  ],
+  "21_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-21-sysclient0459.parquet",
+    123144492
+   ]
+  ],
+  "21_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-21-sysclient0460.parquet",
+    125617985
+   ]
+  ],
+  "21_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-21-sysclient0463.parquet",
+    121015375
+   ]
+  ],
+  "21_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-21-sysclient0469.parquet",
+    148505496
+   ]
+  ],
+  "21_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-21-sysclient0474.parquet",
+    150927213
+   ]
+  ],
+  "21_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-21-sysclient0511.parquet",
+    121967966
+   ]
+  ],
+  "21_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-21-sysclient0513.parquet",
+    120071092
+   ]
+  ],
+  "21_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-21-sysclient0521.parquet",
+    152848814
+   ]
+  ],
+  "21_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-21-sysclient0523.parquet",
+    144015143
+   ]
+  ],
+  "21_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-21-sysclient0525.parquet",
+    150929556
+   ]
+  ],
+  "21_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-21-sysclient0552.parquet",
+    155267024
+   ]
+  ],
+  "21_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-21-sysclient0556.parquet",
+    120641376
+   ]
+  ],
+  "21_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-21-sysclient0563.parquet",
+    125554039
+   ]
+  ],
+  "21_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-21-sysclient0570.parquet",
+    148601081
+   ]
+  ],
+  "21_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-21-sysclient0572.parquet",
+    146741592
+   ]
+  ],
+  "21_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0601.parquet",
+    150391315
+   ]
+  ],
+  "21_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0604.parquet",
+    123502648
+   ]
+  ],
+  "21_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0613.parquet",
+    123193933
+   ]
+  ],
+  "21_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0615.parquet",
+    149872251
+   ]
+  ],
+  "21_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0616.parquet",
+    153386530
+   ]
+  ],
+  "21_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0620.parquet",
+    146732087
+   ]
+  ],
+  "21_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0622.parquet",
+    143455201
+   ]
+  ],
+  "21_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-21-sysclient0623.parquet",
+    152020684
+   ]
+  ],
+  "21_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0655.parquet",
+    122836474
+   ]
+  ],
+  "21_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0657.parquet",
+    121498664
+   ]
+  ],
+  "21_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0659.parquet",
+    122233483
+   ]
+  ],
+  "21_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0663.parquet",
+    120934618
+   ]
+  ],
+  "21_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0665.parquet",
+    149250681
+   ]
+  ],
+  "21_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0667.parquet",
+    145841821
+   ]
+  ],
+  "21_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-21-sysclient0673.parquet",
+    152197077
+   ]
+  ],
+  "21_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-21-sysclient0702.parquet",
+    155746755
+   ]
+  ],
+  "21_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-21-sysclient0703.parquet",
+    123615626
+   ]
+  ],
+  "21_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-21-sysclient0705.parquet",
+    122976884
+   ]
+  ],
+  "21_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-21-sysclient0710.parquet",
+    120600402
+   ]
+  ],
+  "21_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-21-sysclient0712.parquet",
+    125081849
+   ]
+  ],
+  "21_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-21-sysclient0724.parquet",
+    150818494
+   ]
+  ],
+  "21_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0752.parquet",
+    155873232
+   ]
+  ],
+  "21_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0753.parquet",
+    125717844
+   ]
+  ],
+  "21_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0754.parquet",
+    122713275
+   ]
+  ],
+  "21_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0757.parquet",
+    122303607
+   ]
+  ],
+  "21_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0760.parquet",
+    125554717
+   ]
+  ],
+  "21_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0761.parquet",
+    108999508
+   ]
+  ],
+  "21_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0762.parquet",
+    124341793
+   ]
+  ],
+  "21_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0764.parquet",
+    121927095
+   ]
+  ],
+  "21_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0768.parquet",
+    144516076
+   ]
+  ],
+  "21_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0769.parquet",
+    148376741
+   ]
+  ],
+  "21_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0773.parquet",
+    146319477
+   ]
+  ],
+  "21_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-21-sysclient0775.parquet",
+    152368343
+   ]
+  ],
+  "21_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-21-sysclient0805.parquet",
+    128262028
+   ]
+  ],
+  "21_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-21-sysclient0814.parquet",
+    122185216
+   ]
+  ],
+  "21_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-21-sysclient0815.parquet",
+    143160817
+   ]
+  ],
+  "21_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-21-sysclient0821.parquet",
+    128154877
+   ]
+  ],
+  "21_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-21-sysclient0852.parquet",
+    156747087
+   ]
+  ],
+  "21_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-21-sysclient0856.parquet",
+    125085368
+   ]
+  ],
+  "21_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-21-sysclient0858.parquet",
+    121125776
+   ]
+  ],
+  "21_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-21-sysclient0872.parquet",
+    154312702
+   ]
+  ],
+  "21_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-21-sysclient0907.parquet",
+    120140762
+   ]
+  ],
+  "21_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-21-sysclient0909.parquet",
+    120294993
+   ]
+  ],
+  "21_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-21-sysclient0910.parquet",
+    121067106
+   ]
+  ],
+  "21_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-21-sysclient0912.parquet",
+    120477939
+   ]
+  ],
+  "21_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-21-sysclient0952.parquet",
+    158487355
+   ]
+  ],
+  "21_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-21-sysclient0953.parquet",
+    121600254
+   ]
+  ],
+  "21_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-21-sysclient0972.parquet",
+    156436300
+   ]
+  ],
+  "21_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-21-sysclient0973.parquet",
+    144699752
+   ]
+  ],
+  "21_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-21-sysclient0975.parquet",
+    150647712
+   ]
+  ],
+  "22_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-22-sysclient0051.parquet",
+    133362177
+   ]
+  ],
+  "22_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-22-sysclient0069.parquet",
+    108585896
+   ]
+  ],
+  "22_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-22-sysclient0104.parquet",
+    123079687
+   ]
+  ],
+  "22_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-22-sysclient0170.parquet",
+    152728032
+   ]
+  ],
+  "22_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-22-sysclient0201.parquet",
+    142862932
+   ]
+  ],
+  "22_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-22-sysclient0203.parquet",
+    124103483
+   ]
+  ],
+  "22_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-22-sysclient0205.parquet",
+    121751530
+   ]
+  ],
+  "22_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-22-sysclient0255.parquet",
+    122486041
+   ]
+  ],
+  "22_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-22-sysclient0321.parquet",
+    148465771
+   ]
+  ],
+  "22_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-22-sysclient0351.parquet",
+    141681312
+   ]
+  ],
+  "22_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-22-sysclient0355.parquet",
+    124482626
+   ]
+  ],
+  "22_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-22-sysclient0358.parquet",
+    119822054
+   ]
+  ],
+  "22_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-22-sysclient0402.parquet",
+    155474240
+   ]
+  ],
+  "22_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-22-sysclient0419.parquet",
+    147462572
+   ]
+  ],
+  "22_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-22-sysclient0462.parquet",
+    127984755
+   ]
+  ],
+  "22_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-22-sysclient0501.parquet",
+    141947426
+   ]
+  ],
+  "22_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-22-sysclient0503.parquet",
+    121604175
+   ]
+  ],
+  "22_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-22-sysclient0559.parquet",
+    123051505
+   ]
+  ],
+  "22_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0609.parquet",
+    122523608
+   ]
+  ],
+  "22_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0618.parquet",
+    149212725
+   ]
+  ],
+  "22_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0660.parquet",
+    123343242
+   ]
+  ],
+  "22_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0771.parquet",
+    147240573
+   ]
+  ],
+  "22_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-22-sysclient0811.parquet",
+    120610604
+   ]
+  ],
+  "22_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-22-sysclient0851.parquet",
+    142724915
+   ]
+  ],
+  "22_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-22-sysclient0874.parquet",
+    156195349
+   ]
+  ],
+  "22_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-22-sysclient0955.parquet",
+    122400103
+   ]
+  ],
+  "22_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-22-sysclient0974.parquet",
+    154050085
+   ]
+  ],
+  "22_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-22-sysclient0053.parquet",
+    125267642
+   ]
+  ],
+  "22_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-22-sysclient0067.parquet",
+    154526154
+   ]
+  ],
+  "22_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-22-sysclient0106.parquet",
+    126224035
+   ]
+  ],
+  "22_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-22-sysclient0107.parquet",
+    124090307
+   ]
+  ],
+  "22_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-22-sysclient0114.parquet",
+    119804329
+   ]
+  ],
+  "22_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-22-sysclient0117.parquet",
+    153286417
+   ]
+  ],
+  "22_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-22-sysclient0124.parquet",
+    143357468
+   ]
+  ],
+  "22_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-22-sysclient0153.parquet",
+    122098382
+   ]
+  ],
+  "22_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-22-sysclient0160.parquet",
+    120971046
+   ]
+  ],
+  "22_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-22-sysclient0165.parquet",
+    150148109
+   ]
+  ],
+  "22_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-22-sysclient0166.parquet",
+    146752127
+   ]
+  ],
+  "22_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-22-sysclient0172.parquet",
+    150382006
+   ]
+  ],
+  "22_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-22-sysclient0175.parquet",
+    150812532
+   ]
+  ],
+  "22_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-22-sysclient0202.parquet",
+    158557498
+   ]
+  ],
+  "22_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-22-sysclient0208.parquet",
+    126564949
+   ]
+  ],
+  "22_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-22-sysclient0218.parquet",
+    154554128
+   ]
+  ],
+  "22_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-22-sysclient0251.parquet",
+    156326908
+   ]
+  ],
+  "22_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-22-sysclient0252.parquet",
+    161606097
+   ]
+  ],
+  "22_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-22-sysclient0256.parquet",
+    119744659
+   ]
+  ],
+  "22_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-22-sysclient0258.parquet",
+    123204301
+   ]
+  ],
+  "22_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-22-sysclient0264.parquet",
+    122379418
+   ]
+  ],
+  "22_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-22-sysclient0271.parquet",
+    148261863
+   ]
+  ],
+  "22_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-22-sysclient0301.parquet",
+    143871533
+   ]
+  ],
+  "22_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-22-sysclient0314.parquet",
+    108138120
+   ]
+  ],
+  "22_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-22-sysclient0315.parquet",
+    149417197
+   ]
+  ],
+  "22_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-22-sysclient0322.parquet",
+    152108838
+   ]
+  ],
+  "22_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-22-sysclient0353.parquet",
+    122193127
+   ]
+  ],
+  "22_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-22-sysclient0360.parquet",
+    126125983
+   ]
+  ],
+  "22_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-22-sysclient0367.parquet",
+    156916654
+   ]
+  ],
+  "22_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-22-sysclient0415.parquet",
+    153117559
+   ]
+  ],
+  "22_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-22-sysclient0418.parquet",
+    156095783
+   ]
+  ],
+  "22_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-22-sysclient0420.parquet",
+    146084544
+   ]
+  ],
+  "22_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-22-sysclient0421.parquet",
+    148718449
+   ]
+  ],
+  "22_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-22-sysclient0425.parquet",
+    156965556
+   ]
+  ],
+  "22_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-22-sysclient0456.parquet",
+    120439239
+   ]
+  ],
+  "22_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-22-sysclient0459.parquet",
+    124203167
+   ]
+  ],
+  "22_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-22-sysclient0460.parquet",
+    119686469
+   ]
+  ],
+  "22_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-22-sysclient0463.parquet",
+    121514362
+   ]
+  ],
+  "22_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-22-sysclient0469.parquet",
+    147148002
+   ]
+  ],
+  "22_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-22-sysclient0474.parquet",
+    153142337
+   ]
+  ],
+  "22_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-22-sysclient0511.parquet",
+    122854466
+   ]
+  ],
+  "22_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-22-sysclient0513.parquet",
+    124199464
+   ]
+  ],
+  "22_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-22-sysclient0521.parquet",
+    151098924
+   ]
+  ],
+  "22_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-22-sysclient0523.parquet",
+    152383517
+   ]
+  ],
+  "22_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-22-sysclient0525.parquet",
+    157282445
+   ]
+  ],
+  "22_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-22-sysclient0552.parquet",
+    154658631
+   ]
+  ],
+  "22_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-22-sysclient0556.parquet",
+    123034354
+   ]
+  ],
+  "22_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-22-sysclient0563.parquet",
+    128367559
+   ]
+  ],
+  "22_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-22-sysclient0570.parquet",
+    141619468
+   ]
+  ],
+  "22_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-22-sysclient0572.parquet",
+    154482521
+   ]
+  ],
+  "22_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0601.parquet",
+    144158956
+   ]
+  ],
+  "22_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0604.parquet",
+    123601179
+   ]
+  ],
+  "22_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0613.parquet",
+    122341047
+   ]
+  ],
+  "22_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0615.parquet",
+    148257393
+   ]
+  ],
+  "22_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0616.parquet",
+    152079682
+   ]
+  ],
+  "22_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0620.parquet",
+    146903248
+   ]
+  ],
+  "22_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0622.parquet",
+    161034097
+   ]
+  ],
+  "22_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-22-sysclient0623.parquet",
+    148968856
+   ]
+  ],
+  "22_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0655.parquet",
+    121693170
+   ]
+  ],
+  "22_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0657.parquet",
+    124104760
+   ]
+  ],
+  "22_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0659.parquet",
+    119284117
+   ]
+  ],
+  "22_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0663.parquet",
+    121204966
+   ]
+  ],
+  "22_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0665.parquet",
+    147341252
+   ]
+  ],
+  "22_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0667.parquet",
+    148544157
+   ]
+  ],
+  "22_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-22-sysclient0673.parquet",
+    150609478
+   ]
+  ],
+  "22_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-22-sysclient0702.parquet",
+    158921752
+   ]
+  ],
+  "22_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-22-sysclient0703.parquet",
+    121686167
+   ]
+  ],
+  "22_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-22-sysclient0705.parquet",
+    120878559
+   ]
+  ],
+  "22_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-22-sysclient0710.parquet",
+    122086944
+   ]
+  ],
+  "22_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-22-sysclient0712.parquet",
+    122055476
+   ]
+  ],
+  "22_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-22-sysclient0724.parquet",
+    154337374
+   ]
+  ],
+  "22_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0752.parquet",
+    159465604
+   ]
+  ],
+  "22_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0753.parquet",
+    121798329
+   ]
+  ],
+  "22_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0754.parquet",
+    119902048
+   ]
+  ],
+  "22_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0757.parquet",
+    120879014
+   ]
+  ],
+  "22_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0760.parquet",
+    120330669
+   ]
+  ],
+  "22_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0761.parquet",
+    108289182
+   ]
+  ],
+  "22_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0762.parquet",
+    122338209
+   ]
+  ],
+  "22_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0764.parquet",
+    123644569
+   ]
+  ],
+  "22_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0768.parquet",
+    143450166
+   ]
+  ],
+  "22_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0769.parquet",
+    145950421
+   ]
+  ],
+  "22_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0773.parquet",
+    149579016
+   ]
+  ],
+  "22_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-22-sysclient0775.parquet",
+    145771286
+   ]
+  ],
+  "22_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-22-sysclient0805.parquet",
+    121919489
+   ]
+  ],
+  "22_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-22-sysclient0814.parquet",
+    120086027
+   ]
+  ],
+  "22_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-22-sysclient0815.parquet",
+    153173580
+   ]
+  ],
+  "22_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-22-sysclient0821.parquet",
+    107995823
+   ]
+  ],
+  "22_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-22-sysclient0852.parquet",
+    160295796
+   ]
+  ],
+  "22_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-22-sysclient0856.parquet",
+    121146163
+   ]
+  ],
+  "22_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-22-sysclient0858.parquet",
+    122336579
+   ]
+  ],
+  "22_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-22-sysclient0872.parquet",
+    146634562
+   ]
+  ],
+  "22_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-22-sysclient0907.parquet",
+    120655558
+   ]
+  ],
+  "22_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-22-sysclient0909.parquet",
+    121310850
+   ]
+  ],
+  "22_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-22-sysclient0910.parquet",
+    121999712
+   ]
+  ],
+  "22_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-22-sysclient0912.parquet",
+    123154355
+   ]
+  ],
+  "22_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-22-sysclient0952.parquet",
+    161537488
+   ]
+  ],
+  "22_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-22-sysclient0953.parquet",
+    121145577
+   ]
+  ],
+  "22_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-22-sysclient0972.parquet",
+    146438514
+   ]
+  ],
+  "22_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-22-sysclient0973.parquet",
+    151187040
+   ]
+  ],
+  "22_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-22-sysclient0975.parquet",
+    146182839
+   ]
+  ],
+  "23_0005": [
+   [
+    "data/AIA-1-25.ecar-2019-09-23-sysclient0005.parquet",
+    69176987
+   ]
+  ],
+  "23_0010": [
+   [
+    "data/AIA-1-25.ecar-2019-09-23-sysclient0010.parquet",
+    69203146
+   ]
+  ],
+  "23_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-23-sysclient0051.parquet",
+    125234311
+   ]
+  ],
+  "23_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-23-sysclient0069.parquet",
+    116334314
+   ]
+  ],
+  "23_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-23-sysclient0104.parquet",
+    116653054
+   ]
+  ],
+  "23_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-23-sysclient0170.parquet",
+    133171117
+   ]
+  ],
+  "23_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-23-sysclient0201.parquet",
+    127804150
+   ]
+  ],
+  "23_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-23-sysclient0203.parquet",
+    119485659
+   ]
+  ],
+  "23_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-23-sysclient0205.parquet",
+    116035531
+   ]
+  ],
+  "23_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-23-sysclient0255.parquet",
+    115372345
+   ]
+  ],
+  "23_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-23-sysclient0321.parquet",
+    141423711
+   ]
+  ],
+  "23_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-23-sysclient0351.parquet",
+    131175959
+   ]
+  ],
+  "23_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-23-sysclient0355.parquet",
+    112243535
+   ]
+  ],
+  "23_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-23-sysclient0358.parquet",
+    115329784
+   ]
+  ],
+  "23_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-23-sysclient0402.parquet",
+    143862094
+   ]
+  ],
+  "23_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-23-sysclient0419.parquet",
+    136113678
+   ]
+  ],
+  "23_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-23-sysclient0462.parquet",
+    116915266
+   ]
+  ],
+  "23_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-23-sysclient0501.parquet",
+    130416185
+   ]
+  ],
+  "23_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-23-sysclient0503.parquet",
+    117653227
+   ]
+  ],
+  "23_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-23-sysclient0559.parquet",
+    114998556
+   ]
+  ],
+  "23_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0609.parquet",
+    122288471
+   ]
+  ],
+  "23_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0618.parquet",
+    138143683
+   ]
+  ],
+  "23_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0660.parquet",
+    117515672
+   ]
+  ],
+  "23_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0771.parquet",
+    137285599
+   ]
+  ],
+  "23_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-23-sysclient0811.parquet",
+    115371760
+   ]
+  ],
+  "23_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-23-sysclient0851.parquet",
+    127753018
+   ]
+  ],
+  "23_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-23-sysclient0874.parquet",
+    132723385
+   ]
+  ],
+  "23_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-23-sysclient0955.parquet",
+    117485678
+   ]
+  ],
+  "23_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-23-sysclient0974.parquet",
+    132096238
+   ]
+  ],
+  "23_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-23-sysclient0053.parquet",
+    116264522
+   ]
+  ],
+  "23_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-23-sysclient0067.parquet",
+    130648045
+   ]
+  ],
+  "23_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-23-sysclient0106.parquet",
+    114854547
+   ]
+  ],
+  "23_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-23-sysclient0107.parquet",
+    117296475
+   ]
+  ],
+  "23_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-23-sysclient0114.parquet",
+    116591157
+   ]
+  ],
+  "23_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-23-sysclient0117.parquet",
+    133322686
+   ]
+  ],
+  "23_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-23-sysclient0124.parquet",
+    136237096
+   ]
+  ],
+  "23_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-23-sysclient0153.parquet",
+    120121026
+   ]
+  ],
+  "23_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-23-sysclient0160.parquet",
+    118165154
+   ]
+  ],
+  "23_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-23-sysclient0165.parquet",
+    134586207
+   ]
+  ],
+  "23_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-23-sysclient0166.parquet",
+    137034234
+   ]
+  ],
+  "23_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-23-sysclient0172.parquet",
+    141383264
+   ]
+  ],
+  "23_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-23-sysclient0175.parquet",
+    131867046
+   ]
+  ],
+  "23_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-23-sysclient0202.parquet",
+    142739097
+   ]
+  ],
+  "23_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-23-sysclient0208.parquet",
+    115057218
+   ]
+  ],
+  "23_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-23-sysclient0218.parquet",
+    135518207
+   ]
+  ],
+  "23_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-23-sysclient0251.parquet",
+    134414715
+   ]
+  ],
+  "23_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-23-sysclient0252.parquet",
+    142226616
+   ]
+  ],
+  "23_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-23-sysclient0256.parquet",
+    116373284
+   ]
+  ],
+  "23_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-23-sysclient0258.parquet",
+    115318565
+   ]
+  ],
+  "23_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-23-sysclient0264.parquet",
+    115326235
+   ]
+  ],
+  "23_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-23-sysclient0271.parquet",
+    129384788
+   ]
+  ],
+  "23_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-23-sysclient0301.parquet",
+    131525677
+   ]
+  ],
+  "23_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-23-sysclient0314.parquet",
+    111626781
+   ]
+  ],
+  "23_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-23-sysclient0315.parquet",
+    133364750
+   ]
+  ],
+  "23_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-23-sysclient0322.parquet",
+    142068990
+   ]
+  ],
+  "23_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-23-sysclient0353.parquet",
+    117114962
+   ]
+  ],
+  "23_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-23-sysclient0360.parquet",
+    114467465
+   ]
+  ],
+  "23_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-23-sysclient0367.parquet",
+    136881057
+   ]
+  ],
+  "23_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-23-sysclient0415.parquet",
+    135062884
+   ]
+  ],
+  "23_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-23-sysclient0418.parquet",
+    133379361
+   ]
+  ],
+  "23_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-23-sysclient0420.parquet",
+    139597062
+   ]
+  ],
+  "23_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-23-sysclient0421.parquet",
+    140275369
+   ]
+  ],
+  "23_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-23-sysclient0425.parquet",
+    135393436
+   ]
+  ],
+  "23_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-23-sysclient0456.parquet",
+    114506444
+   ]
+  ],
+  "23_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-23-sysclient0459.parquet",
+    115290498
+   ]
+  ],
+  "23_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-23-sysclient0460.parquet",
+    111092161
+   ]
+  ],
+  "23_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-23-sysclient0463.parquet",
+    116538417
+   ]
+  ],
+  "23_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-23-sysclient0469.parquet",
+    134831645
+   ]
+  ],
+  "23_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-23-sysclient0474.parquet",
+    132137527
+   ]
+  ],
+  "23_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-23-sysclient0511.parquet",
+    116313357
+   ]
+  ],
+  "23_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-23-sysclient0513.parquet",
+    116942029
+   ]
+  ],
+  "23_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-23-sysclient0521.parquet",
+    136753821
+   ]
+  ],
+  "23_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-23-sysclient0523.parquet",
+    135992779
+   ]
+  ],
+  "23_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-23-sysclient0525.parquet",
+    135572084
+   ]
+  ],
+  "23_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-23-sysclient0552.parquet",
+    137747515
+   ]
+  ],
+  "23_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-23-sysclient0556.parquet",
+    116160306
+   ]
+  ],
+  "23_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-23-sysclient0563.parquet",
+    117049825
+   ]
+  ],
+  "23_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-23-sysclient0570.parquet",
+    135661308
+   ]
+  ],
+  "23_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-23-sysclient0572.parquet",
+    135397664
+   ]
+  ],
+  "23_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0601.parquet",
+    131023966
+   ]
+  ],
+  "23_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0604.parquet",
+    116430811
+   ]
+  ],
+  "23_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0613.parquet",
+    116928553
+   ]
+  ],
+  "23_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0615.parquet",
+    133381720
+   ]
+  ],
+  "23_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0616.parquet",
+    135971511
+   ]
+  ],
+  "23_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0620.parquet",
+    133194051
+   ]
+  ],
+  "23_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0622.parquet",
+    134997316
+   ]
+  ],
+  "23_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-23-sysclient0623.parquet",
+    130830278
+   ]
+  ],
+  "23_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0655.parquet",
+    117136635
+   ]
+  ],
+  "23_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0657.parquet",
+    117807836
+   ]
+  ],
+  "23_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0659.parquet",
+    116035013
+   ]
+  ],
+  "23_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0663.parquet",
+    118345391
+   ]
+  ],
+  "23_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0665.parquet",
+    135799903
+   ]
+  ],
+  "23_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0667.parquet",
+    135015554
+   ]
+  ],
+  "23_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-23-sysclient0673.parquet",
+    133584608
+   ]
+  ],
+  "23_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-23-sysclient0702.parquet",
+    141712587
+   ]
+  ],
+  "23_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-23-sysclient0703.parquet",
+    115541315
+   ]
+  ],
+  "23_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-23-sysclient0705.parquet",
+    116927691
+   ]
+  ],
+  "23_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-23-sysclient0710.parquet",
+    116144810
+   ]
+  ],
+  "23_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-23-sysclient0712.parquet",
+    115845871
+   ]
+  ],
+  "23_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-23-sysclient0724.parquet",
+    138260875
+   ]
+  ],
+  "23_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0752.parquet",
+    141232778
+   ]
+  ],
+  "23_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0753.parquet",
+    115681010
+   ]
+  ],
+  "23_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0754.parquet",
+    115776956
+   ]
+  ],
+  "23_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0757.parquet",
+    116772267
+   ]
+  ],
+  "23_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0760.parquet",
+    115717550
+   ]
+  ],
+  "23_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0761.parquet",
+    105852306
+   ]
+  ],
+  "23_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0762.parquet",
+    116929342
+   ]
+  ],
+  "23_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0764.parquet",
+    116419326
+   ]
+  ],
+  "23_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0768.parquet",
+    134253231
+   ]
+  ],
+  "23_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0769.parquet",
+    132288401
+   ]
+  ],
+  "23_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0773.parquet",
+    135485150
+   ]
+  ],
+  "23_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-23-sysclient0775.parquet",
+    135539314
+   ]
+  ],
+  "23_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-23-sysclient0805.parquet",
+    116669775
+   ]
+  ],
+  "23_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-23-sysclient0814.parquet",
+    115486463
+   ]
+  ],
+  "23_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-23-sysclient0815.parquet",
+    134012873
+   ]
+  ],
+  "23_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-23-sysclient0821.parquet",
+    113888917
+   ]
+  ],
+  "23_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-23-sysclient0852.parquet",
+    141458569
+   ]
+  ],
+  "23_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-23-sysclient0856.parquet",
+    117330012
+   ]
+  ],
+  "23_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-23-sysclient0858.parquet",
+    114537826
+   ]
+  ],
+  "23_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-23-sysclient0872.parquet",
+    131565986
+   ]
+  ],
+  "23_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-23-sysclient0907.parquet",
+    115804434
+   ]
+  ],
+  "23_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-23-sysclient0909.parquet",
+    115683740
+   ]
+  ],
+  "23_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-23-sysclient0910.parquet",
+    115528604
+   ]
+  ],
+  "23_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-23-sysclient0912.parquet",
+    113319470
+   ]
+  ],
+  "23_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-23-sysclient0952.parquet",
+    138577723
+   ]
+  ],
+  "23_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-23-sysclient0953.parquet",
+    115054096
+   ]
+  ],
+  "23_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-23-sysclient0972.parquet",
+    134808186
+   ]
+  ],
+  "23_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-23-sysclient0973.parquet",
+    136368665
+   ]
+  ],
+  "23_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-23-sysclient0975.parquet",
+    134341380
+   ]
+  ],
+  "24_0005": [
+   [
+    "data/AIA-1-25.ecar-2019-09-24-sysclient0005.parquet",
+    125970382
+   ]
+  ],
+  "24_0010": [
+   [
+    "data/AIA-1-25.ecar-2019-09-24-sysclient0010.parquet",
+    114206991
+   ]
+  ],
+  "24_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-24-sysclient0051.parquet",
+    117055984
+   ]
+  ],
+  "24_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-24-sysclient0069.parquet",
+    122335175
+   ]
+  ],
+  "24_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-24-sysclient0104.parquet",
+    109133654
+   ]
+  ],
+  "24_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-24-sysclient0170.parquet",
+    118820230
+   ]
+  ],
+  "24_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-24-sysclient0201.parquet",
+    116209914
+   ]
+  ],
+  "24_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-24-sysclient0203.parquet",
+    113611147
+   ]
+  ],
+  "24_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-24-sysclient0205.parquet",
+    111794659
+   ]
+  ],
+  "24_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-24-sysclient0255.parquet",
+    113929347
+   ]
+  ],
+  "24_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-24-sysclient0321.parquet",
+    119356162
+   ]
+  ],
+  "24_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-24-sysclient0351.parquet",
+    115892239
+   ]
+  ],
+  "24_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-24-sysclient0355.parquet",
+    112690941
+   ]
+  ],
+  "24_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-24-sysclient0358.parquet",
+    112688698
+   ]
+  ],
+  "24_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-24-sysclient0402.parquet",
+    123554988
+   ]
+  ],
+  "24_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-24-sysclient0419.parquet",
+    120983025
+   ]
+  ],
+  "24_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-24-sysclient0462.parquet",
+    114318431
+   ]
+  ],
+  "24_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-24-sysclient0501.parquet",
+    127110348
+   ]
+  ],
+  "24_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-24-sysclient0503.parquet",
+    109057756
+   ]
+  ],
+  "24_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-24-sysclient0559.parquet",
+    112197327
+   ]
+  ],
+  "24_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0609.parquet",
+    107867297
+   ]
+  ],
+  "24_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0618.parquet",
+    118049930
+   ]
+  ],
+  "24_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0660.parquet",
+    109150096
+   ]
+  ],
+  "24_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0771.parquet",
+    113915476
+   ]
+  ],
+  "24_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-24-sysclient0811.parquet",
+    108904039
+   ]
+  ],
+  "24_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-24-sysclient0851.parquet",
+    119738105
+   ]
+  ],
+  "24_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-24-sysclient0874.parquet",
+    112665917
+   ]
+  ],
+  "24_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-24-sysclient0955.parquet",
+    108543969
+   ]
+  ],
+  "24_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-24-sysclient0974.parquet",
+    126626305
+   ]
+  ],
+  "24_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-24-sysclient0053.parquet",
+    110216519
+   ]
+  ],
+  "24_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-24-sysclient0067.parquet",
+    121013416
+   ]
+  ],
+  "24_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-24-sysclient0106.parquet",
+    108727575
+   ]
+  ],
+  "24_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-24-sysclient0107.parquet",
+    111047458
+   ]
+  ],
+  "24_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-24-sysclient0114.parquet",
+    110490607
+   ]
+  ],
+  "24_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-24-sysclient0117.parquet",
+    114757241
+   ]
+  ],
+  "24_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-24-sysclient0124.parquet",
+    118521861
+   ]
+  ],
+  "24_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-24-sysclient0153.parquet",
+    111663264
+   ]
+  ],
+  "24_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-24-sysclient0160.parquet",
+    110692466
+   ]
+  ],
+  "24_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-24-sysclient0165.parquet",
+    118439076
+   ]
+  ],
+  "24_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-24-sysclient0166.parquet",
+    115437539
+   ]
+  ],
+  "24_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-24-sysclient0172.parquet",
+    120612436
+   ]
+  ],
+  "24_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-24-sysclient0175.parquet",
+    117949738
+   ]
+  ],
+  "24_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-24-sysclient0202.parquet",
+    122872480
+   ]
+  ],
+  "24_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-24-sysclient0208.parquet",
+    111046801
+   ]
+  ],
+  "24_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-24-sysclient0218.parquet",
+    119329010
+   ]
+  ],
+  "24_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-24-sysclient0251.parquet",
+    116012567
+   ]
+  ],
+  "24_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-24-sysclient0252.parquet",
+    120797329
+   ]
+  ],
+  "24_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-24-sysclient0256.parquet",
+    110711363
+   ]
+  ],
+  "24_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-24-sysclient0258.parquet",
+    112822285
+   ]
+  ],
+  "24_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-24-sysclient0264.parquet",
+    110818980
+   ]
+  ],
+  "24_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-24-sysclient0271.parquet",
+    116521398
+   ]
+  ],
+  "24_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-24-sysclient0301.parquet",
+    116360141
+   ]
+  ],
+  "24_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-24-sysclient0314.parquet",
+    111669834
+   ]
+  ],
+  "24_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-24-sysclient0315.parquet",
+    117847193
+   ]
+  ],
+  "24_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-24-sysclient0322.parquet",
+    117833035
+   ]
+  ],
+  "24_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-24-sysclient0353.parquet",
+    112559875
+   ]
+  ],
+  "24_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-24-sysclient0360.parquet",
+    110619416
+   ]
+  ],
+  "24_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-24-sysclient0367.parquet",
+    117473025
+   ]
+  ],
+  "24_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-24-sysclient0415.parquet",
+    123515979
+   ]
+  ],
+  "24_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-24-sysclient0418.parquet",
+    120794128
+   ]
+  ],
+  "24_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-24-sysclient0420.parquet",
+    124014602
+   ]
+  ],
+  "24_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-24-sysclient0421.parquet",
+    120521078
+   ]
+  ],
+  "24_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-24-sysclient0425.parquet",
+    116948821
+   ]
+  ],
+  "24_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-24-sysclient0456.parquet",
+    113219684
+   ]
+  ],
+  "24_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-24-sysclient0459.parquet",
+    112089542
+   ]
+  ],
+  "24_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-24-sysclient0460.parquet",
+    110820115
+   ]
+  ],
+  "24_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-24-sysclient0463.parquet",
+    111407408
+   ]
+  ],
+  "24_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-24-sysclient0469.parquet",
+    118976086
+   ]
+  ],
+  "24_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-24-sysclient0474.parquet",
+    116543577
+   ]
+  ],
+  "24_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-24-sysclient0511.parquet",
+    109310498
+   ]
+  ],
+  "24_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-24-sysclient0513.parquet",
+    115490064
+   ]
+  ],
+  "24_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-24-sysclient0521.parquet",
+    117958510
+   ]
+  ],
+  "24_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-24-sysclient0523.parquet",
+    115261638
+   ]
+  ],
+  "24_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-24-sysclient0525.parquet",
+    124466695
+   ]
+  ],
+  "24_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-24-sysclient0552.parquet",
+    123883806
+   ]
+  ],
+  "24_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-24-sysclient0556.parquet",
+    109992832
+   ]
+  ],
+  "24_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-24-sysclient0563.parquet",
+    108208171
+   ]
+  ],
+  "24_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-24-sysclient0570.parquet",
+    114009230
+   ]
+  ],
+  "24_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-24-sysclient0572.parquet",
+    119110310
+   ]
+  ],
+  "24_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0601.parquet",
+    112873863
+   ]
+  ],
+  "24_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0604.parquet",
+    108460915
+   ]
+  ],
+  "24_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0613.parquet",
+    110443586
+   ]
+  ],
+  "24_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0615.parquet",
+    114433637
+   ]
+  ],
+  "24_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0616.parquet",
+    116728605
+   ]
+  ],
+  "24_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0620.parquet",
+    117010796
+   ]
+  ],
+  "24_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0622.parquet",
+    120351502
+   ]
+  ],
+  "24_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-24-sysclient0623.parquet",
+    114025887
+   ]
+  ],
+  "24_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0655.parquet",
+    111239420
+   ]
+  ],
+  "24_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0657.parquet",
+    107396695
+   ]
+  ],
+  "24_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0659.parquet",
+    109620575
+   ]
+  ],
+  "24_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0663.parquet",
+    110758142
+   ]
+  ],
+  "24_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0665.parquet",
+    122790075
+   ]
+  ],
+  "24_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0667.parquet",
+    117912148
+   ]
+  ],
+  "24_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-24-sysclient0673.parquet",
+    120575628
+   ]
+  ],
+  "24_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-24-sysclient0702.parquet",
+    120872167
+   ]
+  ],
+  "24_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-24-sysclient0703.parquet",
+    108827467
+   ]
+  ],
+  "24_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-24-sysclient0705.parquet",
+    107506134
+   ]
+  ],
+  "24_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-24-sysclient0710.parquet",
+    108033287
+   ]
+  ],
+  "24_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-24-sysclient0712.parquet",
+    111098673
+   ]
+  ],
+  "24_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-24-sysclient0724.parquet",
+    114242808
+   ]
+  ],
+  "24_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0752.parquet",
+    124126213
+   ]
+  ],
+  "24_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0753.parquet",
+    106638098
+   ]
+  ],
+  "24_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0754.parquet",
+    106985810
+   ]
+  ],
+  "24_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0757.parquet",
+    113590363
+   ]
+  ],
+  "24_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0760.parquet",
+    108626535
+   ]
+  ],
+  "24_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0761.parquet",
+    111699825
+   ]
+  ],
+  "24_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0762.parquet",
+    106476669
+   ]
+  ],
+  "24_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0764.parquet",
+    106525730
+   ]
+  ],
+  "24_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0768.parquet",
+    114918841
+   ]
+  ],
+  "24_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0769.parquet",
+    119533144
+   ]
+  ],
+  "24_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0773.parquet",
+    114060258
+   ]
+  ],
+  "24_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-24-sysclient0775.parquet",
+    113972390
+   ]
+  ],
+  "24_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-24-sysclient0805.parquet",
+    106323502
+   ]
+  ],
+  "24_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-24-sysclient0814.parquet",
+    108691635
+   ]
+  ],
+  "24_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-24-sysclient0815.parquet",
+    114452239
+   ]
+  ],
+  "24_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-24-sysclient0821.parquet",
+    118488250
+   ]
+  ],
+  "24_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-24-sysclient0852.parquet",
+    124021460
+   ]
+  ],
+  "24_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-24-sysclient0856.parquet",
+    105783533
+   ]
+  ],
+  "24_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-24-sysclient0858.parquet",
+    110840933
+   ]
+  ],
+  "24_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-24-sysclient0872.parquet",
+    111337251
+   ]
+  ],
+  "24_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-24-sysclient0907.parquet",
+    105890270
+   ]
+  ],
+  "24_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-24-sysclient0909.parquet",
+    110430212
+   ]
+  ],
+  "24_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-24-sysclient0910.parquet",
+    105964030
+   ]
+  ],
+  "24_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-24-sysclient0912.parquet",
+    108083917
+   ]
+  ],
+  "24_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-24-sysclient0952.parquet",
+    119921233
+   ]
+  ],
+  "24_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-24-sysclient0953.parquet",
+    106724989
+   ]
+  ],
+  "24_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-24-sysclient0972.parquet",
+    116368666
+   ]
+  ],
+  "24_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-24-sysclient0973.parquet",
+    118115454
+   ]
+  ],
+  "24_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-24-sysclient0975.parquet",
+    112853870
+   ]
+  ],
+  "25_0005": [
+   [
+    "data/AIA-1-25.ecar-2019-09-25-sysclient0005.parquet",
+    71679147
+   ]
+  ],
+  "25_0010": [
+   [
+    "data/AIA-1-25.ecar-2019-09-25-sysclient0010.parquet",
+    70090925
+   ]
+  ],
+  "25_0051": [
+   [
+    "data/AIA-51-75.ecar-2019-09-25-sysclient0051.parquet",
+    72578232
+   ]
+  ],
+  "25_0069": [
+   [
+    "data/AIA-51-75.ecar-2019-09-25-sysclient0069.parquet",
+    66867729
+   ]
+  ],
+  "25_0104": [
+   [
+    "data/AIA-101-125.ecar-2019-09-25-sysclient0104.parquet",
+    67077760
+   ]
+  ],
+  "25_0170": [
+   [
+    "data/AIA-151-175.ecar-2019-09-25-sysclient0170.parquet",
+    71316083
+   ]
+  ],
+  "25_0201": [
+   [
+    "data/AIA-201-225.ecar-2019-09-25-sysclient0201.parquet",
+    66692869
+   ]
+  ],
+  "25_0203": [
+   [
+    "data/AIA-201-225.ecar-2019-09-25-sysclient0203.parquet",
+    66735808
+   ]
+  ],
+  "25_0205": [
+   [
+    "data/AIA-201-225.ecar-2019-09-25-sysclient0205.parquet",
+    70588808
+   ]
+  ],
+  "25_0255": [
+   [
+    "data/AIA-251-275.ecar-2019-09-25-sysclient0255.parquet",
+    70841436
+   ]
+  ],
+  "25_0321": [
+   [
+    "data/AIA-301-325.ecar-2019-09-25-sysclient0321.parquet",
+    69931883
+   ]
+  ],
+  "25_0351": [
+   [
+    "data/AIA-351-375.ecar-2019-09-25-sysclient0351.parquet",
+    72190086
+   ]
+  ],
+  "25_0355": [
+   [
+    "data/AIA-351-375.ecar-2019-09-25-sysclient0355.parquet",
+    70398249
+   ]
+  ],
+  "25_0358": [
+   [
+    "data/AIA-351-375.ecar-2019-09-25-sysclient0358.parquet",
+    71550127
+   ]
+  ],
+  "25_0402": [
+   [
+    "data/AIA-401-425.ecar-2019-09-25-sysclient0402.parquet",
+    71413524
+   ]
+  ],
+  "25_0419": [
+   [
+    "data/AIA-401-425.ecar-2019-09-25-sysclient0419.parquet",
+    71182422
+   ]
+  ],
+  "25_0462": [
+   [
+    "data/AIA-451-475.ecar-2019-09-25-sysclient0462.parquet",
+    71046301
+   ]
+  ],
+  "25_0501": [
+   [
+    "data/AIA-501-525.ecar-2019-09-25-sysclient0501.parquet",
+    74097337
+   ]
+  ],
+  "25_0503": [
+   [
+    "data/AIA-501-525.ecar-2019-09-25-sysclient0503.parquet",
+    62254199
+   ]
+  ],
+  "25_0559": [
+   [
+    "data/AIA-551-575.ecar-2019-09-25-sysclient0559.parquet",
+    61849630
+   ]
+  ],
+  "25_0609": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0609.parquet",
+    61565700
+   ]
+  ],
+  "25_0618": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0618.parquet",
+    68231739
+   ]
+  ],
+  "25_0660": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0660.parquet",
+    70730227
+   ]
+  ],
+  "25_0771": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0771.parquet",
+    67649955
+   ]
+  ],
+  "25_0811": [
+   [
+    "data/AIA-801-825.ecar-2019-09-25-sysclient0811.parquet",
+    70611929
+   ]
+  ],
+  "25_0851": [
+   [
+    "data/AIA-851-875.ecar-2019-09-25-sysclient0851.parquet",
+    65069411
+   ]
+  ],
+  "25_0874": [
+   [
+    "data/AIA-851-875.ecar-2019-09-25-sysclient0874.parquet",
+    70769359
+   ]
+  ],
+  "25_0955": [
+   [
+    "data/AIA-951-975.ecar-2019-09-25-sysclient0955.parquet",
+    70652193
+   ]
+  ],
+  "25_0974": [
+   [
+    "data/AIA-951-975.ecar-2019-09-25-sysclient0974.parquet",
+    78219521
+   ]
+  ],
+  "25_0053": [
+   [
+    "data/AIA-51-75.ecar-2019-09-25-sysclient0053.parquet",
+    67205380
+   ]
+  ],
+  "25_0067": [
+   [
+    "data/AIA-51-75.ecar-2019-09-25-sysclient0067.parquet",
+    64530737
+   ]
+  ],
+  "25_0106": [
+   [
+    "data/AIA-101-125.ecar-2019-09-25-sysclient0106.parquet",
+    64255180
+   ]
+  ],
+  "25_0107": [
+   [
+    "data/AIA-101-125.ecar-2019-09-25-sysclient0107.parquet",
+    66570155
+   ]
+  ],
+  "25_0114": [
+   [
+    "data/AIA-101-125.ecar-2019-09-25-sysclient0114.parquet",
+    65652246
+   ]
+  ],
+  "25_0117": [
+   [
+    "data/AIA-101-125.ecar-2019-09-25-sysclient0117.parquet",
+    64236353
+   ]
+  ],
+  "25_0124": [
+   [
+    "data/AIA-101-125.ecar-2019-09-25-sysclient0124.parquet",
+    66780997
+   ]
+  ],
+  "25_0153": [
+   [
+    "data/AIA-151-175.ecar-2019-09-25-sysclient0153.parquet",
+    70684488
+   ]
+  ],
+  "25_0160": [
+   [
+    "data/AIA-151-175.ecar-2019-09-25-sysclient0160.parquet",
+    70969762
+   ]
+  ],
+  "25_0165": [
+   [
+    "data/AIA-151-175.ecar-2019-09-25-sysclient0165.parquet",
+    72423354
+   ]
+  ],
+  "25_0166": [
+   [
+    "data/AIA-151-175.ecar-2019-09-25-sysclient0166.parquet",
+    70614009
+   ]
+  ],
+  "25_0172": [
+   [
+    "data/AIA-151-175.ecar-2019-09-25-sysclient0172.parquet",
+    71634600
+   ]
+  ],
+  "25_0175": [
+   [
+    "data/AIA-151-175.ecar-2019-09-25-sysclient0175.parquet",
+    72208625
+   ]
+  ],
+  "25_0202": [
+   [
+    "data/AIA-201-225.ecar-2019-09-25-sysclient0202.parquet",
+    71821867
+   ]
+  ],
+  "25_0208": [
+   [
+    "data/AIA-201-225.ecar-2019-09-25-sysclient0208.parquet",
+    70769082
+   ]
+  ],
+  "25_0218": [
+   [
+    "data/AIA-201-225.ecar-2019-09-25-sysclient0218.parquet",
+    70659254
+   ]
+  ],
+  "25_0251": [
+   [
+    "data/AIA-251-275.ecar-2019-09-25-sysclient0251.parquet",
+    71099762
+   ]
+  ],
+  "25_0252": [
+   [
+    "data/AIA-251-275.ecar-2019-09-25-sysclient0252.parquet",
+    71601733
+   ]
+  ],
+  "25_0256": [
+   [
+    "data/AIA-251-275.ecar-2019-09-25-sysclient0256.parquet",
+    65923870
+   ]
+  ],
+  "25_0258": [
+   [
+    "data/AIA-251-275.ecar-2019-09-25-sysclient0258.parquet",
+    70307244
+   ]
+  ],
+  "25_0264": [
+   [
+    "data/AIA-251-275.ecar-2019-09-25-sysclient0264.parquet",
+    66080890
+   ]
+  ],
+  "25_0271": [
+   [
+    "data/AIA-251-275.ecar-2019-09-25-sysclient0271.parquet",
+    71152092
+   ]
+  ],
+  "25_0301": [
+   [
+    "data/AIA-301-325.ecar-2019-09-25-sysclient0301.parquet",
+    71837582
+   ]
+  ],
+  "25_0314": [
+   [
+    "data/AIA-301-325.ecar-2019-09-25-sysclient0314.parquet",
+    70248972
+   ]
+  ],
+  "25_0315": [
+   [
+    "data/AIA-301-325.ecar-2019-09-25-sysclient0315.parquet",
+    65697057
+   ]
+  ],
+  "25_0322": [
+   [
+    "data/AIA-301-325.ecar-2019-09-25-sysclient0322.parquet",
+    71181541
+   ]
+  ],
+  "25_0353": [
+   [
+    "data/AIA-351-375.ecar-2019-09-25-sysclient0353.parquet",
+    70548093
+   ]
+  ],
+  "25_0360": [
+   [
+    "data/AIA-351-375.ecar-2019-09-25-sysclient0360.parquet",
+    70463274
+   ]
+  ],
+  "25_0367": [
+   [
+    "data/AIA-351-375.ecar-2019-09-25-sysclient0367.parquet",
+    69704492
+   ]
+  ],
+  "25_0415": [
+   [
+    "data/AIA-401-425.ecar-2019-09-25-sysclient0415.parquet",
+    72248538
+   ]
+  ],
+  "25_0418": [
+   [
+    "data/AIA-401-425.ecar-2019-09-25-sysclient0418.parquet",
+    71543305
+   ]
+  ],
+  "25_0420": [
+   [
+    "data/AIA-401-425.ecar-2019-09-25-sysclient0420.parquet",
+    72125340
+   ]
+  ],
+  "25_0421": [
+   [
+    "data/AIA-401-425.ecar-2019-09-25-sysclient0421.parquet",
+    70500167
+   ]
+  ],
+  "25_0425": [
+   [
+    "data/AIA-401-425.ecar-2019-09-25-sysclient0425.parquet",
+    72027296
+   ]
+  ],
+  "25_0456": [
+   [
+    "data/AIA-451-475.ecar-2019-09-25-sysclient0456.parquet",
+    69932621
+   ]
+  ],
+  "25_0459": [
+   [
+    "data/AIA-451-475.ecar-2019-09-25-sysclient0459.parquet",
+    70083176
+   ]
+  ],
+  "25_0460": [
+   [
+    "data/AIA-451-475.ecar-2019-09-25-sysclient0460.parquet",
+    70416862
+   ]
+  ],
+  "25_0463": [
+   [
+    "data/AIA-451-475.ecar-2019-09-25-sysclient0463.parquet",
+    70419269
+   ]
+  ],
+  "25_0469": [
+   [
+    "data/AIA-451-475.ecar-2019-09-25-sysclient0469.parquet",
+    70984521
+   ]
+  ],
+  "25_0474": [
+   [
+    "data/AIA-451-475.ecar-2019-09-25-sysclient0474.parquet",
+    70790790
+   ]
+  ],
+  "25_0511": [
+   [
+    "data/AIA-501-525.ecar-2019-09-25-sysclient0511.parquet",
+    61846408
+   ]
+  ],
+  "25_0513": [
+   [
+    "data/AIA-501-525.ecar-2019-09-25-sysclient0513.parquet",
+    62204668
+   ]
+  ],
+  "25_0521": [
+   [
+    "data/AIA-501-525.ecar-2019-09-25-sysclient0521.parquet",
+    61543802
+   ]
+  ],
+  "25_0523": [
+   [
+    "data/AIA-501-525.ecar-2019-09-25-sysclient0523.parquet",
+    69434896
+   ]
+  ],
+  "25_0525": [
+   [
+    "data/AIA-501-525.ecar-2019-09-25-sysclient0525.parquet",
+    61911040
+   ]
+  ],
+  "25_0552": [
+   [
+    "data/AIA-551-575.ecar-2019-09-25-sysclient0552.parquet",
+    62154479
+   ]
+  ],
+  "25_0556": [
+   [
+    "data/AIA-551-575.ecar-2019-09-25-sysclient0556.parquet",
+    67203652
+   ]
+  ],
+  "25_0563": [
+   [
+    "data/AIA-551-575.ecar-2019-09-25-sysclient0563.parquet",
+    67292137
+   ]
+  ],
+  "25_0570": [
+   [
+    "data/AIA-551-575.ecar-2019-09-25-sysclient0570.parquet",
+    67944531
+   ]
+  ],
+  "25_0572": [
+   [
+    "data/AIA-551-575.ecar-2019-09-25-sysclient0572.parquet",
+    62130477
+   ]
+  ],
+  "25_0601": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0601.parquet",
+    71162447
+   ]
+  ],
+  "25_0604": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0604.parquet",
+    67104783
+   ]
+  ],
+  "25_0613": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0613.parquet",
+    67355091
+   ]
+  ],
+  "25_0615": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0615.parquet",
+    69320260
+   ]
+  ],
+  "25_0616": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0616.parquet",
+    68222206
+   ]
+  ],
+  "25_0620": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0620.parquet",
+    68206627
+   ]
+  ],
+  "25_0622": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0622.parquet",
+    68526370
+   ]
+  ],
+  "25_0623": [
+   [
+    "data/AIA-601-625.ecar-2019-09-25-sysclient0623.parquet",
+    67919933
+   ]
+  ],
+  "25_0655": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0655.parquet",
+    67305043
+   ]
+  ],
+  "25_0657": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0657.parquet",
+    70486520
+   ]
+  ],
+  "25_0659": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0659.parquet",
+    65716614
+   ]
+  ],
+  "25_0663": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0663.parquet",
+    60641159
+   ]
+  ],
+  "25_0665": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0665.parquet",
+    69026272
+   ]
+  ],
+  "25_0667": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0667.parquet",
+    67867740
+   ]
+  ],
+  "25_0673": [
+   [
+    "data/AIA-651-675.ecar-2019-09-25-sysclient0673.parquet",
+    64429407
+   ]
+  ],
+  "25_0702": [
+   [
+    "data/AIA-701-725.ecar-2019-09-25-sysclient0702.parquet",
+    73546612
+   ]
+  ],
+  "25_0703": [
+   [
+    "data/AIA-701-725.ecar-2019-09-25-sysclient0703.parquet",
+    70378258
+   ]
+  ],
+  "25_0705": [
+   [
+    "data/AIA-701-725.ecar-2019-09-25-sysclient0705.parquet",
+    70671986
+   ]
+  ],
+  "25_0710": [
+   [
+    "data/AIA-701-725.ecar-2019-09-25-sysclient0710.parquet",
+    71013667
+   ]
+  ],
+  "25_0712": [
+   [
+    "data/AIA-701-725.ecar-2019-09-25-sysclient0712.parquet",
+    70267909
+   ]
+  ],
+  "25_0724": [
+   [
+    "data/AIA-701-725.ecar-2019-09-25-sysclient0724.parquet",
+    71716432
+   ]
+  ],
+  "25_0752": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0752.parquet",
+    71693393
+   ]
+  ],
+  "25_0753": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0753.parquet",
+    70670255
+   ]
+  ],
+  "25_0754": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0754.parquet",
+    70275009
+   ]
+  ],
+  "25_0757": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0757.parquet",
+    70696487
+   ]
+  ],
+  "25_0760": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0760.parquet",
+    71019091
+   ]
+  ],
+  "25_0761": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0761.parquet",
+    70672771
+   ]
+  ],
+  "25_0762": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0762.parquet",
+    70790042
+   ]
+  ],
+  "25_0764": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0764.parquet",
+    71008322
+   ]
+  ],
+  "25_0768": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0768.parquet",
+    71516512
+   ]
+  ],
+  "25_0769": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0769.parquet",
+    71828582
+   ]
+  ],
+  "25_0773": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0773.parquet",
+    71383587
+   ]
+  ],
+  "25_0775": [
+   [
+    "data/AIA-751-775.ecar-2019-09-25-sysclient0775.parquet",
+    64813337
+   ]
+  ],
+  "25_0805": [
+   [
+    "data/AIA-801-825.ecar-2019-09-25-sysclient0805.parquet",
+    66735242
+   ]
+  ],
+  "25_0814": [
+   [
+    "data/AIA-801-825.ecar-2019-09-25-sysclient0814.parquet",
+    64209419
+   ]
+  ],
+  "25_0815": [
+   [
+    "data/AIA-801-825.ecar-2019-09-25-sysclient0815.parquet",
+    72259120
+   ]
+  ],
+  "25_0821": [
+   [
+    "data/AIA-801-825.ecar-2019-09-25-sysclient0821.parquet",
+    63877032
+   ]
+  ],
+  "25_0852": [
+   [
+    "data/AIA-851-875.ecar-2019-09-25-sysclient0852.parquet",
+    72755336
+   ]
+  ],
+  "25_0856": [
+   [
+    "data/AIA-851-875.ecar-2019-09-25-sysclient0856.parquet",
+    70664090
+   ]
+  ],
+  "25_0858": [
+   [
+    "data/AIA-851-875.ecar-2019-09-25-sysclient0858.parquet",
+    70559096
+   ]
+  ],
+  "25_0872": [
+   [
+    "data/AIA-851-875.ecar-2019-09-25-sysclient0872.parquet",
+    64342012
+   ]
+  ],
+  "25_0907": [
+   [
+    "data/AIA-901-925.ecar-2019-09-25-sysclient0907.parquet",
+    70867486
+   ]
+  ],
+  "25_0909": [
+   [
+    "data/AIA-901-925.ecar-2019-09-25-sysclient0909.parquet",
+    69935649
+   ]
+  ],
+  "25_0910": [
+   [
+    "data/AIA-901-925.ecar-2019-09-25-sysclient0910.parquet",
+    70846464
+   ]
+  ],
+  "25_0912": [
+   [
+    "data/AIA-901-925.ecar-2019-09-25-sysclient0912.parquet",
+    70808317
+   ]
+  ],
+  "25_0952": [
+   [
+    "data/AIA-951-975.ecar-2019-09-25-sysclient0952.parquet",
+    73852265
+   ]
+  ],
+  "25_0953": [
+   [
+    "data/AIA-951-975.ecar-2019-09-25-sysclient0953.parquet",
+    70763457
+   ]
+  ],
+  "25_0972": [
+   [
+    "data/AIA-951-975.ecar-2019-09-25-sysclient0972.parquet",
+    72821205
+   ]
+  ],
+  "25_0973": [
+   [
+    "data/AIA-951-975.ecar-2019-09-25-sysclient0973.parquet",
+    71576529
+   ]
+  ],
+  "25_0975": [
+   [
+    "data/AIA-951-975.ecar-2019-09-25-sysclient0975.parquet",
+    72464257
+   ]
+  ]
+ }
+}
